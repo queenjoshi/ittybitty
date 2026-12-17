@@ -1,0 +1,961 @@
+[
+  {
+    "id": "HDW001",
+    "name": "No Headwear",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "none",
+        "src": null
+      },
+      "straight": {
+        "status": "none",
+        "src": null
+      },
+      "right": {
+        "status": "none",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW002",
+    "name": "Baseball Cap",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW002-left.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW002-straight.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW002-right.png"
+      }
+    }
+  },
+  {
+    "id": "HDW003",
+    "name": "Snapback",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW003-left.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW003-straight.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW003-right.png"
+      }
+    }
+  },
+  {
+    "id": "HDW004",
+    "name": "Bucket Hat",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW004-left.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW004-straight.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW004-right.png"
+      }
+    }
+  },
+  {
+    "id": "HDW005",
+    "name": "Beanie",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW005-left.png",
+        "hideEraserTo": 190
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW005-straight.png",
+        "hideEraserTo": 190
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW005-right.png",
+        "hideEraserTo": 190
+      }
+    }
+  },
+  {
+    "id": "HDW006",
+    "name": "Flat Cap",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW006-left.png",
+        "hideEraserTo": 237
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW006-straight.png",
+        "hideEraserTo": 237
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW006-right.png",
+        "hideEraserTo": 237
+      }
+    }
+  },
+  {
+    "id": "HDW007",
+    "name": "Fedora",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW007-left.png",
+        "hideEraserTo": 198
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW007-straight.png",
+        "hideEraserTo": 198
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/headwear/HDW007-right.png",
+        "hideEraserTo": 198
+      }
+    }
+  },
+  {
+    "id": "HDW008",
+    "name": "Beret",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW009",
+    "name": "Trucker Cap",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW010",
+    "name": "Bandana",
+    "group": "Casual headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW011",
+    "name": "Citizen Crown",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW012",
+    "name": "Silver Tiara",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW013",
+    "name": "Gold Circlet",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW014",
+    "name": "Diamond Circlet",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW015",
+    "name": "Velvet Hat",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW016",
+    "name": "Designer Cap",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW017",
+    "name": "Pearl Headpiece",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW018",
+    "name": "Golden Laurel",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW019",
+    "name": "Baroque Hat",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW020",
+    "name": "Royal Turban",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW021",
+    "name": "Chef Hat",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW022",
+    "name": "Pilot Cap",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW023",
+    "name": "Hard Hat",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW024",
+    "name": "Astronaut Helmet",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW025",
+    "name": "Firefighter Helmet",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW026",
+    "name": "Detective Hat",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW027",
+    "name": "Graduation Cap",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW028",
+    "name": "Sailor Hat",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW029",
+    "name": "Artist Beret",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW030",
+    "name": "Safety Helmet",
+    "group": "Professional headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW031",
+    "name": "Viking Helmet",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW032",
+    "name": "Knight Helmet",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW033",
+    "name": "Wizard Hat",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW034",
+    "name": "Pirate Hat",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW035",
+    "name": "Samurai Helmet",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW036",
+    "name": "Cyberpunk Helmet",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW037",
+    "name": "Robotic Headpiece",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW038",
+    "name": "Holographic Halo",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW039",
+    "name": "Aries Horns",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW040",
+    "name": "Taurus Horns",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW041",
+    "name": "Gemini Headpiece",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW042",
+    "name": "Cancer Headpiece",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW043",
+    "name": "Leo Mane",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW044",
+    "name": "Virgo Laurel",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW045",
+    "name": "Libra Headpiece",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW046",
+    "name": "Scorpio Crest",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW047",
+    "name": "Sagittarius Headpiece",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW048",
+    "name": "Capricorn Horns",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW049",
+    "name": "Aquarius Crown",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HDW050",
+    "name": "Pisces Headpiece",
+    "group": "Zodiac headwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  }
+]

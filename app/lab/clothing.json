@@ -1,0 +1,2115 @@
+[
+  {
+    "id": "CLT001",
+    "name": "No Clothing",
+    "group": "Casual wear",
+    "poses": {
+      "left": {
+        "status": "none",
+        "src": null
+      },
+      "straight": {
+        "status": "none",
+        "src": null
+      },
+      "right": {
+        "status": "none",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT003",
+    "name": "Polo Shirt",
+    "group": "Casual wear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT004",
+    "name": "Denim Jacket",
+    "group": "Casual wear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/clothing/left/CLT004.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/clothing/straight/CLT004.png",
+        "byExpression": {
+          "EXP001": {
+            "src": "/itty/clothing/straight/CLT063.png",
+            "hasSleeves": true
+          },
+          "EXP002": {
+            "src": "/itty/clothing/straight/CLT062.png",
+            "hasSleeves": true
+          },
+          "EXP003": {
+            "src": "/itty/clothing/straight/CLT061-jacket.png",
+            "hasSleeves": true
+          },
+          "EXP004": {
+            "src": "/itty/clothing/straight/CLT004-EXP004-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP004-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP004-front.png"
+            }
+          },
+          "EXP005": {
+            "src": "/itty/clothing/straight/CLT004-EXP005-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP005-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP006": {
+            "src": "/itty/clothing/straight/CLT004-EXP006-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP006-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP006-front.png"
+            }
+          },
+          "EXP007": {
+            "src": "/itty/clothing/straight/CLT004-EXP007-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP007-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP007-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP008": {
+            "src": "/itty/clothing/straight/CLT004-EXP008-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP008-front.png"
+            }
+          },
+          "EXP009": {
+            "src": "/itty/clothing/straight/CLT004-EXP009-v2-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP009-v2-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP010": {
+            "src": "/itty/clothing/straight/CLT004-EXP010-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP010-front.png",
+              "shadeFront": false
+            }
+          },
+          "EXP011": {
+            "src": "/itty/clothing/straight/CLT004-EXP011-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP011-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP012": {
+            "src": "/itty/clothing/straight/CLT004-EXP012-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP012-front.png"
+            }
+          },
+          "EXP013": {
+            "src": "/itty/clothing/straight/CLT004-EXP013-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP013-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP014": {
+            "src": "/itty/clothing/straight/CLT004-EXP014-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP014-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP015": {
+            "src": "/itty/clothing/straight/CLT004-EXP015-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP015-front.png"
+            }
+          },
+          "EXP016": {
+            "src": "/itty/clothing/straight/CLT004-EXP016-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP016-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP016-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP017": {
+            "src": "/itty/clothing/straight/CLT004-EXP017-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP017-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP018": {
+            "src": "/itty/clothing/straight/CLT004-EXP018-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP018-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP019": {
+            "src": "/itty/clothing/straight/CLT004-EXP019-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP019-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP020": {
+            "src": "/itty/clothing/straight/CLT004-EXP020-jacket.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP020-front.png",
+              "shadeFront": true
+            }
+          }
+        }
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/clothing/right/CLT004.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "CLT005",
+    "name": "Green Jacket",
+    "group": "Casual wear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/clothing/left/CLT005.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/clothing/straight/CLT005.png",
+        "byExpression": {
+          "EXP001": {
+            "src": "/itty/clothing/straight/CLT005-EXP001.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": null
+            }
+          },
+          "EXP002": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP002.webp",
+            "hasSleeves": true
+          },
+          "EXP003": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP003.webp",
+            "hasSleeves": true
+          },
+          "EXP004": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP004.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP004-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP004-front.png"
+            }
+          },
+          "EXP005": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP005.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP005-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP006": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP006.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP006-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP006-front.png"
+            }
+          },
+          "EXP007": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP007.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP007-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP007-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP008": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP008.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP008-front.png"
+            }
+          },
+          "EXP009": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP009.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP009-v2-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP010": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP010.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP010-front.png",
+              "shadeFront": false
+            }
+          },
+          "EXP011": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP011.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP011-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP012": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP012.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP012-front.png"
+            }
+          },
+          "EXP013": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP013.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP013-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP014": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP014.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP014-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP015": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP015.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP015-front.png"
+            }
+          },
+          "EXP016": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP016.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP016-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP016-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP017": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP017.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP017-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP018": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP018.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP018-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP019": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP019.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP019-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP020": {
+            "src": "/itty/clothing/straight/sleeves/CLT005-EXP020.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP020-front.png",
+              "shadeFront": true
+            }
+          }
+        }
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/clothing/right/CLT005.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "CLT006",
+    "name": "Flannel Shirt",
+    "group": "Casual wear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT007",
+    "name": "Sweater",
+    "group": "Casual wear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT008",
+    "name": "Cardigan",
+    "group": "Casual wear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/clothing/left/CLT008.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/clothing/straight/CLT008.png",
+        "byExpression": {
+          "EXP001": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP001.webp",
+            "hasSleeves": true
+          },
+          "EXP002": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP002.webp",
+            "hasSleeves": true
+          },
+          "EXP003": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP003.webp",
+            "hasSleeves": true
+          },
+          "EXP004": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP004.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP004-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP004-front.png"
+            }
+          },
+          "EXP005": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP005.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP005-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP006": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP006.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP006-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP006-front.png"
+            }
+          },
+          "EXP007": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP007.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP007-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP007-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP008": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP008.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP008-front.png"
+            }
+          },
+          "EXP009": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP009.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP009-v2-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP010": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP010.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP010-front.png",
+              "shadeFront": false
+            }
+          },
+          "EXP011": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP011.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP011-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP012": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP012.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP012-front.png"
+            }
+          },
+          "EXP013": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP013.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP013-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP014": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP014.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP014-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP015": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP015.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP015-front.png"
+            }
+          },
+          "EXP016": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP016.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP016-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP016-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP017": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP017.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP017-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP018": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP018.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP018-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP019": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP019.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP019-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP020": {
+            "src": "/itty/clothing/straight/sleeves/CLT008-EXP020.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP020-front.png",
+              "shadeFront": true
+            }
+          }
+        }
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/clothing/right/CLT008.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "CLT009",
+    "name": "Summer Shirt",
+    "group": "Casual wear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/clothing/left/CLT009.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/clothing/straight/CLT009.png",
+        "byExpression": {
+          "EXP001": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP001.webp",
+            "hasSleeves": true
+          },
+          "EXP002": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP002.webp",
+            "hasSleeves": true
+          },
+          "EXP003": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP003.webp",
+            "hasSleeves": true
+          },
+          "EXP004": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP004.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP004-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP004-front.png"
+            }
+          },
+          "EXP005": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP005.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP005-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP006": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP006.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP006-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP006-front.png"
+            }
+          },
+          "EXP007": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP007.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP007-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP007-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP008": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP008.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP008-front.png"
+            }
+          },
+          "EXP009": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP009.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP009-v2-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP010": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP010.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP010-front.png",
+              "shadeFront": false
+            }
+          },
+          "EXP011": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP011.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP011-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP012": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP012.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP012-front.png"
+            }
+          },
+          "EXP013": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP013.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP013-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP014": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP014.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP014-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP015": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP015.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP015-front.png"
+            }
+          },
+          "EXP016": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP016.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP016-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP016-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP017": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP017.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP017-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP018": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP018.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP018-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP019": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP019.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP019-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP020": {
+            "src": "/itty/clothing/straight/sleeves/CLT009-EXP020.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP020-front.png",
+              "shadeFront": true
+            }
+          }
+        }
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/clothing/right/CLT009.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "CLT010",
+    "name": "Sleeveless Vest",
+    "group": "Casual wear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT011",
+    "name": "Oversized Hoodie",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT012",
+    "name": "Black Puffer Vest",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/clothing/left/CLT012.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/clothing/straight/CLT012.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/clothing/right/CLT012.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "CLT013",
+    "name": "Bomber Jacket",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT014",
+    "name": "Varsity Jacket",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT015",
+    "name": "Graphic Tee",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT016",
+    "name": "Tracksuit",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT017",
+    "name": "Leather Jacket",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT018",
+    "name": "Techwear Jacket",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT019",
+    "name": "Denim Overalls",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT020",
+    "name": "Graffiti Hoodie",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT021",
+    "name": "Black Tuxedo",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT022",
+    "name": "White Tuxedo",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT023",
+    "name": "Velvet Blazer",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT024",
+    "name": "Royal Citizen Coat",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT025",
+    "name": "Gold Embroidered Jacket",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT026",
+    "name": "Silk Shirt",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT027",
+    "name": "Designer Suit",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT028",
+    "name": "Diamond Jacket",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT029",
+    "name": "Baroque Waistcoat",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT030",
+    "name": "Luxury Fur Coat",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT031",
+    "name": "White Lab Coat",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT032",
+    "name": "Doctor Scrubs",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/clothing/left/CLT032.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/clothing/straight/CLT032.png",
+        "byExpression": {
+          "EXP001": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP001.webp",
+            "hasSleeves": true
+          },
+          "EXP002": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP002.webp",
+            "hasSleeves": true
+          },
+          "EXP003": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP003.webp",
+            "hasSleeves": true
+          },
+          "EXP004": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP004.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP004-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP004-front.png"
+            }
+          },
+          "EXP005": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP005.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP005-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP006": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP006.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP006-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP006-front.png"
+            }
+          },
+          "EXP007": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP007.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP007-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP007-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP008": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP008.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP008-front.png"
+            }
+          },
+          "EXP009": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP009.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP009-v2-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP010": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP010.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP010-front.png",
+              "shadeFront": false
+            }
+          },
+          "EXP011": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP011.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP011-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP012": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP012.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP012-front.png"
+            }
+          },
+          "EXP013": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP013.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP013-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP014": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP014.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP014-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP015": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP015.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP015-front.png"
+            }
+          },
+          "EXP016": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP016.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP016-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP016-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP017": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP017.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP017-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP018": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP018.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP018-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP019": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP019.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP019-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP020": {
+            "src": "/itty/clothing/straight/sleeves/CLT032-EXP020.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP020-front.png",
+              "shadeFront": true
+            }
+          }
+        }
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/clothing/right/CLT032.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "CLT033",
+    "name": "Chef Uniform",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT034",
+    "name": "Artist Apron",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT035",
+    "name": "Engineer Outfit",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT036",
+    "name": "Pilot Uniform",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT037",
+    "name": "Astronaut Suit",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT038",
+    "name": "Firefighter Uniform",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT039",
+    "name": "Detective Coat",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT040",
+    "name": "Business Suit",
+    "group": "Professional uniforms",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT041",
+    "name": "Cyberpunk Armour",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT042",
+    "name": "Knight Armour",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT043",
+    "name": "Wizard Robe",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT044",
+    "name": "Pirate Coat",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT045",
+    "name": "Viking Armour",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT046",
+    "name": "Samurai Armour",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/clothing/left/CLT046.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/clothing/straight/CLT046.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/clothing/right/CLT046.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "CLT047",
+    "name": "Steampunk Jacket",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/clothing/left/CLT047.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/clothing/straight/CLT047.png",
+        "byExpression": {
+          "EXP001": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP001.webp",
+            "hasSleeves": true
+          },
+          "EXP002": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP002.webp",
+            "hasSleeves": true
+          },
+          "EXP003": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP003.webp",
+            "hasSleeves": true
+          },
+          "EXP004": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP004.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP004-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP004-front.png"
+            }
+          },
+          "EXP005": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP005.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP005-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP006": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP006.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP006-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP006-front.png"
+            }
+          },
+          "EXP007": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP007.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP007-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP007-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP008": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP008.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP008-front.png"
+            }
+          },
+          "EXP009": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP009.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP009-v2-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP010": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP010.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP010-front.png",
+              "shadeFront": false
+            }
+          },
+          "EXP011": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP011.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP011-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP012": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP012.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP012-front.png"
+            }
+          },
+          "EXP013": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP013.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP013-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP014": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP014.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP014-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP015": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP015.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP015-front.png"
+            }
+          },
+          "EXP016": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP016.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": "/itty/clothing/straight/CLT004-EXP016-back.png",
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP016-front.png",
+              "preserveArmFinish": true
+            }
+          },
+          "EXP017": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP017.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP017-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP018": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP018.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP018-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP019": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP019.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP019-front.png",
+              "shadeFront": true
+            }
+          },
+          "EXP020": {
+            "src": "/itty/clothing/straight/sleeves/CLT047-EXP020.webp",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": "/itty/clothing/straight/CLT004-EXP020-front.png",
+              "shadeFront": true
+            }
+          }
+        }
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/clothing/right/CLT047.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "CLT048",
+    "name": "Galaxy Suit",
+    "group": "Fantasy and futuristic",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT049",
+    "name": "Aries",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT050",
+    "name": "Taurus",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT051",
+    "name": "Gemini",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT052",
+    "name": "Cancer",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT053",
+    "name": "Leo",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT054",
+    "name": "Virgo",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT055",
+    "name": "Libra",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT056",
+    "name": "Scorpio",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT057",
+    "name": "Sagittarius",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT058",
+    "name": "Capricorn",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT059",
+    "name": "Aquarius",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "CLT060",
+    "name": "Pisces",
+    "group": "Zodiac clothing",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  }
+]

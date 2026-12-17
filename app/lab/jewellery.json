@@ -1,0 +1,952 @@
+[
+  {
+    "id": "JWL001",
+    "name": "No Jewellery",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "none",
+        "src": null
+      },
+      "straight": {
+        "status": "none",
+        "src": null
+      },
+      "right": {
+        "status": "none",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL002",
+    "name": "Gold Joshi Medallion",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL003",
+    "name": "Dollar Chain",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL004",
+    "name": "Cuban Gold Chain",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL005",
+    "name": "Silver Cuban Chain",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL006",
+    "name": "Diamond Chain",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL007",
+    "name": "Rope Chain",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL008",
+    "name": "Figaro Chain",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL009",
+    "name": "Pearl Necklace",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL010",
+    "name": "Platinum Chain",
+    "group": "Chains and necklaces",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL011",
+    "name": "HOJ Diamond Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL012",
+    "name": "Gold Crown Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL013",
+    "name": "Ruby Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL014",
+    "name": "Emerald Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL015",
+    "name": "Sapphire Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL016",
+    "name": "Amethyst Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL017",
+    "name": "Obsidian Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL018",
+    "name": "Opal Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL019",
+    "name": "Dragon Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL020",
+    "name": "Crystal Pendant",
+    "group": "Luxury pendants",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL021",
+    "name": "Gold Bracelet",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL022",
+    "name": "Silver Bracelet",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL023",
+    "name": "Diamond Bracelet",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL024",
+    "name": "Leather Bracelet",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL025",
+    "name": "Luxury Watch",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL026",
+    "name": "Diamond Watch",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL027",
+    "name": "Gold Signet Ring",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL028",
+    "name": "Platinum Ring",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL029",
+    "name": "Gemstone Ring",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL030",
+    "name": "HOJ Signature Ring",
+    "group": "Bracelets and rings",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL031",
+    "name": "Galaxy Necklace",
+    "group": "Fantasy jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL032",
+    "name": "Neon Chain",
+    "group": "Fantasy jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL033",
+    "name": "Holographic Pendant",
+    "group": "Fantasy jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL034",
+    "name": "Molten Gold Chain",
+    "group": "Fantasy jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL035",
+    "name": "Cyberpunk Necklace",
+    "group": "Fantasy jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL036",
+    "name": "Floating Crystal",
+    "group": "Fantasy jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL037",
+    "name": "Lightning Pendant",
+    "group": "Fantasy jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL038",
+    "name": "Celestial Amulet",
+    "group": "Fantasy jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL039",
+    "name": "Aries Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL040",
+    "name": "Taurus Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL041",
+    "name": "Gemini Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL042",
+    "name": "Cancer Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL043",
+    "name": "Leo Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL044",
+    "name": "Virgo Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL045",
+    "name": "Libra Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL046",
+    "name": "Scorpio Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL047",
+    "name": "Sagittarius Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL048",
+    "name": "Capricorn Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL049",
+    "name": "Aquarius Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "JWL050",
+    "name": "Pisces Pendant",
+    "group": "Zodiac jewellery",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  }
+]

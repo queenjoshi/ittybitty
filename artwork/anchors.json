@@ -1,0 +1,59 @@
+{
+  "status": "locked",
+  "approvalRequired": false,
+  "coordinateOrigin": "top-left",
+  "leftAndRight": "image coordinates",
+  "canvas": {
+    "width": 1122,
+    "height": 1402
+  },
+  "poses": {
+    "straight": {
+      "name": "Straight",
+      "master": "straight.webp",
+      "sha256": "03618b95b75f78e2315ebceaf025a3005fbaab39de85f3574d5b0657be87e861",
+      "left": {
+        "x": 452,
+        "y": 569
+      },
+      "right": {
+        "x": 672,
+        "y": 569
+      },
+      "evidence": "Straight Hype shoulder band and locked body opacity at row 569"
+    },
+    "left": {
+      "name": "Tilt Left",
+      "master": "left.webp",
+      "sha256": "dc9f8974ec2da3a3d66364f06198ec9048424005687d863b4baac5dfac5c6f16",
+      "left": {
+        "x": 430,
+        "y": 569
+      },
+      "right": {
+        "x": 645,
+        "y": 569
+      },
+      "evidence": "Row 569 transferred from Straight Hype and measured on this master; pose-specific arm reference pending"
+    },
+    "right": {
+      "name": "Tilt Right",
+      "master": "right.webp",
+      "sha256": "15a36f38a5a0fe2ff8b898a04ef3f3ffeafe660253351acfcfc7e9f0f8200f27",
+      "left": {
+        "x": 476,
+        "y": 569
+      },
+      "right": {
+        "x": 691,
+        "y": 569
+      },
+      "evidence": "Row 569 transferred from Straight Hype and measured on this master; pose-specific arm reference pending"
+    }
+  },
+  "logo": {
+    "file": "logo.webp",
+    "sha256": "2534a4e304b252fd81ad29ca61e01a323ba8d59e461a3f17511271a1714d39cf"
+  },
+  "approvedOn": "2026-12-13"
+}

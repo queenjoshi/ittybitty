@@ -1,0 +1,812 @@
+[
+  {
+    "id": "EYE001",
+    "name": "Original Round",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE001-source.png",
+        "clip": "original-round-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE001-source.png",
+        "clip": "original-round-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE001-source.png",
+        "clip": "original-round-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE002",
+    "name": "Almond",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE002-source.png",
+        "clip": "almond-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE002-source.png",
+        "clip": "almond-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE002-source.png",
+        "clip": "almond-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE003",
+    "name": "Upturned",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE003-source.png",
+        "clip": "upturned-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE003-source.png",
+        "clip": "upturned-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE003-source.png",
+        "clip": "upturned-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE004",
+    "name": "Downturned",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE004-source.png",
+        "clip": "downturned-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE004-source.png",
+        "clip": "downturned-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE004-source.png",
+        "clip": "downturned-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE005",
+    "name": "Sleepy",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE005-source.png",
+        "clip": "sleepy-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE005-source.png",
+        "clip": "sleepy-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE005-source.png",
+        "clip": "sleepy-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE006",
+    "name": "Focused",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE006-source.png",
+        "clip": "focused-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE006-source.png",
+        "clip": "focused-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE006-source.png",
+        "clip": "focused-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE007",
+    "name": "Fierce",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE007-source.png",
+        "clip": "fierce-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE007-source.png",
+        "clip": "fierce-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE007-source.png",
+        "clip": "fierce-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE008",
+    "name": "Wide Open",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE008-source.png",
+        "clip": "wide-open-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE008-source.png",
+        "clip": "wide-open-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE008-source.png",
+        "clip": "wide-open-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE009",
+    "name": "Relaxed",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE009-source.png",
+        "clip": "relaxed-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE009-source.png",
+        "clip": "relaxed-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE009-source.png",
+        "clip": "relaxed-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE010",
+    "name": "Squinting",
+    "group": "Eye shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE010-source.png",
+        "clip": "squinting-rims",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyes/straight/EYE010-source.png",
+        "clip": "squinting-rims"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyes/straight/EYE010-source.png",
+        "clip": "squinting-rims",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "EYE011",
+    "name": "Ocean Blue",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE012",
+    "name": "Emerald Green",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE013",
+    "name": "Chocolate Brown",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE014",
+    "name": "Hazel",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE015",
+    "name": "Amber",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE016",
+    "name": "Ice Blue",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE017",
+    "name": "Grey",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE018",
+    "name": "Violet",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE019",
+    "name": "Black",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE020",
+    "name": "Turquoise",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE021",
+    "name": "Crimson",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE022",
+    "name": "Golden",
+    "group": "Iris colours",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE023",
+    "name": "Diamond",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE024",
+    "name": "Ruby",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE025",
+    "name": "Sapphire",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE026",
+    "name": "Amethyst",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE027",
+    "name": "Opal",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE028",
+    "name": "Liquid Gold",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE029",
+    "name": "Pearlescent",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE030",
+    "name": "Galaxy",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE031",
+    "name": "Obsidian",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE032",
+    "name": "Crystal",
+    "group": "Premium eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE033",
+    "name": "Robotic",
+    "group": "Special eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE034",
+    "name": "Glitch",
+    "group": "Special eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE035",
+    "name": "Neon Blue",
+    "group": "Special eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE036",
+    "name": "Neon Purple",
+    "group": "Special eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE037",
+    "name": "Laser Red",
+    "group": "Special eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE038",
+    "name": "Fire",
+    "group": "Special eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE039",
+    "name": "Lightning",
+    "group": "Special eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EYE040",
+    "name": "Holographic",
+    "group": "Special eyes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  }
+]

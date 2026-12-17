@@ -1,0 +1,279 @@
+[
+  {
+    "id": "GLV001",
+    "name": "Original White",
+    "group": "Classic gloves",
+    "palette": []
+  },
+  {
+    "id": "GLV002",
+    "name": "Matte Black",
+    "group": "Classic gloves",
+    "palette": [
+      "#101116",
+      "#35353a"
+    ]
+  },
+  {
+    "id": "GLV003",
+    "name": "Cream White",
+    "group": "Classic gloves",
+    "palette": [
+      "#b99d78",
+      "#fff4dc"
+    ]
+  },
+  {
+    "id": "GLV004",
+    "name": "Crimson Red",
+    "group": "Classic gloves",
+    "palette": [
+      "#67021c",
+      "#ee1740"
+    ]
+  },
+  {
+    "id": "GLV005",
+    "name": "Royal Blue",
+    "group": "Classic gloves",
+    "palette": [
+      "#091863",
+      "#325fff"
+    ]
+  },
+  {
+    "id": "GLV006",
+    "name": "Emerald Green",
+    "group": "Classic gloves",
+    "palette": [
+      "#014029",
+      "#12bd75"
+    ]
+  },
+  {
+    "id": "GLV007",
+    "name": "Purple",
+    "group": "Classic gloves",
+    "palette": [
+      "#30075f",
+      "#a345fa"
+    ]
+  },
+  {
+    "id": "GLV008",
+    "name": "Orange",
+    "group": "Classic gloves",
+    "palette": [
+      "#9d3200",
+      "#ff9010"
+    ]
+  },
+  {
+    "id": "GLV009",
+    "name": "Brown Leather",
+    "group": "Classic gloves",
+    "palette": [
+      "#33180f",
+      "#a55c33"
+    ]
+  },
+  {
+    "id": "GLV010",
+    "name": "Black Leather",
+    "group": "Classic gloves",
+    "palette": [
+      "#090808",
+      "#514742"
+    ]
+  },
+  {
+    "id": "GLV011",
+    "name": "Metallic Gold",
+    "group": "Luxury gloves",
+    "palette": [
+      "#8b4705",
+      "#ffc538"
+    ]
+  },
+  {
+    "id": "GLV012",
+    "name": "Silver",
+    "group": "Luxury gloves",
+    "palette": [
+      "#525e70",
+      "#d5deeb"
+    ]
+  },
+  {
+    "id": "GLV013",
+    "name": "Rose Gold",
+    "group": "Luxury gloves",
+    "palette": [
+      "#8f4641",
+      "#ffbaaa"
+    ]
+  },
+  {
+    "id": "GLV014",
+    "name": "Platinum",
+    "group": "Luxury gloves",
+    "palette": [
+      "#757989",
+      "#ebf2ff"
+    ]
+  },
+  {
+    "id": "GLV015",
+    "name": "Diamond",
+    "group": "Luxury gloves",
+    "palette": [
+      "#40759b",
+      "#caf6ff"
+    ]
+  },
+  {
+    "id": "GLV016",
+    "name": "Ruby",
+    "group": "Luxury gloves",
+    "palette": [
+      "#500321",
+      "#ff174b"
+    ]
+  },
+  {
+    "id": "GLV017",
+    "name": "Emerald",
+    "group": "Luxury gloves",
+    "palette": [
+      "#00382b",
+      "#00e89d"
+    ]
+  },
+  {
+    "id": "GLV018",
+    "name": "Sapphire",
+    "group": "Luxury gloves",
+    "palette": [
+      "#041852",
+      "#125dff"
+    ]
+  },
+  {
+    "id": "GLV019",
+    "name": "Pearlescent",
+    "group": "Luxury gloves",
+    "palette": [
+      "#ae97c5",
+      "#fff1e9"
+    ]
+  },
+  {
+    "id": "GLV020",
+    "name": "Velvet",
+    "group": "Luxury gloves",
+    "palette": [
+      "#320422",
+      "#9b165a"
+    ]
+  },
+  {
+    "id": "GLV021",
+    "name": "Robotic Metal",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#1e293b",
+      "#91a8bf"
+    ]
+  },
+  {
+    "id": "GLV022",
+    "name": "Carbon Fibre",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#10141c",
+      "#444e5d"
+    ]
+  },
+  {
+    "id": "GLV023",
+    "name": "Holographic",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#544998",
+      "#62ecff",
+      "#f78bff",
+      "#99ffde"
+    ]
+  },
+  {
+    "id": "GLV024",
+    "name": "Rainbow Chrome",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#452051",
+      "#ff4262",
+      "#ffd642",
+      "#39ed90",
+      "#489aff",
+      "#b959ff"
+    ]
+  },
+  {
+    "id": "GLV025",
+    "name": "Neon Cyan",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#006686",
+      "#16fbff"
+    ]
+  },
+  {
+    "id": "GLV026",
+    "name": "Neon Purple",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#4a009f",
+      "#c845ff"
+    ]
+  },
+  {
+    "id": "GLV027",
+    "name": "Neon Green",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#037329",
+      "#59ff15"
+    ]
+  },
+  {
+    "id": "GLV028",
+    "name": "Galaxy",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#180843",
+      "#6642ec",
+      "#dc65df",
+      "#387dff"
+    ]
+  },
+  {
+    "id": "GLV029",
+    "name": "Molten Lava",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#57080a",
+      "#ff4610",
+      "#ffc20a",
+      "#ff3900"
+    ]
+  },
+  {
+    "id": "GLV030",
+    "name": "Ice Crystal",
+    "group": "Futuristic gloves",
+    "palette": [
+      "#2769ae",
+      "#a1edff"
+    ]
+  }
+]

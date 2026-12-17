@@ -1,0 +1,1142 @@
+[
+  {
+    "id": "ACC001",
+    "name": "No Accessory",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "none",
+        "src": null
+      },
+      "straight": {
+        "status": "none",
+        "src": null
+      },
+      "right": {
+        "status": "none",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC002",
+    "name": "Coffee Cup",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC003",
+    "name": "Tea Cup",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC004",
+    "name": "Smartphone",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC005",
+    "name": "Water Bottle",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC006",
+    "name": "Umbrella",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC007",
+    "name": "Shopping Bag",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC008",
+    "name": "Ice Cream",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC009",
+    "name": "Pizza Slice",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC010",
+    "name": "Donut",
+    "group": "Everyday accessories",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC011",
+    "name": "Laptop",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC012",
+    "name": "Tablet",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC013",
+    "name": "Gaming Controller",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC014",
+    "name": "Handheld Console",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC015",
+    "name": "VR Controller",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC016",
+    "name": "Camera",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC017",
+    "name": "Microphone",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC018",
+    "name": "Drone",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC019",
+    "name": "Mechanical Keyboard",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC020",
+    "name": "Robot Companion",
+    "group": "Technology and gaming",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC021",
+    "name": "Paintbrush",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC022",
+    "name": "Paint Palette",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC023",
+    "name": "Sketchbook",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC024",
+    "name": "Digital Stylus",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC025",
+    "name": "Colour Palette",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC026",
+    "name": "Magic Pencil",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC027",
+    "name": "Notebook",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC028",
+    "name": "Book",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC029",
+    "name": "Quill",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC030",
+    "name": "Scroll",
+    "group": "Art and creativity",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC031",
+    "name": "Bitcoin Coin",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC032",
+    "name": "Ethereum Coin",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC033",
+    "name": "HOJ Gold Coin",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC034",
+    "name": "NFT Artwork",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC035",
+    "name": "Hardware Wallet",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC036",
+    "name": "Diamond Token",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC037",
+    "name": "Crypto Treasure Chest",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC038",
+    "name": "Blockchain Cube",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC039",
+    "name": "Golden Key",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC040",
+    "name": "Digital Wallet",
+    "group": "Web3 and crypto",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC041",
+    "name": "Gold Sceptre",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC042",
+    "name": "Diamond Sceptre",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC043",
+    "name": "Golden Goblet",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC044",
+    "name": "Luxury Briefcase",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC045",
+    "name": "Bouquet of Roses",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC046",
+    "name": "Gemstone",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC047",
+    "name": "Gold Bar",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC048",
+    "name": "Crystal Orb",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC049",
+    "name": "Royal Flag",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC050",
+    "name": "Golden Trophy",
+    "group": "Luxury and royal",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC051",
+    "name": "Magic Wand",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC052",
+    "name": "Wizard Staff",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC053",
+    "name": "Lightning Orb",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC054",
+    "name": "Flaming Orb",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC055",
+    "name": "Ice Crystal",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC056",
+    "name": "Mini Dragon",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC057",
+    "name": "Magic Lantern",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC058",
+    "name": "Balloon",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC059",
+    "name": "Teddy Bear",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ACC060",
+    "name": "Floating Planet",
+    "group": "Fantasy and fun",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  }
+]

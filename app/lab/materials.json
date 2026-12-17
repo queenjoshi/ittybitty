@@ -1,0 +1,1142 @@
+[
+  {
+    "id": "MAT001",
+    "name": "Original Glossy",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "original",
+        "src": null
+      },
+      "straight": {
+        "status": "original",
+        "src": null
+      },
+      "right": {
+        "status": "original",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT002",
+    "name": "Matte",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT003",
+    "name": "Satin",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT004",
+    "name": "Polished Lacquer",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT005",
+    "name": "Soft Touch",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT006",
+    "name": "Ceramic",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT007",
+    "name": "Porcelain",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT008",
+    "name": "Enamel",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT009",
+    "name": "Frosted",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT010",
+    "name": "Velvet",
+    "group": "Classic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT011",
+    "name": "Gold",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT012",
+    "name": "Silver",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT013",
+    "name": "Rose Gold",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT014",
+    "name": "Platinum",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT015",
+    "name": "Bronze",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT016",
+    "name": "Copper",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT017",
+    "name": "Titanium",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT018",
+    "name": "Chrome",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT019",
+    "name": "Brushed Metal",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT020",
+    "name": "Liquid Gold",
+    "group": "Precious metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT021",
+    "name": "Diamond",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT022",
+    "name": "Ruby",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT023",
+    "name": "Emerald",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT024",
+    "name": "Sapphire",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT025",
+    "name": "Amethyst",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT026",
+    "name": "Opal",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT027",
+    "name": "Jade",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT028",
+    "name": "Obsidian",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT029",
+    "name": "Onyx",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT030",
+    "name": "Aquamarine",
+    "group": "Gemstones",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT031",
+    "name": "Pearlescent",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT032",
+    "name": "Mother of Pearl",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT033",
+    "name": "Holographic",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT034",
+    "name": "Iridescent",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT035",
+    "name": "Rainbow Chrome",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT036",
+    "name": "Silver Glitter",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT037",
+    "name": "Gold Glitter",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT038",
+    "name": "Crystal",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT039",
+    "name": "Transparent Glass",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT040",
+    "name": "Frosted Glass",
+    "group": "Luxury and iridescent",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT041",
+    "name": "White Marble",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT042",
+    "name": "Black Marble",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT043",
+    "name": "Carbon Fibre",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT044",
+    "name": "Granite",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT045",
+    "name": "Natural Wood",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT046",
+    "name": "Leather",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT047",
+    "name": "Bamboo",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT048",
+    "name": "Sandstone",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT049",
+    "name": "Concrete",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT050",
+    "name": "Dragon Scales",
+    "group": "Natural and textured",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT051",
+    "name": "Galaxy",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT052",
+    "name": "Nebula",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT053",
+    "name": "Stardust",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT054",
+    "name": "Molten Lava",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT055",
+    "name": "Fire",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT056",
+    "name": "Ice Crystal",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT057",
+    "name": "Lightning",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT058",
+    "name": "Water",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT059",
+    "name": "Cosmic Energy",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "MAT060",
+    "name": "Neon Plasma",
+    "group": "Cosmic and elemental",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  }
+]

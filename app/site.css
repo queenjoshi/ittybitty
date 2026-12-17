@@ -1,0 +1,29 @@
+.itty-footer,.itty-info,.wallet-box{font:500 16px/1.55 Arial,sans-serif;color:#351c50}
+.itty-footer{background:#301b46;color:#fff9ee;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;padding:56px max(5vw,(100vw - 1240px)/2);border-top:6px solid #ffda42}
+.itty-footer nav{display:grid;align-content:start;gap:8px}
+.itty-footer strong{color:#9af1d9;margin-bottom:6px}
+.itty-footer a,.itty-info a{color:inherit;text-decoration:none}
+.itty-footer a:hover,.itty-info a:hover{text-decoration:underline}
+.itty-footer .itty-name,.itty-info header a,.itty-actions,.itty-info header{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.itty-actions{justify-self:end}
+.itty-footer p{font-size:14px;color:#e1d0fa}
+.itty-info{background:linear-gradient(125deg,#ffdf96,#ffd3ea 45%,#c5bcff);padding:24px 5vw 70px;min-height:80vh}
+.itty-info header{justify-content:space-between;max-width:1240px;margin:auto}
+.itty-info article,.wallet-box{background:#fff9ee;border:3px solid #351c50;box-shadow:5px 6px #351c50;border-radius:28px;padding:clamp(22px,4vw,50px);max-width:710px;margin:48px auto 0}
+.itty-info h1{font-size:clamp(32px,5vw,58px);line-height:1.05;letter-spacing:-.045em;margin:0 0 28px}
+.itty-info h2,.itty-info summary{font-size:20px;margin:0;font-weight:800}
+.itty-info section,.itty-info details{padding:18px 0;border-top:1px solid #351c5030}
+.itty-info summary{cursor:pointer}
+.itty-info p{margin:8px 0}
+body button.connect-itty,.wallet-box button,.itty-info article a{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:2px solid #351c50;background:#9af1d9;color:#351c50;border-radius:40px;box-shadow:1px 2px #351c50;font:700 14px Arial,sans-serif;cursor:pointer;padding:11px 15px;white-space:nowrap;justify-self:end}
+body button.connect-itty:hover,.wallet-box button:hover,.itty-info article a:hover{background:#ffda42}
+.wallet-box{margin:auto;width:min(360px,75vw);padding:26px}
+.wallet-box::backdrop{background:#260f45a8}
+.wallet-box h2{margin:6px 0}
+.wallet-box button{margin:6px 6px 4px 0}
+.wallet-box .dismiss{float:right;margin:0;padding:6px 11px;font-size:20px;background:#ffd3ea}
+.wallet-box code{display:block;overflow-wrap:anywhere;margin-bottom:14px}
+.wallet-box [role=alert]{color:#99153a}
+@media(max-width:1240px){body button.connect-itty span{display:none}body button.connect-itty{padding:10px}.itty-actions{gap:6px}}
+@media(max-width:950px){.itty-footer{grid-template-columns:1fr 1fr;font-size:14px;gap:26px 12px}.launch header .dark{display:none}}
+@media(max-width:600px){body .world .world-header .house,body .ittylab header .house{font-size:0;gap:0}body .world .world-header .house img,body .ittylab header .house img{width:32px;height:32px}.itty-footer .itty-name{font-size:17px;gap:4px}.itty-footer img{width:34px;height:34px}}

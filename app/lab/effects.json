@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "EFX001",
+    "name": "No Effect",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "approved",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "approved",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX002",
+    "name": "Golden Aura",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX003",
+    "name": "Diamond Sparkles",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX004",
+    "name": "Silver Sparkles",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX005",
+    "name": "Gold Dust",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX006",
+    "name": "Floating Diamonds",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX007",
+    "name": "Pearl Particles",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX008",
+    "name": "Royal Halo",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX009",
+    "name": "Golden Rings",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX010",
+    "name": "Luxury Shimmer",
+    "group": "Luxury effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX011",
+    "name": "Fire Flames",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX012",
+    "name": "Blue Flames",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX013",
+    "name": "Electric Lightning",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX014",
+    "name": "Purple Lightning",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX015",
+    "name": "Ice Crystals",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX016",
+    "name": "Water Splash",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX017",
+    "name": "Wind Swirl",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX018",
+    "name": "Molten Lava",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX019",
+    "name": "Smoke",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX020",
+    "name": "Frost Aura",
+    "group": "Elemental effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX021",
+    "name": "Galaxy Aura",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX022",
+    "name": "Nebula Clouds",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX023",
+    "name": "Stardust",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX024",
+    "name": "Floating Stars",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX025",
+    "name": "Orbiting Planets",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX026",
+    "name": "Saturn Rings",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX027",
+    "name": "Cosmic Portal",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX028",
+    "name": "Solar Flare",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX029",
+    "name": "Moonlight Aura",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX030",
+    "name": "Celestial Energy",
+    "group": "Cosmic effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX031",
+    "name": "Glitch Overlay",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX032",
+    "name": "Holographic Aura",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX033",
+    "name": "Pixel Particles",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX034",
+    "name": "Digital Matrix",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX035",
+    "name": "Neon Outline",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX036",
+    "name": "Cyber Energy",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX037",
+    "name": "Electric Grid",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX038",
+    "name": "Laser Rings",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX039",
+    "name": "RGB Split",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX040",
+    "name": "Floating Code",
+    "group": "Digital effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX041",
+    "name": "Magic Circle",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX042",
+    "name": "Floating Hearts",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX043",
+    "name": "Floating Petals",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX044",
+    "name": "Butterflies",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX045",
+    "name": "Mystical Runes",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX046",
+    "name": "Rainbow Aura",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX047",
+    "name": "Angel Halo",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX048",
+    "name": "Shadow Aura",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX049",
+    "name": "Zodiac Symbols",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  },
+  {
+    "id": "EFX050",
+    "name": "HOJ Golden Aura",
+    "group": "Magical effects",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null,
+        "backSrc": null,
+        "frontSrc": null
+      }
+    }
+  }
+]

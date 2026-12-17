@@ -1,0 +1,577 @@
+[
+  {
+    "id": "BRW001",
+    "name": "Original Natural",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "adapted",
+        "src": "/itty/eyebrows/straight/BRW001-source.png",
+        "clip": "original-natural-brows",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/eyebrows/straight/BRW001-source.png",
+        "clip": "original-natural-brows"
+      },
+      "right": {
+        "status": "adapted",
+        "src": "/itty/eyebrows/straight/BRW001-source.png",
+        "clip": "original-natural-brows",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "BRW002",
+    "name": "Thick",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW003",
+    "name": "Thin",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW004",
+    "name": "Straight",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW005",
+    "name": "Arched",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW006",
+    "name": "Rounded",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW007",
+    "name": "Angular",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW008",
+    "name": "Bushy",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW009",
+    "name": "Tapered",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW010",
+    "name": "Unibrow",
+    "group": "Natural shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW011",
+    "name": "Chill",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW012",
+    "name": "Hype",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW013",
+    "name": "Fierce",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW014",
+    "name": "Glitch",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW015",
+    "name": "Focused",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW016",
+    "name": "Relaxed",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW017",
+    "name": "Surprised",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW018",
+    "name": "Confused",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW019",
+    "name": "Mischievous",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW020",
+    "name": "Raised Single Brow",
+    "group": "Expressive shapes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW021",
+    "name": "Black",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW022",
+    "name": "Dark Brown",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW023",
+    "name": "Light Brown",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW024",
+    "name": "Blonde",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW025",
+    "name": "Ginger",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW026",
+    "name": "White",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW027",
+    "name": "Silver",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW028",
+    "name": "Metallic Gold",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW029",
+    "name": "Neon Purple",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BRW030",
+    "name": "Holographic",
+    "group": "Premium finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  }
+]

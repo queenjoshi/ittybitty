@@ -1,0 +1,275 @@
+[
+  {
+    "id": "blue",
+    "name": "Blue",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-blue.png"
+  },
+  {
+    "id": "red",
+    "name": "Red",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-red.png"
+  },
+  {
+    "id": "purple",
+    "name": "Purple",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-purple.png"
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-orange.png"
+  },
+  {
+    "id": "green",
+    "name": "Green",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-green.png"
+  },
+  {
+    "id": "black",
+    "name": "Black",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-black.png"
+  },
+  {
+    "id": "white",
+    "name": "White",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-white.png"
+  },
+  {
+    "id": "neon-cyan",
+    "name": "Neon Cyan",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-neon-cyan.png"
+  },
+  {
+    "id": "neon-lime",
+    "name": "Neon Lime",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-neon-lime.png"
+  },
+  {
+    "id": "neon-magenta",
+    "name": "Neon Magenta",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-neon-magenta.png"
+  },
+  {
+    "id": "neon-orange",
+    "name": "Neon Orange",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-neon-orange.png"
+  },
+  {
+    "id": "neon-purple",
+    "name": "Neon Purple",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-neon-purple.png"
+  },
+  {
+    "id": "neon-yellow",
+    "name": "Neon Yellow",
+    "pose": "left",
+    "category": "Body colour",
+    "src": "/itty/left-neon-yellow.png"
+  },
+  {
+    "id": "blue",
+    "name": "Blue",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-blue.png"
+  },
+  {
+    "id": "red",
+    "name": "Red",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-red.png"
+  },
+  {
+    "id": "purple",
+    "name": "Purple",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-purple.png"
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-orange.png"
+  },
+  {
+    "id": "green",
+    "name": "Green",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-green.png"
+  },
+  {
+    "id": "black",
+    "name": "Black",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-black.png"
+  },
+  {
+    "id": "white",
+    "name": "White",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-white.png"
+  },
+  {
+    "id": "neon-cyan",
+    "name": "Neon Cyan",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-neon-cyan.png"
+  },
+  {
+    "id": "neon-lime",
+    "name": "Neon Lime",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-neon-lime.png"
+  },
+  {
+    "id": "neon-magenta",
+    "name": "Neon Magenta",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-neon-magenta.png"
+  },
+  {
+    "id": "neon-orange",
+    "name": "Neon Orange",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-neon-orange.png"
+  },
+  {
+    "id": "neon-purple",
+    "name": "Neon Purple",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-neon-purple.png"
+  },
+  {
+    "id": "neon-yellow",
+    "name": "Neon Yellow",
+    "pose": "straight",
+    "category": "Body colour",
+    "src": "/itty/straight-neon-yellow.png"
+  },
+  {
+    "id": "blue",
+    "name": "Blue",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-blue.png"
+  },
+  {
+    "id": "red",
+    "name": "Red",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-red.png"
+  },
+  {
+    "id": "purple",
+    "name": "Purple",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-purple.png"
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-orange.png"
+  },
+  {
+    "id": "green",
+    "name": "Green",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-green.png"
+  },
+  {
+    "id": "black",
+    "name": "Black",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-black.png"
+  },
+  {
+    "id": "white",
+    "name": "White",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-white.png"
+  },
+  {
+    "id": "neon-cyan",
+    "name": "Neon Cyan",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-neon-cyan.png"
+  },
+  {
+    "id": "neon-lime",
+    "name": "Neon Lime",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-neon-lime.png"
+  },
+  {
+    "id": "neon-magenta",
+    "name": "Neon Magenta",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-neon-magenta.png"
+  },
+  {
+    "id": "neon-orange",
+    "name": "Neon Orange",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-neon-orange.png"
+  },
+  {
+    "id": "neon-purple",
+    "name": "Neon Purple",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-neon-purple.png"
+  },
+  {
+    "id": "neon-yellow",
+    "name": "Neon Yellow",
+    "pose": "right",
+    "category": "Body colour",
+    "src": "/itty/right-neon-yellow.png"
+  }
+]

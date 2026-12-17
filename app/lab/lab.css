@@ -1,0 +1,305 @@
+.ittylab {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(10px, 2vw, 20px);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #100d17;
+  color: #f6eedc;
+  padding: clamp(10px, 2vw, 24px);
+  font-family: Arial, sans-serif;
+}
+
+.ittylab, .ittylab * {
+  box-sizing: border-box;
+}
+
+.ittylab header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #5c4830;
+  padding-bottom: 12px;
+}
+
+.ittylab header img {
+  width: clamp(38px, 5vw, 64px);
+  height: auto;
+}
+
+.ittylab h1 {
+  margin: 4px 0;
+  font-size: clamp(21px, 3vw, 32px);
+  letter-spacing: .15em;
+  color: #e9c675;
+}
+
+.ittylab header span {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.ittylab small {
+  color: #c5a96d;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+.ittylab .labgrid {
+  display: grid;
+  grid-template-areas: "traits preview layers";
+  grid-template-columns: clamp(170px, 18vw, 220px) minmax(0, 1fr) clamp(180px, 20vw, 260px);
+  gap: clamp(8px, 1.6vw, 20px);
+  min-height: 0;
+}
+
+.ittylab .trait-panel { grid-area: traits; }
+.ittylab .layer-panel { grid-area: layers; }
+
+.ittylab aside,
+.ittylab .preview-panel {
+  min-width: 0;
+  min-height: 0;
+  background: #191421;
+  border: 1px solid #3e304b;
+  border-radius: 16px;
+  padding: clamp(8px, 1.2vw, 16px);
+}
+
+.ittylab .trait-panel,
+.ittylab .layer-panel {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-color: #5f4b6c transparent;
+}
+
+.ittylab .preview-panel {
+  grid-area: preview;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.ittylab h2 {
+  font-size: 17px;
+}
+
+.ittylab button {
+  background: #241d30;
+  border: 1px solid #4b3c58;
+  color: inherit;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.ittylab button.on {
+  border-color: #e5bd65;
+  background: #403221;
+}
+
+.ittylab nav {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.ittylab nav button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  gap: 4px;
+}
+
+.ittylab .poses,
+.ittylab .actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ittylab .poses {
+  margin: 12px 0;
+}
+
+.ittylab .stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  container-type: size;
+}
+
+.ittylab .stage span {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 8px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #100d17b3;
+  color: #f6eedc;
+  font-size: 9px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+.ittylab .stage canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: min(100cqw, 80.02853cqh);
+  height: auto;
+  aspect-ratio: 1122 / 1402;
+}
+
+.ittylab .preview-panel p {
+  margin: 0;
+}
+
+.ittylab .choices {
+  display: grid;
+  gap: 8px;
+}
+
+.ittylab .gold {
+  background: #e5bd65;
+  color: #17101b;
+  font-weight: bold;
+}
+
+.ittylab p {
+  font-size: 13px;
+  color: #c9bed2;
+}
+
+@media (max-width: 760px) {
+  .ittylab .labgrid {
+    grid-template-areas: "preview preview" "traits layers";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 5fr) minmax(0, 4fr);
+  }
+
+  .ittylab header span {
+    display: none;
+  }
+
+  .ittylab button {
+    padding: 7px;
+    font-size: 12px;
+  }
+
+  .ittylab .preview-panel {
+    gap: 5px;
+  }
+}
+
+
+.ittylab .catalog-group {
+  display: grid;
+  gap: 6px;
+}
+
+.ittylab .catalog-group h3 {
+  color: #e9c675;
+  font-size: 13px;
+  margin: 12px 0 3px;
+}
+
+.ittylab .catalog-group button {
+  text-align: left;
+}
+
+.ittylab .catalog-group button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.ittylab .catalog-group button small {
+  display: block;
+  margin-top: 4px;
+  text-transform: none;
+}
+
+/* Preview-only motion; static PNG export is unchanged. */
+@keyframes itty-bob{0%,100%{transform:translate(0,0)}50%{transform:translateY(-1.5%)}}.itty-motion-bob{animation:itty-bob 3s ease-in-out infinite}
+@keyframes itty-bounce{0%,100%{transform:translate(0,0)}50%{transform:translateY(-2%)}}.itty-motion-bounce{animation:itty-bounce 1.4s ease-in-out infinite}
+@keyframes itty-hover{0%,100%{transform:translate(0,0)}50%{transform:translateY(-1%)}}.itty-motion-hover{animation:itty-hover 4s ease-in-out infinite}
+@keyframes itty-sway{0%,100%{transform:translate(0,0)}25%{transform:translateX(1%)}75%{transform:translateX(-1%)}}.itty-motion-sway{animation:itty-sway 4s ease-in-out infinite}
+@keyframes itty-vibrate{0%,100%{transform:translate(0,0)}25%{transform:translateX(0.3%)}75%{transform:translateX(-0.3%)}}.itty-motion-vibrate{animation:itty-vibrate 0.3s ease-in-out infinite}
+@keyframes itty-gravity{0%,100%{transform:translate(0,0)}50%{transform:translate(1%,-2%)}}.itty-motion-gravity{animation:itty-gravity 5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){[class*="itty-motion-"]{animation:none!important}}
+
+.ittylab .eye-colours {
+  margin-bottom: 18px;
+}
+
+.ittylab .eye-colours h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #e9c675;
+}
+
+.ittylab .eye-colours .choices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.ittylab .eye-colours .choices button {
+  padding: 7px;
+  text-align: left;
+  font-size: 11px;
+}
+
+.ittylab .eye-colours label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 9px;
+  font-size: 12px;
+}
+
+.ittylab .iris-swatch {
+  display: inline-block;
+  vertical-align: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.ittylab .clear-trait { margin-top: 10px; }
+.ittylab button:disabled { opacity: .5; cursor: not-allowed; }
+.ittylab .itty-motion-pulse { animation: itty-pulse 2.1s ease-in-out infinite alternate; }
+@keyframes itty-pulse {
+  from { filter: drop-shadow(0 0 3px #55fff5); }
+  to { filter: drop-shadow(0 0 22px #ba55ff) drop-shadow(0 0 8px #55fff5); }
+}
+.ittylab .itty-motion-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #ffe8ab 1px, transparent 2px),
+    radial-gradient(circle, #fff9 1px, transparent 1.5px);
+  background-size: 91px 103px, 67px 83px;
+  animation: itty-dust 7s linear infinite;
+}
+@keyframes itty-dust { to { background-position: 91px -206px, 0 -249px; } }
+.ittylab .itty-motion-glitch { animation: itty-glitch 2.8s steps(1) infinite; }
+@keyframes itty-glitch {
+  0%, 68%, 76%, 100% { filter: none; }
+  70%, 74% { filter: drop-shadow(6px 0 #f04aaf) drop-shadow(-6px 0 #4befff); }
+  72% { filter: drop-shadow(-8px 1px #fc00ab) drop-shadow(8px -1px #42ffff); }
+}
+.ittylab .itty-motion-gold { animation: itty-gold 3s ease-in-out infinite; }
+@keyframes itty-gold {
+  0%, 65%, 100% { filter: drop-shadow(0 0 4px #e9af4355); }
+  80% { filter: brightness(1.23) sepia(.3) drop-shadow(0 0 18px #ffd373); }
+}

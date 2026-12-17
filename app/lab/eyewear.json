@@ -1,0 +1,762 @@
+[
+  {
+    "id": "EWR001",
+    "name": "No Eyewear",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "none",
+        "src": null
+      },
+      "straight": {
+        "status": "none",
+        "src": null
+      },
+      "right": {
+        "status": "none",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR002",
+    "name": "Round Glasses",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR003",
+    "name": "Square Glasses",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR004",
+    "name": "Rectangle Glasses",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR005",
+    "name": "Oval Glasses",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR006",
+    "name": "Reading Glasses",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR007",
+    "name": "Rimless Glasses",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR008",
+    "name": "Half-Rim Glasses",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR009",
+    "name": "Vintage Glasses",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR010",
+    "name": "Classic Monocle",
+    "group": "Classic eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR011",
+    "name": "Aviators",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR012",
+    "name": "Wayfarers",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR013",
+    "name": "Oversized Sunglasses",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR014",
+    "name": "Sport Sunglasses",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR015",
+    "name": "Black Shades",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR016",
+    "name": "Mirrored Sunglasses",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR017",
+    "name": "Rainbow Sunglasses",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR018",
+    "name": "Retro Sunglasses",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR019",
+    "name": "Flame Sunglasses",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR020",
+    "name": "Pixel Glasses",
+    "group": "Streetwear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR021",
+    "name": "Gold Frames",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR022",
+    "name": "Silver Frames",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR023",
+    "name": "Rose Gold Frames",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR024",
+    "name": "Platinum Frames",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR025",
+    "name": "Diamond Frames",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR026",
+    "name": "Ruby Frames",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR027",
+    "name": "Emerald Frames",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR028",
+    "name": "Pearl Frames",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR029",
+    "name": "HOJ Signature Glasses",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR030",
+    "name": "Royal Monocle",
+    "group": "Luxury eyewear",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR031",
+    "name": "Cyberpunk Visor",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR032",
+    "name": "VR Headset",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR033",
+    "name": "AR Glasses",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR034",
+    "name": "Robotic Eyepiece",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR035",
+    "name": "Holographic Glasses",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR036",
+    "name": "Neon Blue Visor",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR037",
+    "name": "Neon Purple Visor",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR038",
+    "name": "Galaxy Lenses",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR039",
+    "name": "Steampunk Goggles",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "EWR040",
+    "name": "Crystal Glasses",
+    "group": "Futuristic and fantasy",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  }
+]

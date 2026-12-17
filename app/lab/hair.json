@@ -1,0 +1,837 @@
+[
+  {
+    "id": "HAI001",
+    "name": "Bald",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "default",
+        "src": null
+      },
+      "straight": {
+        "status": "default",
+        "src": null
+      },
+      "right": {
+        "status": "default",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HAI002",
+    "name": "Buzz Cut",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI002.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI002-source.png",
+        "clip": "buzz-cut-hair"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI002.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI003",
+    "name": "Crew Cut",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI003.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI003.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI003.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI004",
+    "name": "Side Part",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI004.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI004.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI004.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI005",
+    "name": "Slick Back",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI005.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI005.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI005.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI006",
+    "name": "Comb Over",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI006.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI006.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI006.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI007",
+    "name": "French Crop",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI007.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI007.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI007.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI008",
+    "name": "Classic Pompadour",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI008.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI008.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI008.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI009",
+    "name": "Short Curly",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI009.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI009.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI009.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI010",
+    "name": "Short Wavy",
+    "group": "Classic hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI010.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI010.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI010.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI011",
+    "name": "Undercut",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI011.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI011.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI011.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI012",
+    "name": "Textured Fringe",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI012.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI012.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI012.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI013",
+    "name": "Messy Quiff",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI013.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI013.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI013.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI014",
+    "name": "Fade",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI014.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI014.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI014.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI015",
+    "name": "Mohawk",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI015.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI015.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI015.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI016",
+    "name": "Faux Hawk",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI016.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI016.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI016.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI017",
+    "name": "Spiky Hair",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI017.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI017.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI017.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI018",
+    "name": "Curtain Hair",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI018.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI018.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI018.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI019",
+    "name": "Broccoli Cut",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI019.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI019.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI019.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI020",
+    "name": "Messy Hair",
+    "group": "Modern hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI020.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI020.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI020.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI021",
+    "name": "Man Bun",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI021.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI021.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI021.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI022",
+    "name": "Top Knot",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI022.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI022.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI022.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI023",
+    "name": "Ponytail",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI023.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI023.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI023.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI024",
+    "name": "Shoulder Length",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI024.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI024.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI024.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI025",
+    "name": "Long Wavy",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI025.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI025-uninterrupted.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI025.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI026",
+    "name": "Long Straight",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI026.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI026.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI026.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI027",
+    "name": "Dreadlocks",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI027.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI027.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI027.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI028",
+    "name": "Cornrows",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI028.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI028.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI028.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI029",
+    "name": "Braided Hair",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI029.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI029-double-braid.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI029.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI030",
+    "name": "Afro",
+    "group": "Long hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI030.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI030.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI030.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI031",
+    "name": "Anime Spikes",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI031.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI031.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI031.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI032",
+    "name": "Royal Waves",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI032.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI032.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI032.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI033",
+    "name": "Viking Braids",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HAI034",
+    "name": "Cyberpunk Hair",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "pending",
+        "src": null
+      },
+      "straight": {
+        "status": "pending",
+        "src": null
+      },
+      "right": {
+        "status": "pending",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "HAI035",
+    "name": "Flaming Hair",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI035.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI035.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI035.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI036",
+    "name": "Ice Crystal Hair",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI036.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI036.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI036.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI037",
+    "name": "Metallic Hair",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI037.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI037.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI037.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI038",
+    "name": "Galaxy Hair",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI038.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI038.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI038.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI039",
+    "name": "Lightning Hair",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI039.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI039.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI039.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "HAI040",
+    "name": "Cloud Hair",
+    "group": "Fantasy hairstyles",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/hair/left/HAI040.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/hair/straight/HAI040.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/hair/right/HAI040.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  }
+]

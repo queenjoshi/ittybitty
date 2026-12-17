@@ -1,0 +1,477 @@
+[
+  {
+    "id": "BND001",
+    "name": "Original Gold",
+    "group": "Classic metals",
+    "poses": {
+      "left": {
+        "status": "original",
+        "src": null
+      },
+      "straight": {
+        "status": "original",
+        "src": null
+      },
+      "right": {
+        "status": "original",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND002",
+    "name": "Polished Silver",
+    "group": "Classic metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND003",
+    "name": "Rose Gold",
+    "group": "Classic metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND004",
+    "name": "Platinum",
+    "group": "Classic metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND005",
+    "name": "Bronze",
+    "group": "Classic metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND006",
+    "name": "Copper",
+    "group": "Classic metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND007",
+    "name": "Titanium",
+    "group": "Classic metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND008",
+    "name": "Black Chrome",
+    "group": "Classic metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND009",
+    "name": "Brushed Steel",
+    "group": "Classic metals",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND010",
+    "name": "Diamond Encrusted",
+    "group": "Luxury finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND011",
+    "name": "Ruby Encrusted",
+    "group": "Luxury finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND012",
+    "name": "Emerald Encrusted",
+    "group": "Luxury finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND013",
+    "name": "Sapphire Encrusted",
+    "group": "Luxury finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND014",
+    "name": "Amethyst Encrusted",
+    "group": "Luxury finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND015",
+    "name": "Pearl Inlay",
+    "group": "Luxury finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND016",
+    "name": "Engraved HOJ",
+    "group": "Luxury finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND017",
+    "name": "Royal Gold Filigree",
+    "group": "Luxury finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND018",
+    "name": "Holographic",
+    "group": "Futuristic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND019",
+    "name": "Rainbow Chrome",
+    "group": "Futuristic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND020",
+    "name": "Neon Blue",
+    "group": "Futuristic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND021",
+    "name": "Neon Purple",
+    "group": "Futuristic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND022",
+    "name": "Neon Green",
+    "group": "Futuristic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND023",
+    "name": "Carbon Fibre",
+    "group": "Futuristic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND024",
+    "name": "Galaxy Metal",
+    "group": "Futuristic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "BND025",
+    "name": "Molten Gold",
+    "group": "Futuristic finishes",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  }
+]

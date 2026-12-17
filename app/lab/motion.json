@@ -1,0 +1,282 @@
+[
+  {
+    "id": "MOT001",
+    "name": "Static",
+    "group": "Character motion",
+    "status": "preview",
+    "css": null
+  },
+  {
+    "id": "MOT002",
+    "name": "Floating Bob",
+    "group": "Character motion",
+    "status": "preview",
+    "css": "bob"
+  },
+  {
+    "id": "MOT003",
+    "name": "Gentle Bounce",
+    "group": "Character motion",
+    "status": "preview",
+    "css": "bounce"
+  },
+  {
+    "id": "MOT004",
+    "name": "Breathing Motion",
+    "group": "Character motion",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT005",
+    "name": "Royal Hover",
+    "group": "Character motion",
+    "status": "preview",
+    "css": "hover"
+  },
+  {
+    "id": "MOT006",
+    "name": "Soft Sway",
+    "group": "Character motion",
+    "status": "preview",
+    "css": "sway"
+  },
+  {
+    "id": "MOT007",
+    "name": "Energy Vibration",
+    "group": "Character motion",
+    "status": "preview",
+    "css": "vibrate"
+  },
+  {
+    "id": "MOT008",
+    "name": "Zero Gravity",
+    "group": "Character motion",
+    "status": "preview",
+    "css": "gravity"
+  },
+  {
+    "id": "MOT009",
+    "name": "Gold Shimmer",
+    "group": "Luxury animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT010",
+    "name": "Silver Glitter",
+    "group": "Luxury animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT011",
+    "name": "Diamond Sparkles",
+    "group": "Luxury animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT012",
+    "name": "Pearl Shimmer",
+    "group": "Luxury animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT013",
+    "name": "Moving Gold Dust",
+    "group": "Luxury animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT014",
+    "name": "Floating Gems",
+    "group": "Luxury animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT015",
+    "name": "Metallic Reflection",
+    "group": "Luxury animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT016",
+    "name": "Crystal Pulse",
+    "group": "Luxury animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT017",
+    "name": "Moving Flames",
+    "group": "Elemental animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT018",
+    "name": "Blue Fire",
+    "group": "Elemental animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT019",
+    "name": "Electric Lightning",
+    "group": "Elemental animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT020",
+    "name": "Ice Particles",
+    "group": "Elemental animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT021",
+    "name": "Flowing Water",
+    "group": "Elemental animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT022",
+    "name": "Wind Swirl",
+    "group": "Elemental animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT023",
+    "name": "Moving Smoke",
+    "group": "Elemental animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT024",
+    "name": "Lava Flow",
+    "group": "Elemental animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT025",
+    "name": "Orbiting Planets",
+    "group": "Cosmic animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT026",
+    "name": "Rotating Galaxy",
+    "group": "Cosmic animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT027",
+    "name": "Moving Nebula",
+    "group": "Cosmic animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT028",
+    "name": "Falling Stars",
+    "group": "Cosmic animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT029",
+    "name": "Cosmic Energy Pulse",
+    "group": "Cosmic animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT030",
+    "name": "Meteor Shower",
+    "group": "Cosmic animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT031",
+    "name": "Celestial Rings",
+    "group": "Cosmic animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT032",
+    "name": "Stardust Flow",
+    "group": "Cosmic animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT033",
+    "name": "Neon Glow Pulse",
+    "group": "Digital animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT034",
+    "name": "Glitch Overlay",
+    "group": "Digital animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT035",
+    "name": "Holographic Shift",
+    "group": "Digital animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT036",
+    "name": "RGB Pulse",
+    "group": "Digital animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT037",
+    "name": "Digital Rain",
+    "group": "Digital animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT038",
+    "name": "Pixel Dissolve",
+    "group": "Digital animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT039",
+    "name": "Laser Scan",
+    "group": "Digital animations",
+    "status": "pending",
+    "css": null
+  },
+  {
+    "id": "MOT040",
+    "name": "Rainbow Cycle",
+    "group": "Digital animations",
+    "status": "pending",
+    "css": null
+  }
+]

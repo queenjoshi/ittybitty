@@ -1,0 +1,390 @@
+[
+  {
+    "id": "HCL001",
+    "name": "Jet Black",
+    "group": "Natural colours",
+    "palette": [
+      "#07080c",
+      "#4d5361"
+    ]
+  },
+  {
+    "id": "HCL002",
+    "name": "Natural Black",
+    "group": "Natural colours",
+    "palette": [
+      "#130e0d",
+      "#62544f"
+    ]
+  },
+  {
+    "id": "HCL003",
+    "name": "Dark Brown",
+    "group": "Natural colours",
+    "palette": [
+      "#21120d",
+      "#805339"
+    ]
+  },
+  {
+    "id": "HCL004",
+    "name": "Chocolate Brown",
+    "group": "Natural colours",
+    "palette": [
+      "#321911",
+      "#a66640"
+    ]
+  },
+  {
+    "id": "HCL005",
+    "name": "Chestnut",
+    "group": "Natural colours",
+    "palette": [
+      "#391912",
+      "#c5754b"
+    ]
+  },
+  {
+    "id": "HCL006",
+    "name": "Light Brown",
+    "group": "Natural colours",
+    "palette": [
+      "#482a1b",
+      "#cb9c72"
+    ]
+  },
+  {
+    "id": "HCL007",
+    "name": "Golden Blonde",
+    "group": "Natural colours",
+    "palette": [
+      "#5b3814",
+      "#ffe291"
+    ]
+  },
+  {
+    "id": "HCL008",
+    "name": "Platinum Blonde",
+    "group": "Natural colours",
+    "palette": [
+      "#55493c",
+      "#fff7df"
+    ]
+  },
+  {
+    "id": "HCL009",
+    "name": "Ginger",
+    "group": "Natural colours",
+    "palette": [
+      "#4e1f11",
+      "#ff9953"
+    ]
+  },
+  {
+    "id": "HCL010",
+    "name": "Natural White",
+    "group": "Natural colours",
+    "palette": [
+      "#5b606e",
+      "#fffdf8"
+    ]
+  },
+  {
+    "id": "HCL011",
+    "name": "Electric Blue",
+    "group": "Fashion colours",
+    "palette": [
+      "#071549",
+      "#469cff"
+    ]
+  },
+  {
+    "id": "HCL012",
+    "name": "Royal Purple",
+    "group": "Fashion colours",
+    "palette": [
+      "#1c0e40",
+      "#b477ff"
+    ]
+  },
+  {
+    "id": "HCL013",
+    "name": "Crimson Red",
+    "group": "Fashion colours",
+    "palette": [
+      "#3b0716",
+      "#ff5064"
+    ]
+  },
+  {
+    "id": "HCL014",
+    "name": "Pastel Pink",
+    "group": "Fashion colours",
+    "palette": [
+      "#694255",
+      "#ffc7db"
+    ]
+  },
+  {
+    "id": "HCL015",
+    "name": "Lavender",
+    "group": "Fashion colours",
+    "palette": [
+      "#4e3d70",
+      "#e4cbff"
+    ]
+  },
+  {
+    "id": "HCL016",
+    "name": "Turquoise",
+    "group": "Fashion colours",
+    "palette": [
+      "#093641",
+      "#68fff1"
+    ]
+  },
+  {
+    "id": "HCL017",
+    "name": "Emerald Green",
+    "group": "Fashion colours",
+    "palette": [
+      "#092d23",
+      "#53db91"
+    ]
+  },
+  {
+    "id": "HCL018",
+    "name": "Neon Green",
+    "group": "Fashion colours",
+    "palette": [
+      "#173a08",
+      "#bcff4a"
+    ]
+  },
+  {
+    "id": "HCL019",
+    "name": "Neon Orange",
+    "group": "Fashion colours",
+    "palette": [
+      "#572009",
+      "#ffb242"
+    ]
+  },
+  {
+    "id": "HCL020",
+    "name": "Neon Magenta",
+    "group": "Fashion colours",
+    "palette": [
+      "#560747",
+      "#ff77ed"
+    ]
+  },
+  {
+    "id": "HCL021",
+    "name": "Metallic Gold",
+    "group": "Luxury finishes",
+    "palette": [
+      "#3b2305",
+      "#ffd870"
+    ]
+  },
+  {
+    "id": "HCL022",
+    "name": "Silver",
+    "group": "Luxury finishes",
+    "palette": [
+      "#383c45",
+      "#e7eff9"
+    ]
+  },
+  {
+    "id": "HCL023",
+    "name": "Rose Gold",
+    "group": "Luxury finishes",
+    "palette": [
+      "#523032",
+      "#ffbbab"
+    ]
+  },
+  {
+    "id": "HCL024",
+    "name": "Copper",
+    "group": "Luxury finishes",
+    "palette": [
+      "#462013",
+      "#e59663"
+    ]
+  },
+  {
+    "id": "HCL025",
+    "name": "Platinum",
+    "group": "Luxury finishes",
+    "palette": [
+      "#414656",
+      "#f4f9ff"
+    ]
+  },
+  {
+    "id": "HCL026",
+    "name": "Pearlescent",
+    "group": "Luxury finishes",
+    "palette": [
+      "#605571",
+      "#fff7f3"
+    ]
+  },
+  {
+    "id": "HCL027",
+    "name": "Diamond",
+    "group": "Luxury finishes",
+    "palette": [
+      "#36516d",
+      "#eefcff"
+    ]
+  },
+  {
+    "id": "HCL028",
+    "name": "Chrome",
+    "group": "Luxury finishes",
+    "palette": [
+      "#171c28",
+      "#f1f7ff"
+    ]
+  },
+  {
+    "id": "HCL029",
+    "name": "Holographic",
+    "group": "Luxury finishes",
+    "palette": [
+      "#473269",
+      "#f6d3ff"
+    ]
+  },
+  {
+    "id": "HCL030",
+    "name": "Iridescent",
+    "group": "Luxury finishes",
+    "palette": [
+      "#263b54",
+      "#d7ffff"
+    ]
+  },
+  {
+    "id": "HCL031",
+    "name": "Black to Gold",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#120f13",
+      "#777380",
+      "#7f4d11",
+      "#ffdf7e"
+    ]
+  },
+  {
+    "id": "HCL032",
+    "name": "Black to Red",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#160d14",
+      "#756672",
+      "#640417",
+      "#ff4f52"
+    ]
+  },
+  {
+    "id": "HCL033",
+    "name": "Blue to Purple",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#0c225f",
+      "#69aaff",
+      "#301063",
+      "#d795ff"
+    ]
+  },
+  {
+    "id": "HCL034",
+    "name": "Pink to Lavender",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#713f62",
+      "#ffc0e3",
+      "#534073",
+      "#d1bdff"
+    ]
+  },
+  {
+    "id": "HCL035",
+    "name": "Rainbow",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#641726",
+      "#ff7580",
+      "#70400d",
+      "#ffd857",
+      "#0e523d",
+      "#80fabe",
+      "#222d8c",
+      "#86a4ff",
+      "#532272",
+      "#f0a2ff"
+    ]
+  },
+  {
+    "id": "HCL036",
+    "name": "Galaxy",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#151037",
+      "#7460dc",
+      "#42145b",
+      "#f39bdf",
+      "#122953",
+      "#84d9ff"
+    ]
+  },
+  {
+    "id": "HCL037",
+    "name": "Fire",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#3e0819",
+      "#e74e31",
+      "#8f280d",
+      "#ff974f",
+      "#824508",
+      "#fff1a5"
+    ]
+  },
+  {
+    "id": "HCL038",
+    "name": "Frosted Ice",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#102e59",
+      "#5797df",
+      "#486f95",
+      "#e8fcff"
+    ]
+  },
+  {
+    "id": "HCL039",
+    "name": "Golden Highlights",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#28170f",
+      "#8a573a",
+      "#ffe192"
+    ]
+  },
+  {
+    "id": "HCL040",
+    "name": "Silver Highlights",
+    "group": "Fantasy and gradients",
+    "palette": [
+      "#231a17",
+      "#806656",
+      "#e3edf8"
+    ]
+  }
+]

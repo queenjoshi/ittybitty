@@ -1,0 +1,735 @@
+[
+  {
+    "id": "PAT001",
+    "name": "Plain",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "original",
+        "src": null
+      },
+      "straight": {
+        "status": "original",
+        "src": null
+      },
+      "right": {
+        "status": "original",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "PAT002",
+    "name": "HOJ Monogram",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT002.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT002.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT002.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT003",
+    "name": "HOJ Signature",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT003.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT003.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT003.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT004",
+    "name": "HOJ Engraved",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT004.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT004.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT004.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT005",
+    "name": "Flowers",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT005.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT005.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT005.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT006",
+    "name": "White Polka Dots",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT006.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT006.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT006.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT007",
+    "name": "Stripes",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT007.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT007.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT007.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT008",
+    "name": "Diamond",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT008.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT008.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT008.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT009",
+    "name": "Honeycomb",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT009.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT009.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT009.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT010",
+    "name": "Baroque",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT010.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT010.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT010.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT011",
+    "name": "Circuit Board",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT011.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT011.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT011.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT012",
+    "name": "Stars",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT012.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT012.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT012.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT013",
+    "name": "Hearts",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT013.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT013.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT013.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT014",
+    "name": "Dragon Scales",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT014.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT014.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT014.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT015",
+    "name": "Quilted",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT015.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT015.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT015.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT016",
+    "name": "Zodiac",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT016.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT016.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT016.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT017",
+    "name": "Celtic",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT017.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT017.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT017.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT018",
+    "name": "Geometric",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT018.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT018.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT018.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT019",
+    "name": "Gemstones",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT019.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT019.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT019.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT020",
+    "name": "Liquid Metal",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT020.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT020.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT020.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT021",
+    "name": "Butterflies",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT021.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT021.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT021.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT022",
+    "name": "Celestial",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT022.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT022.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT022.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT023",
+    "name": "Botanical Vines",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT023.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT023.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT023.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT024",
+    "name": "Ocean Waves",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT024.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT024.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT024.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT025",
+    "name": "Pixel Blocks",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT025.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT025.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT025.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT026",
+    "name": "Flames",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT026.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT026.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT026.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT027",
+    "name": "Lightning",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT027.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT027.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT027.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT028",
+    "name": "Snowflakes",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT028.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT028.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT028.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT029",
+    "name": "Feathers",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT029.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT029.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT029.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT030",
+    "name": "Roses",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT030.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT030.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT030.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT031",
+    "name": "Musical Notes",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT031.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT031.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT031.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT032",
+    "name": "Mathematics",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT032.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT032.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT032.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT033",
+    "name": "Camouflage",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT033.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT033.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT033.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT034",
+    "name": "Paisley",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT034.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT034.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT034.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  },
+  {
+    "id": "PAT035",
+    "name": "Art Deco",
+    "group": "3D body patterns",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/patterns/left/PAT035.png",
+        "adaptedFrom": "straight"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/patterns/straight/PAT035.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/patterns/right/PAT035.png",
+        "adaptedFrom": "straight"
+      }
+    }
+  }
+]

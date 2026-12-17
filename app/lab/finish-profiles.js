@@ -1,0 +1,35 @@
+// Each finish defines a palette, a surface structure and how much body colour it retains.
+export const materials = [
+  null,
+  ['b78d55', 'matte', 1], ['d6baa0', 'satin', .94], ['dcac70', 'lacquer', .95],
+  ['c4a78e', 'soft', .9], ['dce6e8', 'ceramic', .23], ['f7f3e6', 'porcelain', .12],
+  ['c3d9ed', 'enamel', .68], ['b7d0d9', 'frost', .46], ['823f66', 'velvet', .46],
+  ['e5ae37', 'metal', .08], ['bdc8d3', 'metal', .08], ['e5ad99', 'metal', .08],
+  ['dde0e5', 'metal', .07], ['a46b3a', 'metal', .08], ['ce7147', 'metal', .08],
+  ['737e91', 'brushed', .08], ['c3d8e4', 'chrome', .05], ['9da8b3', 'brushed', .08],
+  ['ffc341', 'liquid', .06],
+  ['ceeaff', 'facet', .08], ['c82044', 'facet', .08], ['159966', 'facet', .08],
+  ['255bce', 'facet', .08], ['a460dc', 'facet', .08], ['ccdedd', 'opal', .08],
+  ['68b588', 'jade', .08], ['26253a', 'facet', .05], ['343140', 'onyx', .05],
+  ['51c4d5', 'facet', .08],
+  ['f1e7e5', 'pearl', .1], ['ddcfca', 'nacre', .1], ['b9bfeb', 'holo', .12],
+  ['94b4ce', 'iridescent', .14], ['a6adbd', 'rainbow', .09],
+  ['aab6cb', 'glitter', .1], ['be8d3f', 'glitter', .1],
+  ['c2d1f4', 'facet', .1], ['96c8ce', 'glass', .1], ['a9c8ce', 'frost', .15],
+  ['f1eeeb', 'marble', .06], ['35323c', 'marble', .06],
+  ['434651', 'carbon', .08], ['89858d', 'granite', .08], ['a46c3e', 'wood', .08],
+  ['70443a', 'leather', .1], ['bbab63', 'bamboo', .08], ['c69264', 'sand', .1],
+  ['89878b', 'concrete', .08], ['536c52', 'scales', .2],
+  ['30205d', 'galaxy', .08], ['873b86', 'nebula', .08], ['47438b', 'stardust', .08],
+  ['fe5c22', 'lava', .08], ['ff7424', 'fire', .08], ['98d9f6', 'ice', .08],
+  ['474bba', 'lightning', .12], ['368ebd', 'water', .12], ['6955d4', 'energy', .12],
+  ['cd36ec', 'plasma', .12],
+];
+
+export const erasers = [
+  null,
+  ['24232b', 'satin'], ['c82441', 'lacquer'], ['306dff', 'lacquer'], ['ad45f9', 'lacquer'],
+  ['71e82c', 'enamel'], ['ff742a', 'enamel'], ['f1e8e7', 'pearl'],
+  ['eebf55', 'metal'], ['becbdb', 'chrome'], ['e5a693', 'metal'], ['b5abe9', 'holo'],
+  ['d6ebff', 'facet'], ['e380bb', 'glitter'], ['4d337e', 'galaxy'], ['e866ac', 'glass'],
+];

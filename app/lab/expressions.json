@@ -1,0 +1,520 @@
+[
+  {
+    "id": "EXP001",
+    "name": "Chill",
+    "gesture": "Hands behind head",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP001-reference/chill-face.png",
+        "backSrc": "/itty/expressions/left/EXP001-reference/chill-back.png",
+        "frontSrc": "/itty/expressions/left/EXP001-reference/chill-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP001-reference/face.png",
+        "backSrc": "/itty/expressions/straight/EXP001-reference/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP001-reference/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP001-reference/chill-face.png",
+        "backSrc": "/itty/expressions/right/EXP001-reference/chill-back.png",
+        "frontSrc": "/itty/expressions/right/EXP001-reference/chill-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP002",
+    "name": "Hype",
+    "gesture": "Both hands raised",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP002/face.png",
+        "backSrc": "/itty/expressions/left/EXP002/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP002/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP002/face.png",
+        "backSrc": "/itty/expressions/straight/EXP002/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP002/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP002/face.png",
+        "backSrc": "/itty/expressions/right/EXP002/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP002/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP003",
+    "name": "Fierce",
+    "gesture": "Clenched fists",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP003/face.png",
+        "backSrc": "/itty/expressions/left/EXP003/matched-back.png",
+        "frontSrc": "/itty/expressions/left/EXP003/matched-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP003/face.png",
+        "backSrc": "/itty/expressions/straight/EXP003/matched-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP003/matched-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP003/face.png",
+        "backSrc": "/itty/expressions/right/EXP003/matched-back.png",
+        "frontSrc": "/itty/expressions/right/EXP003/matched-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP004",
+    "name": "Glitch",
+    "gesture": "Robotic hand gestures",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP004/face.png",
+        "backSrc": "/itty/expressions/left/EXP004/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP004/arms-front.png",
+        "preserveArmFinish": true
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP004/face.png",
+        "backSrc": "/itty/expressions/straight/EXP004/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP004/arms-front.png",
+        "preserveArmFinish": true
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP004/face.png",
+        "backSrc": "/itty/expressions/right/EXP004/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP004/arms-front.png",
+        "preserveArmFinish": true
+      }
+    }
+  },
+  {
+    "id": "EXP005",
+    "name": "Focused",
+    "gesture": "Hand on chin",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP005-reference/face.png",
+        "backSrc": "/itty/expressions/left/EXP005-reference/matched-back.png",
+        "frontSrc": "/itty/expressions/left/EXP005-reference/matched-front.png",
+        "shadeFront": true
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP005-reference/face.png",
+        "backSrc": "/itty/expressions/straight/EXP005-reference/matched-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP005-reference/matched-front.png",
+        "shadeFront": true
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP005-reference/face.png",
+        "backSrc": "/itty/expressions/right/EXP005-reference/matched-back.png",
+        "frontSrc": "/itty/expressions/right/EXP005-reference/matched-front.png",
+        "shadeFront": true
+      }
+    }
+  },
+  {
+    "id": "EXP006",
+    "name": "Relaxed",
+    "gesture": "Eyes closed · Hands behind head",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP006-reference/face.png",
+        "backSrc": "/itty/expressions/left/EXP006-reference/relaxed-back.png",
+        "frontSrc": "/itty/expressions/left/EXP006-reference/relaxed-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP006-reference/face.png",
+        "backSrc": "/itty/expressions/straight/EXP006-reference/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP006-reference/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP006-reference/face.png",
+        "backSrc": "/itty/expressions/right/EXP006-reference/relaxed-back.png",
+        "frontSrc": "/itty/expressions/right/EXP006-reference/relaxed-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP007",
+    "name": "Happy",
+    "gesture": "Waving hand",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP007/face.png",
+        "backSrc": "/itty/expressions/left/EXP007/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP007/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP007/face.png",
+        "backSrc": "/itty/expressions/straight/EXP007/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP007/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP007/face.png",
+        "backSrc": "/itty/expressions/right/EXP007/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP007/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP008",
+    "name": "Confident",
+    "gesture": "Hands on hips",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP008/face.png",
+        "backSrc": "/itty/expressions/left/EXP008/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP008/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP008/face.png",
+        "backSrc": "/itty/expressions/straight/EXP008/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP008/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP008/face.png",
+        "backSrc": "/itty/expressions/right/EXP008/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP008/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP009",
+    "name": "Cool",
+    "gesture": "Peace sign and sunglasses",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP009/face.png",
+        "backSrc": "/itty/expressions/left/EXP009/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP009/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP009/face.png",
+        "backSrc": "/itty/expressions/straight/EXP009/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP009/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP009/face.png",
+        "backSrc": "/itty/expressions/right/EXP009/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP009/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP010",
+    "name": "Excited",
+    "gesture": "Double thumbs up",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP010/face.png",
+        "backSrc": "/itty/expressions/left/EXP010/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP010/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP010/face.png",
+        "backSrc": "/itty/expressions/straight/EXP010/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP010/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP010/face.png",
+        "backSrc": "/itty/expressions/right/EXP010/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP010/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP011",
+    "name": "Angry",
+    "gesture": "Crossed arms",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP011/face.png",
+        "frontSrc": "/itty/expressions/left/EXP011/arms-front.png",
+        "backSrc": "/itty/expressions/left/EXP011/arms-back.png",
+        "preserveArmFinish": true
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP011/face.png",
+        "frontSrc": "/itty/expressions/straight/EXP011/arms-front.png",
+        "backSrc": "/itty/expressions/straight/EXP011/arms-back.png",
+        "preserveArmFinish": true
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP011/face.png",
+        "frontSrc": "/itty/expressions/right/EXP011/arms-front.png",
+        "backSrc": "/itty/expressions/right/EXP011/arms-back.png",
+        "preserveArmFinish": true
+      }
+    }
+  },
+  {
+    "id": "EXP012",
+    "name": "Confused",
+    "gesture": "Scratching head",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP012/face.png",
+        "backSrc": "/itty/expressions/left/EXP012/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP012/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP012/face.png",
+        "backSrc": "/itty/expressions/straight/EXP012/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP012/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP012/face.png",
+        "backSrc": "/itty/expressions/right/EXP012/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP012/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP013",
+    "name": "Surprised",
+    "gesture": "Open palms",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP013/face.png",
+        "backSrc": "/itty/expressions/left/EXP013/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP013/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP013/face.png",
+        "backSrc": "/itty/expressions/straight/EXP013/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP013/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP013/face.png",
+        "backSrc": "/itty/expressions/right/EXP013/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP013/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP014",
+    "name": "Mischievous",
+    "gesture": "Rubbing hands",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP014/face.png",
+        "backSrc": "/itty/expressions/left/EXP014/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP014/arms-front.png",
+        "shadeFront": true
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP014/face.png",
+        "backSrc": "/itty/expressions/straight/EXP014/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP014/arms-front.png",
+        "shadeFront": true
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP014/face.png",
+        "backSrc": "/itty/expressions/right/EXP014/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP014/arms-front.png",
+        "shadeFront": true
+      }
+    }
+  },
+  {
+    "id": "EXP015",
+    "name": "Sad",
+    "gesture": "Drooping arms",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP015/face.png",
+        "backSrc": "/itty/expressions/left/EXP015/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP015/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP015/face.png",
+        "backSrc": "/itty/expressions/straight/EXP015/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP015/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP015/face.png",
+        "backSrc": "/itty/expressions/right/EXP015/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP015/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP016",
+    "name": "Love",
+    "gesture": "Finger heart",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP016/face.png",
+        "backSrc": "/itty/expressions/left/EXP016/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP016/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP016/face.png",
+        "backSrc": "/itty/expressions/straight/EXP016/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP016/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP016/face.png",
+        "backSrc": "/itty/expressions/right/EXP016/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP016/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP017",
+    "name": "Thinking",
+    "gesture": "Hand on chin, pointing up",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP017/face.png",
+        "backSrc": "/itty/expressions/left/EXP017/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP017/arms-front.png",
+        "shadeFront": true
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP017/face.png",
+        "backSrc": "/itty/expressions/straight/EXP017/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP017/arms-front.png",
+        "shadeFront": true
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP017/face.png",
+        "backSrc": "/itty/expressions/right/EXP017/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP017/arms-front.png",
+        "shadeFront": true
+      }
+    }
+  },
+  {
+    "id": "EXP018",
+    "name": "Celebration",
+    "gesture": "Victory gesture",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP018/face.png",
+        "backSrc": "/itty/expressions/left/EXP018/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP018/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP018/face.png",
+        "backSrc": "/itty/expressions/straight/EXP018/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP018/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP018/face.png",
+        "backSrc": "/itty/expressions/right/EXP018/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP018/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP019",
+    "name": "Greeting",
+    "gesture": "Royal wave",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP019-gold/face.png",
+        "backSrc": "/itty/expressions/left/EXP019-gold/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP019-gold/arms-front.png"
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP019-gold/face.png",
+        "backSrc": "/itty/expressions/straight/EXP019-gold/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP019-gold/arms-front.png"
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP019-gold/face.png",
+        "backSrc": "/itty/expressions/right/EXP019-gold/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP019-gold/arms-front.png"
+      }
+    }
+  },
+  {
+    "id": "EXP020",
+    "name": "Sleepy",
+    "gesture": "Covering a yawn",
+    "poses": {
+      "left": {
+        "status": "approved",
+        "src": "/itty/expressions/left/EXP020/face.png",
+        "backSrc": "/itty/expressions/left/EXP020/arms-back.png",
+        "frontSrc": "/itty/expressions/left/EXP020/arms-front.png",
+        "shadeFront": true
+      },
+      "straight": {
+        "status": "approved",
+        "src": "/itty/expressions/straight/EXP020/face.png",
+        "backSrc": "/itty/expressions/straight/EXP020/arms-back.png",
+        "frontSrc": "/itty/expressions/straight/EXP020/arms-front.png",
+        "shadeFront": true
+      },
+      "right": {
+        "status": "approved",
+        "src": "/itty/expressions/right/EXP020/face.png",
+        "backSrc": "/itty/expressions/right/EXP020/arms-back.png",
+        "frontSrc": "/itty/expressions/right/EXP020/arms-front.png",
+        "shadeFront": true
+      }
+    }
+  }
+]

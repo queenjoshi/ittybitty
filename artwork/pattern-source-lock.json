@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "PAT017",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT017-straight.png",
+    "layer": "public/itty/patterns/straight/PAT017.png",
+    "source_sha256": "d94242c0896bb8c8b3f51b7e69c6b55e89e160b34b0ffccdd2283273998b99b1",
+    "layer_sha256": "368ee401d013148228d972821dd0b6b72a75cff8f5118c06db6919eb5120fc69",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT018",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT018-straight.png",
+    "layer": "public/itty/patterns/straight/PAT018.png",
+    "source_sha256": "ef15310200d9cf0f4e42fce4de4a1c764d73a0136c6b280c6f6966fd5d9553e8",
+    "layer_sha256": "c946f52604fa72bf6c116263dc762a6796a5ae869a7d5fb66b0238cafb36e4b8",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT019",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT019-straight.png",
+    "layer": "public/itty/patterns/straight/PAT019.png",
+    "source_sha256": "7d4ed7b027977c654102087ad91e4e73ad0834047849db4368d99dc353559159",
+    "layer_sha256": "e8bef7d2aee0c0d2f3dcf7d68e15eca843795fb3f1343bf7c5f68a6aef8c5158",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT020",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT020-straight.png",
+    "layer": "public/itty/patterns/straight/PAT020.png",
+    "source_sha256": "8d87d51de6e13c02747719b5494f1a1cf3bcab7d03b31d08fa3d2bdc91a69de7",
+    "layer_sha256": "6abe7cd12ba2a246140969544e551c540ee846566c043c64902b594e4e2fc52e",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT021",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT021-straight.png",
+    "layer": "public/itty/patterns/straight/PAT021.png",
+    "source_sha256": "ac03f692878b8b2b453e9da1fe626712f9054c1b850bfec84b2be4adf1f54be6",
+    "layer_sha256": "1c857db68631c6ff6e775c39c130996c266807542b96cdfd029a5539bbe38317",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT022",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT022-straight.png",
+    "layer": "public/itty/patterns/straight/PAT022.png",
+    "source_sha256": "0074b7faec0b047cab66802fd191f78a2ae4e05defd52fc09b7076f880a514ef",
+    "layer_sha256": "94f7edecdb55fac90114aea573c378e293db384152986e5f52726cf69da14e94",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT023",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT023-straight.png",
+    "layer": "public/itty/patterns/straight/PAT023.png",
+    "source_sha256": "4d40555c82c9a8e5de42229f3f30773b956017dbc17fb4fc29024063df992d89",
+    "layer_sha256": "bc2788904c82ee4d4fb2bd304d41bdb3c9d6767e11cca9c6a9514810bdbf9e4f",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT024",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT024-straight.png",
+    "layer": "public/itty/patterns/straight/PAT024.png",
+    "source_sha256": "c4ce1d0088ae07a40401501bcc94b5d984456e47f79bcfae663cb2949352d29b",
+    "layer_sha256": "ce7d81b1cb57b92f9bd85cc409dcdcf13c6db6e7d75dea4eb966f929e2bf07a6",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT025",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT025-straight.png",
+    "layer": "public/itty/patterns/straight/PAT025.png",
+    "source_sha256": "8577379daeee97c9d242187bc713154dc38115416874b9a3bde28c6dc262a313",
+    "layer_sha256": "8b9883deb7faf4402b50cd5dd4df7ad6042e06e5d85e85f480a95ced730b5039",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT026",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT026-straight.png",
+    "layer": "public/itty/patterns/straight/PAT026.png",
+    "source_sha256": "c0d8e777b636f54101ac739c3aaee5d6eb8886fb5f824922f69fc56512aa9981",
+    "layer_sha256": "0a49e4230b202e6f00785cd256eb3b5656c36d5bd6bda036cda3a7abe3df5c7c",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT027",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT027-straight.png",
+    "layer": "public/itty/patterns/straight/PAT027.png",
+    "source_sha256": "028cf066e18771fd0c66ce1a6d8d71cb1cc78004dd9321c4718258e491593306",
+    "layer_sha256": "bf2699ea7bdbd9262590d68738b9b729ff62c621dcce9519fefc39b471221f03",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT028",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT028-straight.png",
+    "layer": "public/itty/patterns/straight/PAT028.png",
+    "source_sha256": "7f0382694b8324cb33020f2f6b42fcc78d732f2acc6d0ce1bd113b4a37e581d1",
+    "layer_sha256": "c5aa417cd12ed66648a6b60e703fc6f1806eb479d2731294a8505c49ae19203b",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT029",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT029-straight.png",
+    "layer": "public/itty/patterns/straight/PAT029.png",
+    "source_sha256": "98d51f8f3831913cacdde5191e46c8cf90d29f7f45be27463d968ee4982af683",
+    "layer_sha256": "eae364ce44ae0b016a33aebf9df005892363ad6c23b054743b13c141429f9584",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT030",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT030-straight.png",
+    "layer": "public/itty/patterns/straight/PAT030.png",
+    "source_sha256": "9c32e3680fbe39aebf5fb2eca8ebfcfafc1ca47ba50c7672ed8b9f672baf0de5",
+    "layer_sha256": "d99e1714372a0d0a451092f7e1aa0e52de00b9bee1a4d84c1abf254c132e934f",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT031",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT031-straight.png",
+    "layer": "public/itty/patterns/straight/PAT031.png",
+    "source_sha256": "e923bd1a2ea0905fae92b7a22ca35b8d79a468b2102d75e920f809b8ba113da7",
+    "layer_sha256": "91072d8bb572ae625ac03ba3166e980e5f5a14b1d7c028b743ad7f6cb8f40656",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT032",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT032-straight.png",
+    "layer": "public/itty/patterns/straight/PAT032.png",
+    "source_sha256": "3c4f22bc7d8d6378a30911e78da051ff2a6dad494cc12c33a9db6c0cf9339ff4",
+    "layer_sha256": "47fa071c05f207cb8d21cabb913c5384f57c4dcbddffcaf8e8e29dd7bde1bc8c",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT033",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT033-straight.png",
+    "layer": "public/itty/patterns/straight/PAT033.png",
+    "source_sha256": "546eb9d0abda672de8bd255d24265c009c99d883e435562894fc7e90b484a880",
+    "layer_sha256": "81de21807bfaf4f1f51ed2a3b8006e276e3d6f8f65bee8133296dd0aa90f4cdd",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT034",
+    "pose": "straight",
+    "source": "artwork/originals/patterns/straight/PAT034-straight.png",
+    "layer": "public/itty/patterns/straight/PAT034.png",
+    "source_sha256": "13f8e83bde56bbf957a884aec860760f06589f1b3e80fd5ae2b89e669f8e812e",
+    "layer_sha256": "7b75ec23b228ddb6dfa8697a740a6800cf1b234c999a3e3ea1f9b2a94c511b23",
+    "offset": [
+      7,
+      -3
+    ]
+  },
+  {
+    "id": "PAT002",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT002.png",
+    "layer": "public/itty/patterns/left/PAT002.png",
+    "source_sha256": "9a31a1452e65385cfbf4062e2316de159337743ca3f3ba25c96a6318ab08e3d7",
+    "layer_sha256": "318bf7b5e2c90cba3fae76456867ce5cae63276c956cbc79b822e11b5685dbe1",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT003",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT003.png",
+    "layer": "public/itty/patterns/left/PAT003.png",
+    "source_sha256": "f2f62aa658d03085d240ee4c973a76547102117f2779a065b195564b072ef573",
+    "layer_sha256": "d1258b0df42cdd937dc0276f134c72d80de216bfa9e63d7d9c58465eef5803f8",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "straight barrel to left master centreline and width, clipped to barrel"
+  },
+  {
+    "id": "PAT004",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT004.png",
+    "layer": "public/itty/patterns/left/PAT004.png",
+    "source_sha256": "12c2064bb690decca3b4bb8b1fa7bc3a24a4a08bc25a95ce2aa6963352d2bd98",
+    "layer_sha256": "11cbe54d7c418a68fe3b73c55901d98712857c905e6f2e536dca47f0a55e13c3",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT005",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT005.png",
+    "layer": "public/itty/patterns/left/PAT005.png",
+    "source_sha256": "e594270581d400ad4c7ec9b42168774d63d4a4d0c2e2f204c4c2f45b265c68c9",
+    "layer_sha256": "50829b5ec841b709e4b7ce630c153c831fe721c3bcf9c0ac07824e91388e8c12",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT006",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT006.png",
+    "layer": "public/itty/patterns/left/PAT006.png",
+    "source_sha256": "560ae0e081384657cdab3bb28dda543156aba35ddaef4d46eeeb7815525a68ab",
+    "layer_sha256": "47cd68f379fa5bc723df4d8b83cb8c3b43c5ea23827c2bccc8ef5119d8914092",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT007",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT007.png",
+    "layer": "public/itty/patterns/left/PAT007.png",
+    "source_sha256": "4d6b493cb4bd910f85e1c5f5f53010c32b0b03f9ea6736cf062a39badedb225d",
+    "layer_sha256": "ef76dd6b1c53d16b1bdee23ce668917f998bd873b6a2803b7d292c8dd2a48e26",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT008",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT008.png",
+    "layer": "public/itty/patterns/left/PAT008.png",
+    "source_sha256": "b2d6004609e00470b14e15b65443e90245304076f51c380c0b8556bb19cc7cee",
+    "layer_sha256": "c8a73c4e72fc90627de255bf9e61c9c677e25deb39ca7e861318ec4d7da86186",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT009",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT009.png",
+    "layer": "public/itty/patterns/left/PAT009.png",
+    "source_sha256": "8f4cc6f8e6f17f9cf39fb9bf26113c855a608030b1992a11830aa2e87a4337f4",
+    "layer_sha256": "af61aad18887cc78f213af1891338e2780191e2b6cd824674efea6342f56bd65",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT010",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT010.png",
+    "layer": "public/itty/patterns/left/PAT010.png",
+    "source_sha256": "c9d4325e6b152f8918e8543111c66405d7a44ae9b645e1d0be9f595e73164f77",
+    "layer_sha256": "955d455097e112867427baee401d212f3380898765e4c5ba4699037eb6d96e80",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT011",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT011.png",
+    "layer": "public/itty/patterns/left/PAT011.png",
+    "source_sha256": "2fc605ee70b33be51c831ca063b07dc066bb66025248d361ffb3acd4cc5bfa44",
+    "layer_sha256": "4454aceb818439d74632536be062bec03d7272b5c3d8442ff87fec9b9f54174a",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT012",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT012.png",
+    "layer": "public/itty/patterns/left/PAT012.png",
+    "source_sha256": "a8529ff76b4e59030f6db9ec2acf660541354906f7c9e17e122e683a16fc93f4",
+    "layer_sha256": "bf22fae2b0701fd474b08783e25e0f49c8c23e9e38a04ca836bc6077aa665da7",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT013",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT013.png",
+    "layer": "public/itty/patterns/left/PAT013.png",
+    "source_sha256": "74784bdf121039c24227d0f90a4307e3957e0d0be737e0c936f0d0bef7878ed7",
+    "layer_sha256": "f871e61d5598bc43c8325ee72b6b8831dc202f529f8383c8eefbd266574cbc92",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT014",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT014.png",
+    "layer": "public/itty/patterns/left/PAT014.png",
+    "source_sha256": "eaa453c3db4a41dea799c1e91cd449818b12ccf6bd707e662264025ead2c801a",
+    "layer_sha256": "156ab3a44df42630ebb4c7ddcb6ba2253baeb2ff47676fa805aa930331b4cc35",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT015",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT015.png",
+    "layer": "public/itty/patterns/left/PAT015.png",
+    "source_sha256": "5d80b94f2258ddb642d33a02ccfe737cdb470f390f4df24c1ec71dfdf0e6cff7",
+    "layer_sha256": "ec0bc97f8d4493257a98c2d4badf578eb0695f111e224c5d37ac77f690b8cfdc",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT016",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT016.png",
+    "layer": "public/itty/patterns/left/PAT016.png",
+    "source_sha256": "2d7b0839cc0ef6d3c94af1d392a20dc126ae68248b6b74eab15bfb5d165ec1af",
+    "layer_sha256": "023eb51718ac7b961d03832ef86bd662924c9fd8fb07103046632e26db8d4e86",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT017",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT017.png",
+    "layer": "public/itty/patterns/left/PAT017.png",
+    "source_sha256": "368ee401d013148228d972821dd0b6b72a75cff8f5118c06db6919eb5120fc69",
+    "layer_sha256": "4c54f4766054fab6388ff9eab1aadd9c079a151b8411301a15af140adcbc271b",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT018",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT018.png",
+    "layer": "public/itty/patterns/left/PAT018.png",
+    "source_sha256": "c946f52604fa72bf6c116263dc762a6796a5ae869a7d5fb66b0238cafb36e4b8",
+    "layer_sha256": "b573cb5282ea1f3e37be7f751bf8fc0d3f08f12ebab08bb76498882ce860b875",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT019",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT019.png",
+    "layer": "public/itty/patterns/left/PAT019.png",
+    "source_sha256": "e8bef7d2aee0c0d2f3dcf7d68e15eca843795fb3f1343bf7c5f68a6aef8c5158",
+    "layer_sha256": "e065f91b9dd069f3debd2e1dd464c7f69b9b0ba519277bd60412543f04f113d0",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT020",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT020.png",
+    "layer": "public/itty/patterns/left/PAT020.png",
+    "source_sha256": "6abe7cd12ba2a246140969544e551c540ee846566c043c64902b594e4e2fc52e",
+    "layer_sha256": "c398cdb778900c5c836f9ee290cbcb51090b17809145416862daf12a17467686",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT021",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT021.png",
+    "layer": "public/itty/patterns/left/PAT021.png",
+    "source_sha256": "1c857db68631c6ff6e775c39c130996c266807542b96cdfd029a5539bbe38317",
+    "layer_sha256": "d6e2003bb097f48cec2e6f26f702910e917ccd11804000392f6d4df23efdb540",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT022",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT022.png",
+    "layer": "public/itty/patterns/left/PAT022.png",
+    "source_sha256": "94f7edecdb55fac90114aea573c378e293db384152986e5f52726cf69da14e94",
+    "layer_sha256": "20c3abc4b7f12ccf763db449564f4e31d3443cb9de85a51076bcb5c5a729ce8c",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT023",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT023.png",
+    "layer": "public/itty/patterns/left/PAT023.png",
+    "source_sha256": "bc2788904c82ee4d4fb2bd304d41bdb3c9d6767e11cca9c6a9514810bdbf9e4f",
+    "layer_sha256": "d8d3489da5683d2ce48849c6760ebfecc476ee785be3c59c5f7e0a5abb279831",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT024",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT024.png",
+    "layer": "public/itty/patterns/left/PAT024.png",
+    "source_sha256": "ce7d81b1cb57b92f9bd85cc409dcdcf13c6db6e7d75dea4eb966f929e2bf07a6",
+    "layer_sha256": "2526381c004f93c65e16509cdc6a87161012dc3689938ee04769a788848100d4",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT025",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT025.png",
+    "layer": "public/itty/patterns/left/PAT025.png",
+    "source_sha256": "8b9883deb7faf4402b50cd5dd4df7ad6042e06e5d85e85f480a95ced730b5039",
+    "layer_sha256": "f2b6f4967b5e95ec79f9be6f4258f028b37e9d1489938e8175d4a3515fbb4a0e",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT026",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT026.png",
+    "layer": "public/itty/patterns/left/PAT026.png",
+    "source_sha256": "0a49e4230b202e6f00785cd256eb3b5656c36d5bd6bda036cda3a7abe3df5c7c",
+    "layer_sha256": "7113223799eecc94ca0c2855eacdaf8ba48ce64a3a1c79b9a1ff6224773777af",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT027",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT027.png",
+    "layer": "public/itty/patterns/left/PAT027.png",
+    "source_sha256": "bf2699ea7bdbd9262590d68738b9b729ff62c621dcce9519fefc39b471221f03",
+    "layer_sha256": "262f344091d94c9cb3ff3465907e9f4fdbe5f514fb7f9041c4eeb8775a3acdf7",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT028",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT028.png",
+    "layer": "public/itty/patterns/left/PAT028.png",
+    "source_sha256": "c5aa417cd12ed66648a6b60e703fc6f1806eb479d2731294a8505c49ae19203b",
+    "layer_sha256": "f4825fffed201a9564b7d43760df1a16aeaac628646a335ef3dc7e807b602927",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT029",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT029.png",
+    "layer": "public/itty/patterns/left/PAT029.png",
+    "source_sha256": "eae364ce44ae0b016a33aebf9df005892363ad6c23b054743b13c141429f9584",
+    "layer_sha256": "2321f2b79bd2efb11f90e39cb787591011965db1545f1e704a5a97b9e972b985",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT030",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT030.png",
+    "layer": "public/itty/patterns/left/PAT030.png",
+    "source_sha256": "d99e1714372a0d0a451092f7e1aa0e52de00b9bee1a4d84c1abf254c132e934f",
+    "layer_sha256": "45994e415b362ddc8263a4955425524d358e2c76b4ac8f1bb1cc8eb190d1c482",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT031",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT031.png",
+    "layer": "public/itty/patterns/left/PAT031.png",
+    "source_sha256": "91072d8bb572ae625ac03ba3166e980e5f5a14b1d7c028b743ad7f6cb8f40656",
+    "layer_sha256": "e96802761f289b9307fffc7ee9dfc11a42d74db30a7b8bdc3f51e455488673f8",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT032",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT032.png",
+    "layer": "public/itty/patterns/left/PAT032.png",
+    "source_sha256": "47fa071c05f207cb8d21cabb913c5384f57c4dcbddffcaf8e8e29dd7bde1bc8c",
+    "layer_sha256": "db01c5b0101517cd2ca109cb2cd74bf2b66c83567d39dd968c572714e3461197",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT033",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT033.png",
+    "layer": "public/itty/patterns/left/PAT033.png",
+    "source_sha256": "81de21807bfaf4f1f51ed2a3b8006e276e3d6f8f65bee8133296dd0aa90f4cdd",
+    "layer_sha256": "f1a727e82b3c384d108a8d0ed1928e12d900f0ba49c4a9769c90f93b55f37109",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT034",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT034.png",
+    "layer": "public/itty/patterns/left/PAT034.png",
+    "source_sha256": "7b75ec23b228ddb6dfa8697a740a6800cf1b234c999a3e3ea1f9b2a94c511b23",
+    "layer_sha256": "1496cdece363b1eb3b6c8911c6ef737d9f851d2a1ab5a3a613c296cd05fe68b0",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT035",
+    "pose": "left",
+    "source": "public/itty/patterns/straight/PAT035.png",
+    "layer": "public/itty/patterns/left/PAT035.png",
+    "source_sha256": "ac4bddb4bcaac39db5a8adbaab79b606aa6ed9e86c0f8a2531c8bb71e217032f",
+    "layer_sha256": "aa2e2cad36f68797e9e2d977aa9b2a729fe5f909f3730c08cc265679702f39df",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT002",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT002.png",
+    "layer": "public/itty/patterns/right/PAT002.png",
+    "source_sha256": "9a31a1452e65385cfbf4062e2316de159337743ca3f3ba25c96a6318ab08e3d7",
+    "layer_sha256": "8deb6ef92ed2f91891c5ef2488baa4171a45409c9e92211b5ed9e3f0a6ae982d",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT003",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT003.png",
+    "layer": "public/itty/patterns/right/PAT003.png",
+    "source_sha256": "f2f62aa658d03085d240ee4c973a76547102117f2779a065b195564b072ef573",
+    "layer_sha256": "206905bddd6c319490347b68747de912b1f786e197fbd0e5a77a897a526884fa",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "straight barrel to right master centreline and width, clipped to barrel"
+  },
+  {
+    "id": "PAT004",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT004.png",
+    "layer": "public/itty/patterns/right/PAT004.png",
+    "source_sha256": "12c2064bb690decca3b4bb8b1fa7bc3a24a4a08bc25a95ce2aa6963352d2bd98",
+    "layer_sha256": "e8bad006d17ffbb857033cb7b3564dfdd21d4b5b0abfff690e22c1679b507940",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT005",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT005.png",
+    "layer": "public/itty/patterns/right/PAT005.png",
+    "source_sha256": "e594270581d400ad4c7ec9b42168774d63d4a4d0c2e2f204c4c2f45b265c68c9",
+    "layer_sha256": "6c0b6a9f0f06204434a8b98873d9d425ddc54787ff76ba6b8058c3984e811f6f",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT006",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT006.png",
+    "layer": "public/itty/patterns/right/PAT006.png",
+    "source_sha256": "560ae0e081384657cdab3bb28dda543156aba35ddaef4d46eeeb7815525a68ab",
+    "layer_sha256": "9234c44af87f99c1edd1a042fdb376a24cb732eadce549e1756088f299b12e3f",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT007",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT007.png",
+    "layer": "public/itty/patterns/right/PAT007.png",
+    "source_sha256": "4d6b493cb4bd910f85e1c5f5f53010c32b0b03f9ea6736cf062a39badedb225d",
+    "layer_sha256": "9bb6277150ae31a7078f8453e9a042cdc6502206d11fab934283318998b7b4da",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT008",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT008.png",
+    "layer": "public/itty/patterns/right/PAT008.png",
+    "source_sha256": "b2d6004609e00470b14e15b65443e90245304076f51c380c0b8556bb19cc7cee",
+    "layer_sha256": "117fd62b6e99a62cb3fab58b58ae4ae2f258355fc4193ce8c67b5885e6e7c6bd",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT009",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT009.png",
+    "layer": "public/itty/patterns/right/PAT009.png",
+    "source_sha256": "8f4cc6f8e6f17f9cf39fb9bf26113c855a608030b1992a11830aa2e87a4337f4",
+    "layer_sha256": "6588e9c9696db3cd83424c93bd60df5d89675029690c3a7053e60900fc197bb0",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT010",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT010.png",
+    "layer": "public/itty/patterns/right/PAT010.png",
+    "source_sha256": "c9d4325e6b152f8918e8543111c66405d7a44ae9b645e1d0be9f595e73164f77",
+    "layer_sha256": "a8d5f947c2ca3cd167a9a40f36ad152824bbe6174878163178827153466c6494",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT011",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT011.png",
+    "layer": "public/itty/patterns/right/PAT011.png",
+    "source_sha256": "2fc605ee70b33be51c831ca063b07dc066bb66025248d361ffb3acd4cc5bfa44",
+    "layer_sha256": "0ce61ec530e37507940f2efc03cbb117f25ed619f5f1062397077f6770989431",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT012",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT012.png",
+    "layer": "public/itty/patterns/right/PAT012.png",
+    "source_sha256": "a8529ff76b4e59030f6db9ec2acf660541354906f7c9e17e122e683a16fc93f4",
+    "layer_sha256": "c7da74ffd6e73ce33829d260a8d33057197c4202e34553caa8fa1bb0215f5724",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT013",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT013.png",
+    "layer": "public/itty/patterns/right/PAT013.png",
+    "source_sha256": "74784bdf121039c24227d0f90a4307e3957e0d0be737e0c936f0d0bef7878ed7",
+    "layer_sha256": "5e9df278e7785874572148fc534e06ab0feeb5f42b4c4329c133fc6561d7e170",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT014",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT014.png",
+    "layer": "public/itty/patterns/right/PAT014.png",
+    "source_sha256": "eaa453c3db4a41dea799c1e91cd449818b12ccf6bd707e662264025ead2c801a",
+    "layer_sha256": "03cb2f6fd337002ba9b88db1e4d2f8a21a10bab058c7039d25e301d2a7a43493",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT015",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT015.png",
+    "layer": "public/itty/patterns/right/PAT015.png",
+    "source_sha256": "5d80b94f2258ddb642d33a02ccfe737cdb470f390f4df24c1ec71dfdf0e6cff7",
+    "layer_sha256": "edd9cce1d3342e9da45d8ac02ac7c48d5fd4db488a6b7614d950df54d64ec516",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT016",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT016.png",
+    "layer": "public/itty/patterns/right/PAT016.png",
+    "source_sha256": "2d7b0839cc0ef6d3c94af1d392a20dc126ae68248b6b74eab15bfb5d165ec1af",
+    "layer_sha256": "fed502f9ce666614e8c5ac336a8ef4c821d71a91c3d27ffde4ec46778bbbb78b",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT017",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT017.png",
+    "layer": "public/itty/patterns/right/PAT017.png",
+    "source_sha256": "368ee401d013148228d972821dd0b6b72a75cff8f5118c06db6919eb5120fc69",
+    "layer_sha256": "790500ed6d1256c25fd6cf6cdad785615aad55e20ed81cdb76f424a583816292",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT018",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT018.png",
+    "layer": "public/itty/patterns/right/PAT018.png",
+    "source_sha256": "c946f52604fa72bf6c116263dc762a6796a5ae869a7d5fb66b0238cafb36e4b8",
+    "layer_sha256": "d6dc326054ea7e07fb6b3098b51877b9628cfb13b04a44cea45b814d0cd8dc39",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT019",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT019.png",
+    "layer": "public/itty/patterns/right/PAT019.png",
+    "source_sha256": "e8bef7d2aee0c0d2f3dcf7d68e15eca843795fb3f1343bf7c5f68a6aef8c5158",
+    "layer_sha256": "d92ae413245568330a31c656b85cf628fe6551c21f926fd389910caa91ebcbda",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT020",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT020.png",
+    "layer": "public/itty/patterns/right/PAT020.png",
+    "source_sha256": "6abe7cd12ba2a246140969544e551c540ee846566c043c64902b594e4e2fc52e",
+    "layer_sha256": "1c59fb3ac17630d0abff3cccd698553c42a52e981fc7aafb625d738568bfa6c3",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT021",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT021.png",
+    "layer": "public/itty/patterns/right/PAT021.png",
+    "source_sha256": "1c857db68631c6ff6e775c39c130996c266807542b96cdfd029a5539bbe38317",
+    "layer_sha256": "580226bea72d8228f7041c4136eefb98cdf563ae56c3cf0ec4923f4ff2f1bb66",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT022",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT022.png",
+    "layer": "public/itty/patterns/right/PAT022.png",
+    "source_sha256": "94f7edecdb55fac90114aea573c378e293db384152986e5f52726cf69da14e94",
+    "layer_sha256": "8dcac64778c4afcddf45ec17a2a3dd02ac32fd91aeedcf539bed05dd60b5a54a",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT023",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT023.png",
+    "layer": "public/itty/patterns/right/PAT023.png",
+    "source_sha256": "bc2788904c82ee4d4fb2bd304d41bdb3c9d6767e11cca9c6a9514810bdbf9e4f",
+    "layer_sha256": "344019912d2d7a5d2687cdf4b309055c11bc332cb15a5a0131ea4aa8f415edbc",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT024",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT024.png",
+    "layer": "public/itty/patterns/right/PAT024.png",
+    "source_sha256": "ce7d81b1cb57b92f9bd85cc409dcdcf13c6db6e7d75dea4eb966f929e2bf07a6",
+    "layer_sha256": "c37aa74c13bd220365213819464e04a51808d4df71f0857318bd44badc272dcd",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT025",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT025.png",
+    "layer": "public/itty/patterns/right/PAT025.png",
+    "source_sha256": "8b9883deb7faf4402b50cd5dd4df7ad6042e06e5d85e85f480a95ced730b5039",
+    "layer_sha256": "786eda0716e92427efdf186b4444ddc063887c47a663021eba265b7d9f011809",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT026",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT026.png",
+    "layer": "public/itty/patterns/right/PAT026.png",
+    "source_sha256": "0a49e4230b202e6f00785cd256eb3b5656c36d5bd6bda036cda3a7abe3df5c7c",
+    "layer_sha256": "40e8a6bc675e2115c975b92deb8cbe5378a86f0371f0dbe5407059598d19757b",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT027",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT027.png",
+    "layer": "public/itty/patterns/right/PAT027.png",
+    "source_sha256": "bf2699ea7bdbd9262590d68738b9b729ff62c621dcce9519fefc39b471221f03",
+    "layer_sha256": "e120cf670da00382744a359cf1c70e948494cdcd976c87cf3f8176830e9ef8e4",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT028",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT028.png",
+    "layer": "public/itty/patterns/right/PAT028.png",
+    "source_sha256": "c5aa417cd12ed66648a6b60e703fc6f1806eb479d2731294a8505c49ae19203b",
+    "layer_sha256": "43c593fc5eedb35dd33f0cd11a1a859e358147ef6cef3945f9ed9a5aa1f60f1c",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT029",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT029.png",
+    "layer": "public/itty/patterns/right/PAT029.png",
+    "source_sha256": "eae364ce44ae0b016a33aebf9df005892363ad6c23b054743b13c141429f9584",
+    "layer_sha256": "ac40efb483ca19ecb0ae9876cd9628a1a900c81afa5166b1ec9dda86ab911e04",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT030",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT030.png",
+    "layer": "public/itty/patterns/right/PAT030.png",
+    "source_sha256": "d99e1714372a0d0a451092f7e1aa0e52de00b9bee1a4d84c1abf254c132e934f",
+    "layer_sha256": "78661285c14276b28a963c0c48d75807d68898663453a4eca7991c70ec9f4606",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT031",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT031.png",
+    "layer": "public/itty/patterns/right/PAT031.png",
+    "source_sha256": "91072d8bb572ae625ac03ba3166e980e5f5a14b1d7c028b743ad7f6cb8f40656",
+    "layer_sha256": "fd1f1e8e0573f8b5d639ce7d0fcfb4fb6ac90140d45f8d238d3f20fef7cf5fa3",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT032",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT032.png",
+    "layer": "public/itty/patterns/right/PAT032.png",
+    "source_sha256": "47fa071c05f207cb8d21cabb913c5384f57c4dcbddffcaf8e8e29dd7bde1bc8c",
+    "layer_sha256": "a6ddb56e1e92df0038d78a9ba70abbf4edfb656f097880e062ade56779eaff2d",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT033",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT033.png",
+    "layer": "public/itty/patterns/right/PAT033.png",
+    "source_sha256": "81de21807bfaf4f1f51ed2a3b8006e276e3d6f8f65bee8133296dd0aa90f4cdd",
+    "layer_sha256": "b392e494b663db839f4112b602402118f9335bfe8cd7eeaf6cf28d3271132293",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT034",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT034.png",
+    "layer": "public/itty/patterns/right/PAT034.png",
+    "source_sha256": "7b75ec23b228ddb6dfa8697a740a6800cf1b234c999a3e3ea1f9b2a94c511b23",
+    "layer_sha256": "9a3a8509d826483a0bf1419697c42992ea8d338a1d433f05335d497dbf804b86",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  },
+  {
+    "id": "PAT035",
+    "pose": "right",
+    "source": "public/itty/patterns/straight/PAT035.png",
+    "layer": "public/itty/patterns/right/PAT035.png",
+    "source_sha256": "ac4bddb4bcaac39db5a8adbaab79b606aa6ed9e86c0f8a2531c8bb71e217032f",
+    "layer_sha256": "d65d0804f5588ce091448192fe569c4a0b5f078011c42ab100ad33832aef7417",
+    "offset": [
+      0,
+      0
+    ],
+    "projection": "Tilted barrel projection with edge coverage extended to the ferrule and wood seams"
+  }
+]

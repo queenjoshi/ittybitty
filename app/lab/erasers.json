@@ -1,0 +1,306 @@
+[
+  {
+    "id": "ERA001",
+    "name": "Original Pink",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "original",
+        "src": null
+      },
+      "straight": {
+        "status": "original",
+        "src": null
+      },
+      "right": {
+        "status": "original",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA002",
+    "name": "Blackout",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA003",
+    "name": "Crimson Red",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA004",
+    "name": "Electric Blue",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA005",
+    "name": "Neon Purple",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA006",
+    "name": "Neon Green",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA007",
+    "name": "Neon Orange",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA008",
+    "name": "Pearl White",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA009",
+    "name": "Metallic Gold",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA010",
+    "name": "Metallic Silver",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA011",
+    "name": "Rose Gold",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA012",
+    "name": "Holographic",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA013",
+    "name": "Diamond Crystal",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA014",
+    "name": "Glitter",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA015",
+    "name": "Cosmic Galaxy",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  },
+  {
+    "id": "ERA016",
+    "name": "Translucent Jelly",
+    "group": "3D erasers",
+    "poses": {
+      "left": {
+        "status": "procedural",
+        "src": null
+      },
+      "straight": {
+        "status": "procedural",
+        "src": null
+      },
+      "right": {
+        "status": "procedural",
+        "src": null
+      }
+    }
+  }
+]

@@ -1,0 +1,43 @@
+body .world,body .ittylab,body .launch{
+ --ink:#351c50;--mint:#9af1d9;--purple:#d6c2ff;--gold:#ffda42;--yellow:#ffda42;
+ --candy:radial-gradient(ellipse at 8% 6%,#ffe799 0%,transparent 39%),radial-gradient(ellipse at 96% 10%,#baaaff,transparent 48%),radial-gradient(ellipse at 94% 95%,#85ebf0,transparent 45%),linear-gradient(135deg,#ffb5da,#ffdae7 52%,#ffc395);
+}
+body .ittylab,body .launch,.world .scene{
+ background:linear-gradient(#fff5 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,#fff5 1px,transparent 1px) 0 0/36px 36px,var(--candy)
+}
+.world .scene:before{background:linear-gradient(125deg,#8de4ff,#adffcf,#fff2a5)}
+.world .scene:after{background:linear-gradient(130deg,#ffbae2,#e4caff,#96e8ff)}
+.world .scene .paper{background:radial-gradient(ellipse at var(--position) 51%,#fffadcce,transparent 42%)}
+.world .spot:after{
+ content:"";position:absolute;inset:10% 0;z-index:-1;border-radius:50%;
+ background:radial-gradient(circle,#fff7cc 57%,#fff8 57.4% 60%,#ff92bf 60.4% 63%,#ffde58 63.4% 66%,#69e7d4 66.4% 69%,transparent 69.4%);
+ opacity:.78
+}
+.world .scene .spot{isolation:isolate}
+.world .scene .spot:after{z-index:-1}
+.world .world-footer button svg,.world .caption{background:#fff8e5}
+.world .caption{padding:6px 13px;border:2px solid;border-radius:20px;display:inline-block;transform:rotate(-3deg)}
+.world .scene .enter,.launch header .dark,.ittylab header a.back-home{background:#6332b0;color:white;border:2px solid var(--ink);box-shadow:2px 3px var(--ink)}
+.world .words h2,.launch h1{text-shadow:2px 3px #fff7ed,4px 5px #ff8db6}
+.world .scene .action,.launch .cta:not(:disabled),.ittylab .actions .gold{background:linear-gradient(#fff28c,#ffcb30);box-shadow:inset 0 3px #fff8,3px 4px var(--ink)}
+.world .wordmark,.launch .wordmark,.ittylab .wordmark{filter:drop-shadow(0 4px 0 #fff) drop-shadow(0 6px 0 #77378030)}
+body .ittylab .trait-panel{background:linear-gradient(150deg,#acfae4,#7fdffb)}
+body .ittylab .layer-panel{background:linear-gradient(150deg,#e0cbff,#ffbad9)}
+.ittylab .actions{background:#fff3c9}
+body .launch .cards .card:nth-child(3n+1) .portrait{background:linear-gradient(140deg,#b6f6de,#72d9f4)}
+body .launch .cards .card:nth-child(3n+2) .portrait{background:linear-gradient(140deg,#ffc5df,#c9b0ff)}
+body .launch .cards .card:nth-child(3n) .portrait{background:linear-gradient(140deg,#fff08b,#ffabba)}
+:is(.world .picks,.ittylab nav,.ittylab .choices,.launch nav)>:nth-child(6n+1){--sweet:#ffb8d7}
+:is(.world .picks,.ittylab nav,.ittylab .choices,.launch nav)>:nth-child(6n+2){--sweet:#b8efff}
+:is(.world .picks,.ittylab nav,.ittylab .choices,.launch nav)>:nth-child(6n+3){--sweet:#e3c9ff}
+:is(.world .picks,.ittylab nav,.ittylab .choices,.launch nav)>:nth-child(6n+4){--sweet:#aff6d4}
+:is(.world .picks,.ittylab nav,.ittylab .choices,.launch nav)>:nth-child(6n+5){--sweet:#ffd5a6}
+:is(.world .picks,.ittylab nav,.ittylab .choices,.launch nav)>:nth-child(6n+6){--sweet:#ffc5bf}
+body :is(.world .picks,.ittylab nav,.ittylab .choices,.launch nav)>:is(button,a):not(.on,[aria-pressed=true],[aria-current],:disabled){
+ background:linear-gradient(#fff6,transparent),var(--sweet);box-shadow:inset 0 3px #fff7
+}
+.world .world-footer .progress-track{height:8px;background:white;border:1.5px solid}
+.world .progress-track div{background:linear-gradient(90deg,#ff5099,#ffcd42,#00c9ba,#8f5cff)}
+.launch .royal-pair figure{background:radial-gradient(ellipse closest-side,#fff8cae0,transparent)}
+.world .candy-clouds{position:absolute;bottom:-1px;width:100%;height:14%;pointer-events:none;z-index:-2}
+@media(max-width:760px){.world .scene .spot:after{inset:9% 0}.world .candy-clouds{height:10%}.world .caption{padding:2px 9px}}

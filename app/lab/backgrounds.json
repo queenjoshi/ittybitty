@@ -1,0 +1,422 @@
+[
+  {
+    "id": "BG001",
+    "name": "Solid Black",
+    "group": "Minimalist backgrounds",
+    "status": "approved",
+    "src": "/itty/backgrounds/BG001.png"
+  },
+  {
+    "id": "BG002",
+    "name": "Solid White",
+    "group": "Minimalist backgrounds",
+    "status": "approved",
+    "src": "/itty/backgrounds/BG002.png"
+  },
+  {
+    "id": "BG003",
+    "name": "Royal Purple",
+    "group": "Minimalist backgrounds",
+    "status": "approved",
+    "src": "/itty/backgrounds/BG003.png"
+  },
+  {
+    "id": "BG004",
+    "name": "Pastel Lavender",
+    "group": "Minimalist backgrounds",
+    "status": "approved",
+    "src": "/itty/backgrounds/BG004.png"
+  },
+  {
+    "id": "BG005",
+    "name": "Midnight Blue",
+    "group": "Minimalist backgrounds",
+    "status": "approved",
+    "src": "/itty/backgrounds/BG005.png"
+  },
+  {
+    "id": "BG006",
+    "name": "Emerald Green",
+    "group": "Minimalist backgrounds",
+    "status": "approved",
+    "src": "/itty/backgrounds/BG006.png"
+  },
+  {
+    "id": "BG007",
+    "name": "Champagne Gold",
+    "group": "Minimalist backgrounds",
+    "status": "approved",
+    "src": "/itty/backgrounds/BG007.png"
+  },
+  {
+    "id": "BG008",
+    "name": "Gradient Sunset",
+    "group": "Minimalist backgrounds",
+    "status": "approved",
+    "src": "/itty/backgrounds/BG008.png"
+  },
+  {
+    "id": "BG009",
+    "name": "Gradient Neon",
+    "group": "Minimalist backgrounds",
+    "status": "approved",
+    "src": "/itty/backgrounds/BG009.png"
+  },
+  {
+    "id": "BG010",
+    "name": "HOJ Monogram",
+    "group": "Minimalist backgrounds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG011",
+    "name": "Royal Palace",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG012",
+    "name": "Marble Hall",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG013",
+    "name": "Golden Library",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG014",
+    "name": "Royal Garden",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG015",
+    "name": "Luxury Penthouse",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG016",
+    "name": "Diamond Vault",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG017",
+    "name": "Velvet Chamber",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG018",
+    "name": "Grand Ballroom",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG019",
+    "name": "Royal Balcony",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG020",
+    "name": "Luxury Art Gallery",
+    "group": "Royal and luxury",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG021",
+    "name": "Enchanted Forest",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG022",
+    "name": "Tropical Beach",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG023",
+    "name": "Mountain Peaks",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG024",
+    "name": "Cherry Blossom Garden",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG025",
+    "name": "Desert Dunes",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG026",
+    "name": "Ocean Depths",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG027",
+    "name": "Snowy Forest",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG028",
+    "name": "Waterfall",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG029",
+    "name": "Flower Meadow",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG030",
+    "name": "Autumn Park",
+    "group": "Nature",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG031",
+    "name": "Deep Space",
+    "group": "Cosmic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG032",
+    "name": "Purple Nebula",
+    "group": "Cosmic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG033",
+    "name": "Golden Galaxy",
+    "group": "Cosmic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG034",
+    "name": "Saturn Rings",
+    "group": "Cosmic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG035",
+    "name": "Moon Surface",
+    "group": "Cosmic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG036",
+    "name": "Meteor Shower",
+    "group": "Cosmic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG037",
+    "name": "Black Hole",
+    "group": "Cosmic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG038",
+    "name": "Celestial Portal",
+    "group": "Cosmic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG039",
+    "name": "Stardust",
+    "group": "Cosmic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG040",
+    "name": "Cyberpunk City",
+    "group": "Futuristic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG041",
+    "name": "Neon Arcade",
+    "group": "Futuristic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG042",
+    "name": "Digital Matrix",
+    "group": "Futuristic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG043",
+    "name": "Space Station",
+    "group": "Futuristic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG044",
+    "name": "Futuristic Laboratory",
+    "group": "Futuristic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG045",
+    "name": "Holographic World",
+    "group": "Futuristic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG046",
+    "name": "Blockchain City",
+    "group": "Futuristic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG047",
+    "name": "Virtual Reality",
+    "group": "Futuristic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG048",
+    "name": "Robot Factory",
+    "group": "Futuristic environments",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG049",
+    "name": "Aries",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG050",
+    "name": "Taurus",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG051",
+    "name": "Gemini",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG052",
+    "name": "Cancer",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG053",
+    "name": "Leo",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG054",
+    "name": "Virgo",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG055",
+    "name": "Libra",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG056",
+    "name": "Scorpio",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG057",
+    "name": "Sagittarius",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG058",
+    "name": "Capricorn",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG059",
+    "name": "Aquarius",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  },
+  {
+    "id": "BG060",
+    "name": "Pisces",
+    "group": "Zodiac worlds",
+    "status": "pending",
+    "src": null
+  }
+]
