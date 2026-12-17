@@ -1,0 +1,6 @@
+# Itty Lab integration
+Copy `app/lab` and `public/itty` into your existing Next.js App Router project (use `src/app/lab` if applicable). Run your usual `npm run dev`, visit `/lab`. Do not copy into `.next`, which is generated build output. No new dependencies required.
+
+Original three base WebPs and HOJ logo are copied unchanged. The happy reference is included but not used as a layer. 39 provisional colour PNG overlays are generated using hue/saturation masks; inspect edges near the band and wood before production. Original yellow is the default, not a separate overlay. No female or royal avatars in the generator.
+
+Add approved full-canvas 1122×1402 RGBA PNG files to public/itty and entries to app/lab/layers.json: {"id":"unique-trait-id","name":"Display name","pose":"straight","category":"Clothing","src":"/itty/file.png"}. Repeat same id for other poses. Categories appear even when empty. Current renderer draws categories in listed order over base; rear layers, expression/hand compatibility, animation, NFT metadata, wallet and minting require further implementation before launch. Export is a flattened PNG with selected studio background. This starter is not build-tested against your existing site.
