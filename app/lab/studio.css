@@ -178,3 +178,6 @@
 }
 @media(max-height:610px) and (max-width:920px){.ittylab .labgrid .preview-panel{position:relative}}
 @media(max-width:380px){.ittylab .actions button{padding:7px 4px;font-size:11px}.ittylab .preview-panel .actions{gap:4px}}
+
+.ittylab .meme-finish{display:grid;gap:7px;margin-top:16px;font-size:14px;font-weight:750}
+.ittylab .meme-finish select{width:100%;min-width:0;min-height:40px;padding:7px 10px;border:2px solid #352746;border-radius:14px;background:#fff9ef;color:#352746;font:inherit;cursor:pointer}

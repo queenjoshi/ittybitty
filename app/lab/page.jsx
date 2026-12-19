@@ -20,6 +20,35 @@ const groups=[...new Set(packs.map(packGroup))];
 const defaults = {female:false};
 const poses = ['left','straight','right'];
 
+function MemePencil({displayed,select}) {
+  const finish=displayed['Body Finish'];
+  const body=finish ? null : displayed['Body Colour']?.name || 'Yellow';
+  const eraser=displayed['Eraser Colour']?.name || 'Standard Pink';
+  return <>
+    <label className="meme-finish">Body Finish
+      <select value={finish?.name || ''} onChange={event=>{
+        const item=starter['Body Finish'].find(option=>option.name===event.target.value);
+        if(item) select('Body Finish',item);
+        else select('Body Finish',null);
+      }}>
+        <option value="">Solid colour</option>
+        {starter['Body Finish'].map(item=><option key={item.name}>{item.name}</option>)}
+      </select>
+    </label>
+    {['Body Colour','Eraser Colour'].map(category=>{
+      const current=category==='Body Colour'?body:eraser;
+      return <fieldset key={category} className="meme-colours">
+        <legend>{category}{current && ' · '+current}</legend>
+        {starter[category].map(item=>
+          <button key={item.name} type="button" title={item.name} aria-label={item.name}
+            aria-pressed={current===item.name}
+            style={{'--paint':item.swatch || 'rgb('+palette[item.colour].join(',')+')'}}
+            onClick={()=>select(category,item)}/>)}
+      </fieldset>;
+    })}
+  </>;
+}
+
 export default function Lab() {
   const [pack,setPack]=useState(null);
   const [pose,setPose]=useState('straight');
@@ -92,6 +121,7 @@ export default function Lab() {
     if((!samurai && expansion?.category==='Memes' && ['Expressions','Hand Gesture'].includes(category)) || (replacesBody && category.startsWith('Body ')) || expansion?.category===category) setPack(null);
     setChosen(current=>{
       const next={...current,[category]:item};
+      if(!item)delete next[category];
       if(category==='Body Colour') delete next['Body Finish'];
       if(category==='Body Finish'){
         delete next['Body Colour'];
@@ -173,6 +203,7 @@ export default function Lab() {
           <p>Choose a pack to preview it on your Itty.</p>
           <div className="choices pack-options">{packs.filter(p=>packGroup(p)===group).map(p=>
             <button key={p.id} aria-pressed={pack===p.id} className={pack===p.id?'on':''} onClick={()=>browsePack(p.id)}>{p.name}{p.layer?.symbol&&<span>{p.layer.symbol}</span>}</button>)}</div>
+          {group==='Memes' && <MemePencil displayed={displayed} select={select}/>}
           {expansion&&packGroup(expansion)===group&&<p><a href={'/expansions?pack='+pack}>View {expansion.name} · {expansion.priceEth} ETH on Base</a></p>}
         </>:costumes.includes(tab)?<><button className="all-memes" onClick={()=>{setGroup('Memes');setTab('Packs')}}>All meme packs</button><small>{packFor(costumeId).layer.symbol} · PAID EXPANSION</small><h2>{tab}</h2>
 
@@ -180,15 +211,7 @@ export default function Lab() {
           <div className="choices" role="group" aria-label="Meme sets">
             {memeWardrobe.map(id=><button key={id} aria-pressed={pack===id} className={pack===id?'on':''} onClick={()=>browsePack(id)}>{packFor(id).layer.symbol}</button>)}
           </div>
-          <fieldset className="meme-colours">
-            <legend>Base pencil colour · {displayed['Body Colour']?.name || displayed['Body Finish']?.name || 'Yellow'}</legend>
-            {starter['Body Colour'].map(item=>{
-              const active=!displayed['Body Finish'] && (displayed['Body Colour']?.colour || 'yellow')===item.colour;
-              return <button key={item.colour} type="button" title={item.name} aria-label={item.name} aria-pressed={active}
-                style={{'--paint':'rgb('+palette[item.colour].join(',')+')'}}
-                onClick={()=>select('Body Colour',item)}/>;
-            })}
-          </fieldset>
+          <MemePencil displayed={displayed} select={select}/>
           <div className="choices samurai-actions">
             <button disabled={!samurai} onClick={()=>{setPack(null);setTab('Packs')}}>Clear set</button>
           </div>
