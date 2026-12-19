@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {costumeParts} from '../lab/samurai.mjs';
 import {packFor} from './ledger.mjs';
 import {useDemo} from './store';
-import {decodeFreeLook,encodeLook,equippedDress} from './looks';
+import {decodeFreeLook,encodeLook} from './looks';
 
 export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen,setBg,setCanExportPack,disabled}){
   const {data,run,message,setMessage}=useDemo();
@@ -14,10 +14,9 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
   const token=owned.find(t=>t.id===tokenId);
   const wallet=data?.wallets[data.user];
   const choices=[...new Set([...(token?.bound||[]),...(wallet?.packs||[]),...(pack?[pack]:[])])];
-  const required=[pack,equippedDress(chosen,pack)?.id].filter(Boolean);
-  const missing=required.find(id=>!token?.bound.includes(id));
-  const bound=!!pack&&!missing;
-  const access=bound?required.join('|'):null;
+  const bound=!!pack && !!token?.bound.includes(pack);
+  const missing=bound?null:pack;
+  const access=bound?pack:null;
   useEffect(()=>{setCanExportPack(access);},[access,setCanExportPack]);
   const look=encodeLook(pose,chosen,bg,pack);
   const cost=!token?.look?'Free first look':wallet?.passes?'1 restyle pass':'50 $KING + 50 $QUEEN';
@@ -26,7 +25,6 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
     initialised.current=true;
     const params=new URLSearchParams(location.search);
     const id=Number(params.get('itty'));
-    const layer=params.get('layer');
     const t=data.tokens.find(t=>t.id===id && !t.retired && t.owner===data.user);
     if(t){
       setTokenId(t.id);
@@ -35,11 +33,7 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
       setPack(packFor(preview)?preview:t.look?.pack||null);
     }else if(!id && packFor(params.get('pack'))) setPack(params.get('pack'));
     else if(id)setMessage('This Itty is retired or belongs to another demo wallet.');
-    const confidentLayers=costumeParts(params.get('pack'));
-    if((t||!id) && confidentLayers){
-      setPose('straight');
-      setChosen(previous=>({...previous,outfitPack:undefined,samuraiParts:confidentLayers.includes(layer)?[layer]:confidentLayers}));
-    }
+    if((t||!id) && costumeParts(params.get('pack')))setPose('straight');
   },[data,setChosen,setPose,setBg,setPack]);
   function confirm(){
     const success=run(review==='bind'?{type:'bind',id:tokenId,pack:missing}:{type:'save',id:tokenId,look},

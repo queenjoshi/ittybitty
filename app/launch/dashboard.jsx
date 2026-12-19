@@ -17,17 +17,6 @@ const headlines={mint:'Start with a blank.',inventory:'My Itties',expansions:'Ex
 const name=i=>i===0?'Peach':'Mint';
 const lab=id=>'/lab?itty='+id;
 const when=time=>new Date(time).toLocaleString();
-function CostumeLayers({current,pack}){
-  const samuraiId=pack.id,confidentLayers=costumeParts(pack.id);
-  return confidentLayers.map(name=><article key={name} className="card">
-    <Portrait alt={name} pack={samuraiId} look={{version:2,pack:samuraiId,samuraiParts:[name],traits:{Expressions:'Confident Grin','Hand Gesture':'Confident Grin'}}}/>
-    <small>{pack.layer.symbol} · CONFIDENT</small>
-    <h2>{name}</h2>
-    <p>Included in {pack.name}. One pack unlocks both layers.</p>
-    <a className="cta" href={(current?lab(current.id)+'&':'/lab?')+'pack='+samuraiId+'&layer='+encodeURIComponent(name)+'&expression=EXP021'}>Preview in Lab</a>
-  </article>);
-}
-
 function Clock({end,onEnd}){
   const [now,setNow]=useState(()=>Date.now());
   useEffect(()=>{
@@ -125,7 +114,7 @@ export default function Launch({section}){
         {current && <a href={lab(current.id)+'&pack='+id}>Preview on #{current.id} →</a>}</div>)}
     </>}
     {section==='expansions' && <>
-      <p>Preview any paid layer. Buy a demo pack and bind it to an Itty to save or export. Binding is permanent. Meme heads can be paired with uploaded meme outfits only.</p>
+      <p>Preview any paid layer. Buy a demo pack and bind it to an Itty to save or export. Binding is permanent. Meme heads and outfits come as matching sets.</p>
       {owned.length>0 && selector}
       <label>Pack category <select value={category} onChange={e=>setCategory(e.target.value)}>
         {[...new Set(packs.map(p=>p.category || 'Featured'))].map(c=><option key={c}>{c}</option>)}
@@ -145,7 +134,7 @@ export default function Launch({section}){
           )}>{canPayCoin(wallet,pack.coin)?'Pay '+pack.coin.price+' '+pack.coin.symbol:'Insufficient demo '+pack.coin.symbol}</button>
         </div>}
         <p><a href={(current?lab(current.id)+'&':'/lab?')+'pack='+pack.id}>Preview in Lab →</a></p>
-      </article>{costumeParts(pack.id) && <CostumeLayers current={current} pack={pack}/>}</Fragment>)}</div><p>Pack artwork and point weights are examples for this local event.</p>
+      </article></Fragment>)}</div><p>Pack artwork and point weights are examples for this local event.</p>
     </>}
     {section==='wins' && <div className="twocol"><section className="card minty">{selector}
       {current && <><Portrait look={current.look} alt={'Itty #'+current.id}/><Progress token={current}/>

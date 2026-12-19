@@ -1,5 +1,5 @@
 'use client';
-import {memeWardrobe,canDress,costumeTab,costumeParts,samuraiId,compatibleParts} from './samurai.mjs';
+import {memeWardrobe,costumeTab,costumeParts,samuraiId} from './samurai.mjs';
 import SiteMenu from '../site-menu';
 import {palette} from './body-colour';
 import {WalletButton} from "../wallet";
@@ -7,8 +7,8 @@ import {useEffect, useRef, useState} from 'react';
 import {freeLayers as starter} from './starter';
 import {composeStarterFrame} from './compose';
 import Workbench from '../launch/workbench';
-import {packFor,dressPacks,packs} from '../launch/ledger.mjs';
-import {dressed,equippedDress} from '../launch/looks';
+import {packFor,packs} from '../launch/ledger.mjs';
+import {dressed} from '../launch/looks';
 import Wordmark from '../wordmark';
 import './lab.css';
 import './studio.css';
@@ -34,13 +34,10 @@ export default function Lab() {
   const displayed=dressed(chosen,pack);
   const female=!!displayed.female;
   const [canExportPack,setCanExportPack]=useState(false);
-  const dress=equippedDress(chosen,pack);
-  const previewOnly=!!pack && canExportPack!==[pack,dress?.id].filter(Boolean).join('|');
+  const previewOnly=!!pack && canExportPack!==pack;
   const expansion=packFor(pack);
   const samurai=!!costumeParts(pack);
   const costumeId=memeWardrobe.find(id=>costumeTab(id)===tab)||samuraiId;
-  const confidentLayers=costumeParts(costumeId);
-  const parts=samurai?displayed.samuraiParts.filter(n=>costumeParts(pack).includes(n)):[];
   useEffect(()=>{if(samurai){setTab(costumeTab(pack));setPose("straight")}},[samurai,pack]);
   useEffect(()=>{
     if(expansion&&!samurai){setGroup(packGroup(expansion));setTab('Packs');}
@@ -48,44 +45,9 @@ export default function Lab() {
   function browsePack(id){
     const item=packFor(id);
     setGroup(packGroup(item));
-    setChosen(current=>({...current,samuraiParts:costumeParts(id)||undefined,outfitPack:undefined}));
     setPack(id);
     setTab(costumeParts(id)?costumeTab(id):'Packs');
     if(costumeParts(id))setPose('straight');
-  }
-  const confident=pack===costumeId;
-  function equipParts(names,outfitPack){
-    if(names.some(name=>confidentLayers.includes(name)))setPose('straight');
-    setChosen(current=>({...current,samuraiParts:names,outfitPack}));
-    setPack(names.length?costumeId:null);
-  }
-  function togglePart(name){
-    if(name===confidentLayers[0] && canDress(costumeId) && confident && dress){
-      setChosen(current=>({...current,outfitPack:undefined,samuraiParts:[costumeParts(dress.id)[1]]}));
-      setPack(dress.id);
-      return;
-    }
-    if(!confident && samurai && name===confidentLayers[0] && parts.includes(costumeParts(pack)[1])){
-      equipDress(pack);
-      return;
-    }
-    if(!confident && samurai && name===confidentLayers[1] && parts.includes(costumeParts(pack)[0])){
-      equipDress(costumeId,pack);
-      return;
-    }
-    const current=confident?parts:[];
-    equipParts(current.includes(name)?current.filter(n=>n!==name):[...current,name]);
-  }
-  function switchHead(id){
-    const outfit=dress?.id || (samurai && parts.includes(costumeParts(pack)[1]) ? pack : undefined);
-    if(outfit===id) browsePack(id);
-    else equipDress(outfit,id);
-  }
-  function equipDress(id,headPack=costumeId){
-    setPack(headPack);
-    setPose('straight');
-    setTab(costumeTab(headPack));
-    setChosen(current=>({...current,samuraiParts:[costumeParts(headPack)[0]],outfitPack:id}));
   }
   const motion=expansion?.layer?.css;
   const replacesBody=!!expansion && !expansion.category;
@@ -107,10 +69,6 @@ export default function Lab() {
     if(finish) initial['Body Finish']=finish;
     else if(colour) initial['Body Colour']=colour;
     if(expression && !colour) setTab('Expressions');
-    if(params.get('pack')===samuraiId && params.get('style')==='confident'){
-      initial.samuraiParts=confidentLayers;
-      setPose('straight');
-    }
     setChosen(initial);
   },[]);
   const busy=ready?.pack!==pack || ready?.pose!==pose || ready?.chosen!==chosen;
@@ -130,12 +88,10 @@ export default function Lab() {
   },[pose,chosen,pack]);
 
   function select(category,item) {
-    const remaining=samurai?compatibleParts(parts,category):null;
-    if(remaining?.length===0)setPack(null);
+    if(samurai && ['Expressions','Hand Gesture','Eye Colour','Mouths'].includes(category))setPack(null);
     if((!samurai && expansion?.category==='Memes' && ['Expressions','Hand Gesture'].includes(category)) || (replacesBody && category.startsWith('Body ')) || expansion?.category===category) setPack(null);
     setChosen(current=>{
       const next={...current,[category]:item};
-      if(remaining)next.samuraiParts=remaining;
       if(category==='Body Colour') delete next['Body Finish'];
       if(category==='Body Finish'){
         delete next['Body Colour'];
@@ -177,7 +133,7 @@ export default function Lab() {
             return <button key={label} aria-pressed={active} className={active?'on':''} onClick={()=>changeGender(index===1)}>{label}</button>;
           })}
         </div>
-        <div className="poses" role="group" aria-label="Pose">{poses.map(p=><button key={p} aria-pressed={pose===p} className={pose===p?'on':''} onClick={()=>{if(samurai&&p!=="straight"){setPack(null);setChosen(c=>({...c,samuraiParts:undefined}));}setPose(p)}}>{p}</button>)}</div>
+        <div className="poses" role="group" aria-label="Pose">{poses.map(p=><button key={p} aria-pressed={pose===p} className={pose===p?'on':''} onClick={()=>{if(samurai&&p!=="straight"){setPack(null);}setPose(p)}}>{p}</button>)}</div>
         <div className="library-switch" role="group" aria-label="Layer library">
           <button className={!paid?'on':''} aria-pressed={!paid} onClick={()=>setTab(categories[0])}>Free layers</button>
           <button className={paid?'on':''} aria-pressed={paid} onClick={()=>setTab(samurai?costumeTab(pack):'Packs')}>Expansions</button>
@@ -220,10 +176,9 @@ export default function Lab() {
           {expansion&&packGroup(expansion)===group&&<p><a href={'/expansions?pack='+pack}>View {expansion.name} · {expansion.priceEth} ETH on Base</a></p>}
         </>:costumes.includes(tab)?<><button className="all-memes" onClick={()=>{setGroup('Memes');setTab('Packs')}}>All meme packs</button><small>{packFor(costumeId).layer.symbol} · PAID EXPANSION</small><h2>{tab}</h2>
 
-          <p>Straight pose only. Tilting removes the outfit.</p>
-          <div className="choices">
-            <button aria-pressed={confident&&parts.length===2} className={confident&&parts.length===2?'on':''} onClick={()=>equipParts(confidentLayers)}>Confident set</button>
-            {confidentLayers.map(name=><button key={name} className={parts.includes(name)?'on':''} aria-pressed={parts.includes(name)} onClick={()=>togglePart(name)}>{name}</button>)}
+          <p>Each head stays with its matching outfit. Choosing a different pose, face or gesture removes the set.</p>
+          <div className="choices" role="group" aria-label="Meme sets">
+            {memeWardrobe.map(id=><button key={id} aria-pressed={pack===id} className={pack===id?'on':''} onClick={()=>browsePack(id)}>{packFor(id).layer.symbol}</button>)}
           </div>
           <fieldset className="meme-colours">
             <legend>Base pencil colour · {displayed['Body Colour']?.name || displayed['Body Finish']?.name || 'Yellow'}</legend>
@@ -234,26 +189,8 @@ export default function Lab() {
                 onClick={()=>select('Body Colour',item)}/>;
             })}
           </fieldset>
-          {canDress(costumeId) && <>
-            <h3>Change head</h3>
-            <div className="choices">
-              {dressPacks.map(item=>{
-                const active=pack===item.id && parts.includes(costumeParts(item.id)[0]);
-                return <button key={item.id} aria-pressed={active} className={active?'on':''} onClick={()=>switchHead(item.id)}>{item.layer.symbol}</button>;
-              })}
-            </div>
-            <h3>Outfit with {packFor(costumeId).layer.symbol} head</h3>
-            <p>Choose from uploaded meme outfits only. Saving a mixed look requires both packs.</p>
-            <div className="choices">
-              {[null,...dressPacks.filter(item=>item.id!==costumeId)].map(item=>{
-                const active=confident&&parts.includes(confidentLayers[0])&&!parts.includes(confidentLayers[1])&&dress?.id===item?.id;
-                return <button key={item?.id||'none'} aria-pressed={active} className={active?'on':''} onClick={()=>equipDress(item?.id)}>{item?item.layer.symbol+' · '+costumeParts(item.id)[1]:'Head only'}</button>;
-              })}
-            </div>
-            {dress && <p><a href={'/expansions?pack='+dress.id}>View {dress.name} pack</a></p>}
-          </>}
           <div className="choices samurai-actions">
-            <button disabled={!confident} onClick={()=>canDress(costumeId)&&parts.includes(confidentLayers[0])?equipDress():equipParts([])}>Clear outfit</button>
+            <button disabled={!samurai} onClick={()=>{setPack(null);setTab('Packs')}}>Clear set</button>
           </div>
           <p><a href={'/expansions?pack='+costumeId}>View pack · {packFor(costumeId).priceEth} ETH on Base</a></p>
         </>:<><small>03 / CUSTOMISE</small><h2>{tab}</h2>
@@ -274,7 +211,7 @@ export default function Lab() {
         <label className="studio-color">Studio background<input aria-label="Studio background" type="color" value={bg} onChange={e=>setBg(e.target.value)}/></label>
         <details><summary>Selected DNA</summary><p>{female?'Female':'Male'} · {pose}</p>
         {expansion && <p>{expansion.series} · {expansion.name} · {previewOnly?'Paid preview':'Bound'}</p>}
-        {samurai && <p>{[...parts,dress&&costumeParts(dress.id)[1]].filter(Boolean).join(' · ')}</p>}
+        {samurai && <p>{costumeParts(pack).join(' · ')}</p>}
         {!samurai && expansion?.category==='Memes' && <p>This meme sets the face and gesture. Picking another face or gesture removes the pack.</p>}
         {expansion?.category==='Accessories' && displayed['Hand Gesture']!==chosen['Hand Gesture'] &&
           <p>This jacket uses the {displayed['Hand Gesture'].name} gesture for sleeve fit.</p>}

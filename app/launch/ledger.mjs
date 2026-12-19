@@ -49,8 +49,6 @@ export const packs=[
   ...layerPacks,
 ].map(pack=>({...pack,priceEth:packPriceEth}));
 export const packFor=id=>packs.find(p=>p.id===id);
-export const dressPacks=packs.filter(p=>canDress(p.id));
-export const dressFor=id=>dressPacks.find(p=>p.id===id);
 export const score=token=>token.bound.reduce((sum,id)=>sum+packFor(id).points,0);
 const wallet=()=>({ethWei:toWei("1").toString(),king:2000,queen:2000,credits:0,passes:0,packs:[]});
 export function fresh(now=Date.now()){
@@ -102,7 +100,7 @@ export function apply(input,a,now=Date.now()){
     case 'save':
       check(active,'Choose an active Itty.');
       check(a.look && (!a.look.pack || token.bound.includes(a.look.pack)),'Pack must be attached first.');
-      if(a.look.outfitPack)check(canDress(a.look.pack) && a.look.pack!==a.look.outfitPack && dressFor(a.look.outfitPack) && token.bound.includes(a.look.outfitPack),'Choose an attached meme outfit.');
+      check(!a.look.outfitPack && !(canDress(a.look.pack) && a.look.samuraiParts),'Choose a complete meme set.');
       for(const [category,name] of Object.entries(a.look.traits || {})){
         check(Object.hasOwn(freeLayers,category) && freeLayers[category].some(item=>item.name===name),'Choose paid layers through their expansion pack.');
       }
