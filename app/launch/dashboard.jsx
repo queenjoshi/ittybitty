@@ -1,8 +1,11 @@
 'use client';
+import SiteMenu from '../site-menu';
 import {WalletButton} from "../wallet";
 import {useState,useEffect} from 'react';
 import Wordmark from '../wordmark';
 import Portrait from './portrait';
+import {coinBalance,canPayCoin} from './meme-coins.mjs';
+import {balanceWei,formatEth,toWei} from './base-eth.mjs';
 import {packs,packFor,standings,score} from './ledger.mjs';
 import {useDemo} from './store';
 import './launch.css';
@@ -33,12 +36,15 @@ function Progress({token}){
 
 export default function Launch({section}){
   const {data,run,message,setMessage}=useDemo();
+  const [category,setCategory]=useState('Featured');
   const [selection,setSelection]=useState(0);
   const [minted,setMinted]=useState(null);
   const [now,setNow]=useState(0);
   useEffect(()=>{
     setNow(Date.now());
-    setSelection(Number(new URLSearchParams(location.search).get('itty')));
+    const params=new URLSearchParams(location.search);
+    setSelection(Number(params.get('itty')));
+    setCategory(packFor(params.get('pack'))?.category || 'Featured');
   },[]);
   const user=data?.user, wallet=data?.wallets[user];
   const owned=data?.tokens.filter(t=>t.owner===user&&!t.retired)||[];
@@ -63,11 +69,11 @@ export default function Launch({section}){
   }
   return <main className={'launch '+section}>
     <header><a className="lbrand" href="/"><img src="/itty/logo.webp" alt=""/>House of Joshi</a>
-      <a className="lmark" href="/" aria-label="Itty Bitty home"><Wordmark/></a><div className="itty-actions"><a className="dark" href="/lab">Open Lab ↗</a><WalletButton/></div></header>
+      <a className="lmark" href="/" aria-label="Itty Bitty home"><Wordmark/></a><div className="itty-actions"><a className="dark" href="/lab">Open Lab ↗</a><WalletButton/><SiteMenu/></div></header>
     <nav aria-label="Collection">{Object.entries(pages).map(([path,title])=><a key={path} aria-current={section===path?'page':undefined} href={'/'+path}>{title}</a>)}</nav>
     <div className="demo-line">
       <b>Local demo · No real payments</b>
-      {wallet && <><span>{(wallet.eth/1000).toFixed(3)} ETH · {wallet.king} $KING · {wallet.queen} $QUEEN</span>
+      {wallet && <><span>{formatEth(balanceWei(wallet))} ETH on Base · {wallet.king} $KING · {wallet.queen} $QUEEN</span>
       <button onClick={()=>{setMinted(null);setSelection(0);run({type:'switch'});}}>{name(user)} wallet ⇄ Switch</button></>}
     </div>
     {message && <p className="notice" role="status">{message}</p>}
@@ -78,7 +84,7 @@ export default function Launch({section}){
         <div className="intro-copy">
           <small>GENESIS / BASE</small><h1>{headlines.mint}</h1>
           <p>Every Itty starts as a pencil. Pick a pose, dress it in the Lab and collect 52 wins to enter the Hall of Fame.</p>
-          <div className="row"><button className="cta" onClick={()=>mint('mint')} disabled={wallet.eth<25}>Demo mint · 0.025 ETH</button>
+          <div className="row"><button className="cta" onClick={()=>mint('mint')} disabled={balanceWei(wallet)<toWei('0.025')}>Demo mint · 0.025 ETH</button>
           <a href={minted?lab(minted):'/inventory'}>{minted?'Style #'+minted+' →':'My Itties →'}</a></div>
           <p className="fine">Unlimited public supply · 5% royalty setting · First look free</p>
         </div>
@@ -106,14 +112,24 @@ export default function Launch({section}){
         {current && <a href={lab(current.id)+'&pack='+id}>Preview on #{current.id} →</a>}</div>)}
     </>}
     {section==='expansions' && <>
-      <p>Choose an unopened pack, then preview it in the Lab. Binding is permanent for that demo Itty. Only one body pattern is visible at a time.</p>
+      <p>Preview any paid layer. Buy a demo pack and bind it to an Itty to save or export. Binding is permanent. One expansion is visible at a time.</p>
       {owned.length>0 && selector}
-      <div className="cards">{packs.map(pack=><article key={pack.id} className="card">
-        <Portrait pack={pack.id} alt={pack.name}/><small>{pack.series.toUpperCase()} · {pack.points} PTS</small>
-        <h2>{pack.name}</h2><p>{pack.price} $KING + {pack.price} $QUEEN</p>
+      <label>Pack category <select value={category} onChange={e=>setCategory(e.target.value)}>
+        {[...new Set(packs.map(p=>p.category || 'Featured'))].map(c=><option key={c}>{c}</option>)}
+      </select></label>
+      <div className="cards">{packs.filter(p=>(p.category || 'Featured')===category).map(pack=><article key={pack.id} className="card">
+        <Portrait pack={pack.id} alt={pack.name}/><small>{pack.layer?.symbol && pack.layer.symbol+' · '}{pack.series.toUpperCase()} · {pack.points} PTS</small>
+        <h2>{pack.name}</h2><p>{pack.priceEth} ETH on Base</p>
         <p>Unopened × {wallet.packs.filter(id=>id===pack.id).length}</p>
-        <button className="cta" onClick={()=>run({type:'buy',pack:pack.id},pack.name+' added to My Itties.')}>Get demo pack</button>
-        {current && <p><a href={lab(current.id)+'&pack='+pack.id}>Preview on #{current.id} →</a></p>}
+        <button className="cta" disabled={balanceWei(wallet)<toWei(pack.priceEth)} onClick={()=>run({type:'buy',pack:pack.id,currency:'ETH'},pack.name+' added to My Itties.')}>{balanceWei(wallet)<toWei(pack.priceEth)?'Insufficient demo ETH':pack.coin?'Buy with ETH':'Buy demo pack'}</button>
+        {pack.coin && <div className="coin-payment">
+          <p>Or pay with {pack.coin.symbol} · Demo balance {coinBalance(wallet,pack.coin)}</p>
+          <button disabled={!canPayCoin(wallet,pack.coin)} onClick={()=>run(
+            {type:'buy',pack:pack.id,currency:pack.coin.symbol},
+            pack.name+' added to My Itties for '+pack.coin.price+' '+pack.coin.symbol+'.'
+          )}>{canPayCoin(wallet,pack.coin)?'Pay '+pack.coin.price+' '+pack.coin.symbol:'Insufficient demo '+pack.coin.symbol}</button>
+        </div>}
+        <p><a href={(current?lab(current.id)+'&':'/lab?')+'pack='+pack.id}>Preview in Lab →</a></p>
       </article>)}</div><p>Pack artwork and point weights are examples for this local event.</p>
     </>}
     {section==='wins' && <div className="twocol"><section className="card minty">{selector}

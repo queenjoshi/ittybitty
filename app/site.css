@@ -27,3 +27,54 @@ body button.connect-itty:hover,.wallet-box button:hover,.itty-info article a:hov
 @media(max-width:1240px){body button.connect-itty span{display:none}body button.connect-itty{padding:10px}.itty-actions{gap:6px}}
 @media(max-width:950px){.itty-footer{grid-template-columns:1fr 1fr;font-size:14px;gap:26px 12px}.launch header .dark{display:none}}
 @media(max-width:600px){body .world .world-header .house,body .ittylab header .house{font-size:0;gap:0}body .world .world-header .house img,body .ittylab header .house img{width:32px;height:32px}.itty-footer .itty-name{font-size:17px;gap:4px}.itty-footer img{width:34px;height:34px}}
+
+body header button.site-trigger{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;
+  color:#351c50;background:#fff9ee;border:2px solid #351c50;border-radius:30px;
+  padding:0 15px;height:45px;box-shadow:2px 3px #351c50;cursor:pointer;
+  font:800 15px Arial,sans-serif
+}
+body header button.site-trigger:hover,body header:has(.site-panel:popover-open) button.site-trigger{background:#ffda42}
+body header .site-panel{
+  position:fixed;inset:clamp(72px,11vh,102px) 5vw auto auto;margin:0;
+  box-sizing:border-box;width:min(310px,90vw);max-height:calc(100dvh - 116px);
+  overflow:auto;overscroll-behavior:contain;padding:12px;background:#fff9ee;color:#351c50;
+  border:2px solid #351c50;border-radius:22px;box-shadow:4px 5px #351c50;
+  font:700 15px/1.25 Arial,sans-serif;letter-spacing:normal;text-align:left
+}
+body header .site-panel::backdrop{background:#351c5024}
+body header .site-panel-title,body header .site-panel a,body header .site-panel button{
+  display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;
+  width:100%;min-height:42px;padding:9px 12px;gap:6px;border:0;border-radius:12px;
+  font:inherit;letter-spacing:normal;color:inherit;background:none;text-decoration:none;
+  box-shadow:none;transform:none;cursor:pointer
+}
+body header .site-panel-title{font-size:20px;cursor:default;padding:0 4px 8px 12px}
+body header .site-panel-title button{width:38px;min-height:38px;padding:0;justify-content:center;font-size:24px;background:#ffd4e6;border-radius:50%}
+body header .site-panel a[aria-current]{background:#ffdc54}
+body header .site-panel :is(a,button):is(:hover,:focus-visible){background:#aff6d4;transform:none;box-shadow:none}
+body header .site-story{display:none;border-block:1px solid #351c5033;padding:4px 0;margin-bottom:5px}
+@media(max-width:1410px){
+  body .world .world-header nav{display:none}
+  body header .site-story{display:block}
+}
+@media(max-width:1240px){
+  body header button.site-trigger{width:44px;padding:0}
+  body header button.site-trigger span{display:none}
+}
+@media(max-width:760px){
+  body .launch nav[aria-label="Collection"]{display:none}
+  body .launch header{margin-bottom:20px}
+  body .world .launch-links>a:first-child{display:none}
+  body .world .world-header .house{font-size:0;gap:0}
+  body header .site-panel{top:75px}
+}
+@media(max-width:480px){
+  body .ittylab header,body .launch header{grid-template-columns:auto 1fr auto}
+  body .ittylab header h1,body .launch .lmark{justify-self:center}
+  body .itty-info header>a{font-size:17px}
+  body header button.site-trigger,body header button.connect-itty{width:40px;height:40px;padding:0}
+}
+@media(min-width:1411px){
+  body .world .world-header nav{position:static;transform:none;gap:clamp(16px,2vw,36px)}
+}

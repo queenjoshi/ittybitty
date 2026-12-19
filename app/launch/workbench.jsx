@@ -1,9 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import {packFor} from './ledger.mjs';
 import {useDemo} from './store';
-import {decodeLook,encodeLook} from './looks';
+import {decodeFreeLook,encodeLook} from './looks';
 
-export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen,setBg,disabled}){
+export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen,setBg,setCanExportPack,disabled}){
   const {data,run,message,setMessage}=useDemo();
   const [tokenId,setTokenId]=useState(0);
   const [review,setReview]=useState(null);
@@ -14,6 +14,7 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
   const wallet=data?.wallets[data.user];
   const choices=[...new Set([...(token?.bound||[]),...(wallet?.packs||[]),...(pack?[pack]:[])])];
   const bound=token?.bound.includes(pack);
+  useEffect(()=>{setCanExportPack(bound ? pack : null);},[bound,pack,setCanExportPack]);
   const look=encodeLook(pose,chosen,bg,pack);
   const cost=!token?.look?'Free first look':wallet?.passes?'1 restyle pass':'50 $KING + 50 $QUEEN';
   useEffect(()=>{
@@ -24,10 +25,11 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
     const t=data.tokens.find(t=>t.id===id && !t.retired && t.owner===data.user);
     if(t){
       setTokenId(t.id);
-      if(t.look){setChosen(decodeLook(t.look));setPose(t.look.pose);setBg(t.look.bg);}
+      if(t.look){setChosen(decodeFreeLook(t.look));setPose(t.look.pose);setBg(t.look.bg);}
       const preview=params.get('pack');
       setPack(packFor(preview)?preview:t.look?.pack||null);
-    }else if(id)setMessage('This Itty is retired or belongs to another demo wallet.');
+    }else if(!id && packFor(params.get('pack'))) setPack(params.get('pack'));
+    else if(id)setMessage('This Itty is retired or belongs to another demo wallet.');
   },[data,setChosen,setPose,setBg,setPack]);
   function confirm(){
     const success=run(review==='bind'?{type:'bind',id:tokenId,pack}:{type:'save',id:tokenId,look},
@@ -51,12 +53,12 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
             <option value={0}>Choose an Itty</option>{owned.map(t=><option key={t.id} value={t.id}>Itty #{t.id}</option>)}</select></label>
           {token && <>
             <p>{token.wins.length} / 52 wins · {wallet.king} $KING · {wallet.queen} $QUEEN</p>
-            {token.look && <button onClick={()=>{setChosen(decodeLook(token.look));setPose(token.look.pose);setBg(token.look.bg);setPack(token.look.pack);dialog.current.close();}}>Restore saved look</button>}
+            {token.look && <button onClick={()=>{setChosen(decodeFreeLook(token.look));setPose(token.look.pose);setBg(token.look.bg);setPack(token.look.pack);dialog.current.close();}}>Restore saved look</button>}
             <h3>Expansion DNA</h3>
             <p>{token.bound.map(id=>packFor(id).name).join(', ')||'No packs attached.'}</p>
             {choices.length>0 && <div className="demo-packs">{[null,...choices].map(id=>
               <button key={id||'starter'} className={pack===id?'on':''} onClick={()=>{setPack(id);setMessage('');dialog.current.close();}}>
-                {id?packFor(id).name:'Starter finish'}{id&&token.bound.includes(id)?' · Bound':''}</button>)}</div>}
+                {id?packFor(id).name+' · '+packFor(id).series:'Free layers'}{id&&token.bound.includes(id)?' · Bound':''}</button>)}</div>}
             {pack && !bound ? wallet.packs.includes(pack)?
               <button className="gold" onClick={()=>setReview('bind')}>Bind {packFor(pack).name}</button>:
               <p>Preview only. Get this pack before binding.</p> :

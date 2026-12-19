@@ -254,3 +254,32 @@ export function drawSuppliedEyes(context, source, clip, irisColour) {
   context.drawImage(overlay, x, y);
   context.restore();
 }
+
+// Work on a copy of the transparent face, before the body and props are composited.
+export function tintLabIrises(source, swatch) {
+  if (!source || !swatch) return source;
+  const layer=document.createElement('canvas');
+  layer.width=source.width;
+  layer.height=source.height;
+  const ctx=layer.getContext('2d');
+  ctx.drawImage(source,0,0);
+  const region=ctx.getImageData(370,310,400,190);
+  const pixels=region.data;
+  const tint=swatch.slice(1).match(/../g).map(hex=>parseInt(hex,16));
+  for(let i=0;i<pixels.length;i+=4){
+    if(!pixels[i+3]) continue;
+    const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+    // The source irises range from green to cyan. Exclude neutral whites,
+    // black pupils and violet glitch effects.
+    const amount=smoothstep(8,34,g-r)*smoothstep(15,48,g)*(1-smoothstep(20,60,b-g));
+    if(!amount) continue;
+    const light=(.75*g+.25*b)/155;
+    const glint=smoothstep(100,235,r);
+    for(let c=0;c<3;c++){
+      const value=tint[c]*light*(1-glint)+255*glint;
+      pixels[i+c]+=amount*(value-pixels[i+c]);
+    }
+  }
+  ctx.putImageData(region,370,310);
+  return layer;
+}

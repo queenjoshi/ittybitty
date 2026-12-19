@@ -1,23 +1,22 @@
 'use client';
+import SiteMenu from './site-menu';
 import {WalletButton} from "./wallet";
 import {useEffect,useRef,useState} from 'react';
 import {createFloaters} from './floaters';
 import {composeStarterFrame} from './lab/compose';
-import {starter} from './lab/starter';
+import {freeLayers as starter} from './lab/starter';
 import './world.css';
 
-const chapters=['Meet Itty','Expressions','Wardrobe'];
-const wardrobe=starter.Accessories.filter(item=>!item.preview);
-const denim=wardrobe.find(item=>item.id==='CLT004');
+const chapters=['Meet Itty','Expressions','Hand gestures'];
 import Wordmark from './wordmark';
 function Arrow({down=false}){
   return <svg className={down?'down-arrow':''} width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
 }
-function Itty({pose,mood,garment}){
+function Itty({pose,mood,gesture}){
   const canvas=useRef(null);
   useEffect(()=>{
     let cancelled=false;
-    composeStarterFrame(pose,{Expressions:mood,Accessories:garment||wardrobe[0],fullSleeve:garment?.fullSleeve})
+    composeStarterFrame(pose,{Expressions:mood,'Hand Gesture':gesture || mood})
       .then(frame=>{
         if(cancelled)return;
         const ctx=canvas.current.getContext('2d');
@@ -25,7 +24,7 @@ function Itty({pose,mood,garment}){
         ctx.drawImage(frame,0,0);
       }).catch(error=>{if(!cancelled)console.error(error);});
     return ()=>{cancelled=true;};
-  },[pose,mood,garment]);
+  },[pose,mood,gesture]);
   return <div className="mascot" role="img" aria-label={'Itty in the '+mood.name+' pose'}>
     <canvas className="flat-mascot" width="1122" height="1402" ref={canvas}/>
   </div>
@@ -35,7 +34,7 @@ export default function World(){
   const world=useRef(null),scene=useRef(null),holder=useRef(null);
   const [chapter,setChapter]=useState(0);
   const [mood,setMood]=useState(starter.Expressions[1]);
-  const [outfit,setOutfit]=useState(denim);
+  const [gesture,setGesture]=useState(starter.Expressions[1]);
   useEffect(()=>{
     const root=world.current,stage=holder.current;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -95,7 +94,7 @@ export default function World(){
   function jump(i){
     window.scrollTo({top:world.current.offsetTop+i*holder.current.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
-  const link='/lab?expression='+mood.id+(chapter===2&&outfit.id?'&outfit='+outfit.id+(outfit.fullSleeve?'&sleeves=full':''):'');
+  const link='/lab?expression='+mood.id+'&gesture='+(chapter===2?gesture:mood).id;
   return <main className="world" ref={world}>
     <div className="scene" data-step={chapter} ref={holder}>
       <div className="paper"/>
@@ -103,13 +102,13 @@ export default function World(){
       <header className="world-header">
         <button className="house" onClick={()=>jump(0)}><img src="/itty/logo.webp" alt=""/>House of Joshi</button>
         <nav aria-label="Story">{chapters.map((name,i)=><button key={name} aria-current={chapter===i?'step':undefined} onClick={()=>jump(i)}>{name}</button>)}</nav>
-        <div className="launch-links"><a href="/mint">Mint</a><a className="enter" href={link}>Open Lab <Arrow/></a><WalletButton/></div>
+        <div className="launch-links"><a href="/mint">Mint</a><a className="enter" href={link}>Open Lab <Arrow/></a><WalletButton/><SiteMenu chapters={chapters} jump={jump} labHref={link}/></div>
       </header>
       <canvas className="floaters" ref={scene} aria-hidden="true"/>
       <div className="spot">
         <div className="soft-shadow"/>
         <div className="lift">
-          <Itty pose={['right','left','straight'][chapter] ?? 'right'} mood={mood} garment={chapter===2?outfit:null}/>
+          <Itty pose={['right','left','straight'][chapter] ?? 'right'} mood={mood} gesture={chapter===2?gesture:null}/>
           <svg className="scribble" viewBox="0 0 500 600" aria-hidden="true">
             <g fill="none" stroke="#321d38" strokeWidth="5" strokeLinecap="round">
               <g transform="translate(386 190) rotate(14)"><path fill="#ff80b4" stroke="white" strokeWidth="13" d="M0 28C-70 -11 -24 -49 0 -21C26 -49 68 -10 0 28Z"/><path fill="#ff80b4" d="M0 28C-70 -11 -24 -49 0 -21C26 -49 68 -10 0 28Z"/><path d="M-11 -7v4M11 -7v4M-4 3q4 6 8 0" strokeWidth="3"/></g>
@@ -134,15 +133,15 @@ export default function World(){
             <h2>Pick a mood.</h2>
             <p>From hands in the air to deep in thought. Which Itty are you today?</p>
             <div className="picks">{starter.Expressions.map(e=><button key={e.id} aria-pressed={mood===e} onClick={()=>setMood(e)}>{e.name}</button>)}</div>
-            <button className="next-step" onClick={()=>jump(2)}>Try an outfit <Arrow down/></button>
+            <button className="next-step" onClick={()=>jump(2)}>Pick a gesture <Arrow down/></button>
           </div>
         </section>
         <section className="chapter dress" inert={chapter!==2}>
           <div className="words">
-            <div className="caption">02 / WARDROBE</div>
-            <h2>Dress it up.</h2>
-            <p>Try the Denim Jacket or Puffer Coat. Take your look into the Lab.</p>
-            <div className="picks">{wardrobe.map(e=><button key={e.name} aria-pressed={outfit===e} onClick={()=>setOutfit(e)}>{e.name}</button>)}</div>
+            <div className="caption">02 / HAND GESTURE</div>
+            <h2>Pick a gesture.</h2>
+            <p>Keep your expression and choose what your hands do.</p>
+            <div className="picks">{starter['Hand Gesture'].map(e=><button key={e.name} aria-pressed={gesture===e} onClick={()=>setGesture(e)}>{e.name}</button>)}</div>
             <a className="action" href={link}>Create my Itty <Arrow/></a>
           </div>
         </section>

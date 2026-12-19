@@ -4,7 +4,7 @@ const motifs = [
   { logo: true, colour: '#ffe6a3', pitch: 70 },
   { text: 'HOJ', font: 'italic 22px Georgia', colour: '#fff0c1', pitch: 76 },
   { logo: true, colour: '#e7c384', pitch: 64, engraved: true },
-  { text: '✿ ❀', colour: '#ffc3e4', pitch: 60 },
+  { text: '✿ ❀', rotateGlyphs: true, colour: '#ffc3e4', pitch: 60 },
   { path: 'M 11 0 A 11 11 0 1 1 -11 0 A 11 11 0 1 1 11 0 Z', fill: true, colour: '#ffffff', pitch: 50 },
   { path: 'M -38 18 L 38 -18 M -38 26 L 38 -10', colour: '#f8e9bb', pitch: 58 },
   { path: 'M 0 -23 L 19 0 L 0 23 L -19 0 Z M 0 -13 L 10 0 L 0 13 L -10 0 Z', colour: '#e7fcff', pitch: 52 },

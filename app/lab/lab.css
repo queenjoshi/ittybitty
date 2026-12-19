@@ -1,3 +1,4 @@
+@import './pack-motion.css';
 .ittylab {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -277,29 +278,3 @@
 
 .ittylab .clear-trait { margin-top: 10px; }
 .ittylab button:disabled { opacity: .5; cursor: not-allowed; }
-.ittylab .itty-motion-pulse { animation: itty-pulse 2.1s ease-in-out infinite alternate; }
-@keyframes itty-pulse {
-  from { filter: drop-shadow(0 0 3px #55fff5); }
-  to { filter: drop-shadow(0 0 22px #ba55ff) drop-shadow(0 0 8px #55fff5); }
-}
-.ittylab .itty-motion-particles {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(circle, #ffe8ab 1px, transparent 2px),
-    radial-gradient(circle, #fff9 1px, transparent 1.5px);
-  background-size: 91px 103px, 67px 83px;
-  animation: itty-dust 7s linear infinite;
-}
-@keyframes itty-dust { to { background-position: 91px -206px, 0 -249px; } }
-.ittylab .itty-motion-glitch { animation: itty-glitch 2.8s steps(1) infinite; }
-@keyframes itty-glitch {
-  0%, 68%, 76%, 100% { filter: none; }
-  70%, 74% { filter: drop-shadow(6px 0 #f04aaf) drop-shadow(-6px 0 #4befff); }
-  72% { filter: drop-shadow(-8px 1px #fc00ab) drop-shadow(8px -1px #42ffff); }
-}
-.ittylab .itty-motion-gold { animation: itty-gold 3s ease-in-out infinite; }
-@keyframes itty-gold {
-  0%, 65%, 100% { filter: drop-shadow(0 0 4px #e9af4355); }
-  80% { filter: brightness(1.23) sepia(.3) drop-shadow(0 0 18px #ffd373); }
-}

@@ -3,7 +3,16 @@ export function supportsSleeves(outfit,expression) {
   return !!expression && (outfit?.id==='CLT004' || !!outfit?.sleeves?.[expression.id]);
 }
 
+const femaleStyles = ['Original Round','Almond','Upturned','Downturned','Sleepy','Focused','Fierce','Wide Open','Relaxed','Squinting'];
+function femaleLayers(prefix) {
+  return femaleStyles.map((name,index)=>({name,id:prefix+String(index+1).padStart(3,'0')}));
+}
+
 export const starter = {
+  'Body Colour': [
+    'Blue','Red','Purple','Yellow','Orange','Green','Black','White',
+    'Neon Blue','Neon Pink','Neon Purple','Neon Yellow','Neon Orange','Neon Green',
+  ].map(name=>({name,colour:name.toLowerCase().replace(' ','-')})),
   'Body Finish': [
     {name:'Classic Red', colour:'red'},
     {id:'BDY002', name:'Polka-Dot Pink', colour:'polka-pink'},
@@ -12,10 +21,19 @@ export const starter = {
     {name:'Stealth Matte Black', colour:'black', finish:'MAT002'},
     {name:'Neon Acid', colour:'neon-lime'},
   ],
-  'Eraser Band': [
-    {name:'Standard Pink'}, {name:'Blackout', finish:'ERA002'},
-    {name:'Crimson Red', finish:'ERA003'}, {name:'Electric Blue', finish:'ERA004'},
-    {name:'Gold Metal Band', finish:'BND001'}, {name:'Neon Purple', finish:'ERA005'},
+  'Eraser Colour': [
+    {name:'Standard Pink', swatch:'#ff6487'},
+    {name:'Blackout', finish:'ERA002', swatch:'#24232b'},
+    {name:'Crimson Red', finish:'ERA003', swatch:'#c82441'},
+    {name:'Electric Blue', finish:'ERA004', swatch:'#306dff'},
+    {name:'Neon Purple', finish:'ERA005', swatch:'#ad45f9'},
+  ],
+  'Eraser Band': [{name:'Gold Metal Band', finish:'BND001'}],
+  'Eye Colour': [
+    {name:'Original'},
+    {name:'Brown', swatch:'#98552b'},
+    {name:'Blue', swatch:'#247bff'},
+    {name:'Purple', swatch:'#a650ee'},
   ],
   Eyes: [
     {name:'Confident', eyeLayer:'EXP008'}, {name:'Wide-Eyed', eyeLayer:'EXP010'},
@@ -23,16 +41,37 @@ export const starter = {
     {name:'Wild Stare', overlay:'wild-stare', withMouth:'wild-stare-with-mouth'},
     {name:'Cyber Visor', overlay:'cyber-visor', withMouth:'cyber-visor-with-mouth'}, {name:'Wink', overlay:'wink', withMouth:'wink-with-mouth'},
   ],
+  'Female Eyes': femaleLayers('EYE'),
+  'Female Brows': femaleLayers('BRW'),
   Mouths: [
     {name:'Grin', id:'MTH002', overlay:'grin'}, {name:'Smirk', id:'MTH003', mouthLayer:'EXP008'},
     {name:'Feral Snarl', id:'MTH013', overlay:'feral-snarl'}, {name:'Bubble Gum', id:'MTH025', overlay:'bubble-gum'},
     {name:'Gold Grill', id:'MTH021', overlay:'gold-grill'}, {name:'Neutral', id:'MTH004', overlay:'neutral'},
   ],
   Expressions: [
-    {name:'Chill', id:'EXP001'}, {name:'Hype', id:'EXP002'},
-    {name:'Fierce', id:'EXP003'}, {name:'Glitch', id:'EXP004'},
-    {name:'Focused', id:'EXP005'}, {name:'Relaxed', id:'EXP006'},
+    {name:'Chill', id:'EXP001', femaleStyle:8},
+    {name:'Hype', id:'EXP002', femaleStyle:7},
+    {name:'Fierce', id:'EXP003', femaleStyle:6},
+    {name:'Glitch', id:'EXP004', femaleStyle:2},
+    {name:'Focused', id:'EXP005', femaleStyle:5},
+    {name:'Relaxed', id:'EXP006', femaleStyle:9},
+    {name:'Confident Grin', id:'EXP021', baseExpression:'EXP008', defaultMouth:{overlay:'grin'}, femaleStyle:1},
+    {name:'Happy', id:'EXP007', femaleStyle:0},
+    {name:'Confident', id:'EXP008', femaleStyle:1},
+    {name:'Cool', id:'EXP009', femaleStyle:9},
+    {name:'Excited', id:'EXP010', femaleStyle:7},
+    {name:'Angry', id:'EXP011', femaleStyle:6},
+    {name:'Confused', id:'EXP012', femaleStyle:1},
+    {name:'Surprised', id:'EXP013', femaleStyle:7},
+    {name:'Mischievous', id:'EXP014', femaleStyle:2},
+    {name:'Sad', id:'EXP015', femaleStyle:3},
+    {name:'Love', id:'EXP016', femaleStyle:0},
+    {name:'Thinking', id:'EXP017', femaleStyle:5},
+    {name:'Celebration', id:'EXP018', femaleStyle:7},
+    {name:'Greeting', id:'EXP019', femaleStyle:0},
+    {name:'Sleepy', id:'EXP020', femaleStyle:4},
   ],
+  Clothing: [{name:'Pink Hibiscus Dress', id:'CLT065', fittedLayer:'CLT065'}, {"name":"Raspberry Hibiscus Dress","id":"CLT066","fittedLayer":"CLT066"},{"name":"Violet Tiered Dress","id":"CLT067","fittedLayer":"CLT067"},{"id":"CLT068","name":"Winter Snowflake Dress","fittedLayer":"CLT068"}],
   Accessories: [
     {name:'None'}, {name:'Puffer Coat', id:'CLT012', sleeves:{
       EXP001:{back:'chill-puffer-sleeves'},
@@ -56,3 +95,21 @@ export function withCoat(chosen) {
   if (!chosen.Accessories?.sleeves && chosen.Accessories?.id!=='CLT004') return chosen;
   return {...chosen, fullSleeve:true, Expressions:chosen.Expressions || starter.Expressions[1]};
 }
+
+export function femaleFace(expression) {
+  const index=expression?.femaleStyle ?? 0;
+  return {'Female Eyes':starter['Female Eyes'][index],'Female Brows':starter['Female Brows'][index]};
+}
+
+// Keep legacy artwork available to previously saved portraits only.
+const freeExpressions=starter.Expressions.filter(item=>
+  ['EXP001','EXP002','EXP003','EXP004','EXP005','EXP006','EXP021'].includes(item.id));
+export const freeLayers={
+  'Body Colour':starter['Body Colour'],
+  'Body Finish':starter['Body Finish'],
+  'Eraser Colour':starter['Eraser Colour'],
+  'Eye Colour':starter['Eye Colour'],
+  Expressions:freeExpressions,
+  'Hand Gesture':freeExpressions,
+  Mouths:starter.Mouths,
+};

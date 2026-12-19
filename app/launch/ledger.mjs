@@ -1,15 +1,52 @@
-// Browser-only launch rehearsal. All amounts are integers (ETH in milli-ETH).
+// Browser-only launch rehearsal. No on-chain transactions.
+import {memeCoins,spendCoin} from './meme-coins.mjs';
+import {spendEth,toWei} from './base-eth.mjs';
+export const packPriceEth='0.025';
 export const KEY='itty.launch.demo.v5';
 export const DAY=86400000;
+import {starter,freeLayers} from '../lab/starter.js';
+
+const extraExpressions=starter.Expressions.filter(item=>!freeLayers.Expressions.includes(item));
+const paidLayers={
+  Memes:[
+    {id:'golden-samurai',name:'Golden Samurai',symbol:'SHIB',pencilCostume:true},
+    {id:'stonks',name:'Stonks',face:'Confident',hands:'Hype',colour:'Green'},
+    {id:'fine',name:'This Is Fine',face:'Happy',hands:'Chill',colour:'Orange'},
+    {id:'math',name:'Confused Math',face:'Confused',hands:'Thinking',colour:'Blue'},
+    {id:'galaxy',name:'Galaxy Brain',face:'Surprised',hands:'Celebration',colour:'Purple'},
+    {id:'deal',name:'Deal With It',face:'Cool',hands:'Relaxed',colour:'Neon Pink'},
+    {id:'respect',name:'Press F to Pay Respects',face:'Sad',hands:'Focused',colour:'Black'},
+  ],
+  'Eraser Band':starter['Eraser Band'],
+  Clothing:starter.Clothing,
+  Accessories:starter.Accessories.filter(item=>item.id && !item.preview),
+  Expressions:extraExpressions,
+  'Hand Gesture':extraExpressions,
+  Eyes:starter.Eyes,
+  'Female Eyes':starter['Female Eyes'],
+  'Female Brows':starter['Female Brows'],
+  'Motion Effects':starter['Motion Effects'].filter(item=>item.css),
+  'Body Pattern':[
+    {id:'PAT005',name:'Flowers'},{id:'PAT006',name:'White Polka Dots'},
+    {id:'PAT007',name:'Stripes'},{id:'MAT002',name:'Matte'},
+  ],
+};
+const layerPacks=Object.entries(paidLayers).flatMap(([category,items])=>
+  items.map(layer=>({
+    id:category.replaceAll(' ','-')+'-'+(layer.id || layer.overlay || layer.eyeLayer || layer.css),
+    category,layer,name:layer.name,series:category,points:15,
+    coin:category==='Memes' ? memeCoins[layer.id] : undefined,
+  })));
 export const packs=[
-  {name:'Snowflakes',id:'PAT028',price:150,points:10,series:'Seasonal'},
-  {name:'Celestial',id:'PAT022',price:150,points:15,series:'Standard'},
-  {name:'Art Deco',id:'PAT035',price:400,points:30,series:'Designer'},
-  {name:'Dragon Scales',id:'PAT014',price:400,points:35,series:'Luxury'},
-];
+  {name:'Snowflakes',id:'PAT028',points:10,series:'Seasonal'},
+  {name:'Celestial',id:'PAT022',points:15,series:'Standard'},
+  {name:'Art Deco',id:'PAT035',points:30,series:'Designer'},
+  {name:'Dragon Scales',id:'PAT014',points:35,series:'Luxury'},
+  ...layerPacks,
+].map(pack=>({...pack,priceEth:packPriceEth}));
 export const packFor=id=>packs.find(p=>p.id===id);
 export const score=token=>token.bound.reduce((sum,id)=>sum+packFor(id).points,0);
-const wallet=()=>({eth:1000,king:2000,queen:2000,credits:0,passes:0,packs:[]});
+const wallet=()=>({ethWei:toWei("1").toString(),king:2000,queen:2000,credits:0,passes:0,packs:[]});
 export function fresh(now=Date.now()){
   return {wallets:[wallet(),wallet()],user:0,pool:200,tokens:[],round:1,ends:now+DAY,entries:[],last:null,revision:0};
 }
@@ -33,14 +70,17 @@ export function apply(input,a,now=Date.now()){
     case 'mint':
     case 'house':
     case 'claim':
-      if(a.type==='mint'){check(w.eth>=25,'Insufficient demo ETH.');w.eth-=25;}
+      if(a.type==='mint')spendEth(w,'0.025');
       if(a.type==='house'){check(s.pool>0,'No House mints left.');s.pool--;}
       if(a.type==='claim'){check(w.credits>0,'No available credit.');w.credits--;}
       s.tokens.push({id:s.tokens.length+1,owner:s.user,source:a.type,created:now,bound:[],wins:[],look:null,retired:false});
       break;
     case 'buy':
       check(pack,'Unknown pack.');
-      debit(pack.price);w.packs.push(pack.id);break;
+      if(a.currency===undefined || a.currency==='ETH') spendEth(w,pack.priceEth);
+      else spendCoin(w,pack,a.currency);
+      w.packs.push(pack.id);
+      break;
     case 'send':
     case 'bind':{
       const index=w.packs.indexOf(a.pack);
@@ -56,6 +96,9 @@ export function apply(input,a,now=Date.now()){
     case 'save':
       check(active,'Choose an active Itty.');
       check(a.look && (!a.look.pack || token.bound.includes(a.look.pack)),'Pack must be attached first.');
+      for(const [category,name] of Object.entries(a.look.traits || {})){
+        check(Object.hasOwn(freeLayers,category) && freeLayers[category].some(item=>item.name===name),'Choose paid layers through their expansion pack.');
+      }
       check(JSON.stringify(token.look)!==JSON.stringify(a.look),'This look is already saved.');
       if(token.look){
         if(w.passes)w.passes--;else debit(50);

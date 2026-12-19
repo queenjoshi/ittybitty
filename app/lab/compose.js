@@ -1,4 +1,7 @@
-import {withCoat} from './starter';
+import {drawSamurai} from './samurai.mjs';
+import {drawMeme} from './meme-art';
+import {tintLabIrises} from './eye-effects';
+import {femaleFace,withCoat} from './starter';
 import {drawStarterEyes} from './starter-preview';
 import patterns from './patterns.json';
 import expressions from './expressions.json';
@@ -40,6 +43,11 @@ function drawFacePart(ctx,image,pose,id,upper) {
   if(id==="EXP002") split=pose==="right"?464:pose==="left"?462:461;
   if(id==="EXP003") split=pose==="right"?458:pose==="left"?457:455;
   if(id==="EXP005") split=454;
+  // Separate the original upper face from each expression's mouth.
+  const cuts={EXP006:458,EXP007:466,EXP009:456,EXP011:462,EXP012:469,
+    EXP013:464,EXP014:459,EXP015:487,EXP016:456,EXP017:458,
+    EXP018:453,EXP019:452,EXP020:431};
+  split=cuts[id] ?? split;
   const edge=upper?0:600;
   ctx.save();
   ctx.beginPath();
@@ -54,10 +62,22 @@ function drawFacePart(ctx,image,pose,id,upper) {
 
 export async function composeStarterFrame(pose,chosen) {
   chosen=withCoat(chosen);
-  const body=chosen['Body Finish'], band=chosen['Eraser Band'];
-  const {Expressions, Eyes, Mouths, Accessories}=chosen;
-  const expression=expressions.find(e=>e.id===Expressions?.id);
-  const sleeves=chosen.fullSleeve && Accessories.sleeves?.[Expressions?.id];
+  if(chosen.female && !chosen['Female Eyes'] && (chosen.Expressions || chosen['Eye Colour'])){
+    chosen={...chosen,...femaleFace(chosen.Expressions)};
+  }
+  const body=chosen['Body Finish'] || chosen['Body Colour'], band=chosen['Eraser Band'];
+  const {Expressions}=chosen;
+  const faceId=Expressions?.baseExpression ?? Expressions?.id;
+  const Mouths=chosen.Mouths ?? Expressions?.defaultMouth;
+  const Accessories=chosen.Clothing || chosen.Accessories || {};
+  const female=chosen['Female Eyes'];
+  const tint=chosen['Eye Colour']?.swatch;
+  const Eyes=female || chosen.Eyes || (!Expressions && chosen['Eye Colour'] ? {eyeLayer:'EXP008'} : null);
+  const femalePath=item=>item && '/itty/eyes/reference/'+item.id+'-'+pose+'.png';
+  const gesture=chosen['Hand Gesture'];
+  const gestureId=gesture?.baseExpression ?? gesture?.id;
+  const expression=expressions.find(e=>e.id===gestureId);
+  const sleeves=chosen.fullSleeve && Accessories.sleeves?.[gestureId];
   const clothingPath=name=>'/itty/clothing/'+pose+'/'+name+'.png';
   const jacket=sleeves
     ? {src:clothingPath('hype-puffer'),hasSleeves:true,arms:{
@@ -68,20 +88,25 @@ export async function composeStarterFrame(pose,chosen) {
     : chosen.fullSleeve && Accessories.id==='CLT004'
     ? resolveOutfit(clothing.find(c=>c.id==='CLT004').poses,pose,expression) : null;
   if(chosen.fullSleeve && !jacket?.hasSleeves) throw Error('No matching sleeves');
-  const arms=expression ? {...artwork(expressions,Expressions.id,pose),...jacket?.arms} : null;
+  const arms=gestureId ? {...artwork(expressions,gestureId,pose),...jacket?.arms} : null;
   const vest=!jacket && Accessories.fittedLayer
     ? {src:`/itty/clothing/${pose}/${Accessories.fittedLayer}.png`}
     : jacket || artwork(clothing,Accessories.id,pose);
   const pattern=body?.colour ? null : artwork(patterns,body?.pattern,pose);
   const overlay=(Expressions || Mouths) && Eyes?.withMouth || Eyes?.overlay;
-  const [base,print,rawBack,rawFront,face,rawGarment,eyeLayer,eyewear,mouthLayer]=await Promise.all([
+  const [base,print,rawBack,rawFront,rawFace,rawGarment,rawEyes,rawOverlay,mouthLayer,brows]=await Promise.all([
     load('/itty/'+pose+'.webp'), load(pattern?.src), load(arms?.backSrc), load(arms?.frontSrc),
-    load(Eyes && Mouths ? null : arms?.src), load(vest?.src),
+    load(Eyes && Mouths ? null : artwork(expressions,faceId,pose)?.src), load(vest?.src),
     load(artwork(expressions,Eyes?.eyeLayer,pose)?.src),
-    load(overlay && '/itty/eyes/'+pose+'/'+overlay+'.png'),
+    load(female ? femalePath(female) : overlay && '/itty/eyes/'+pose+'/'+overlay+'.png'),
     load(Mouths?.overlay ? '/itty/mouths/'+pose+'/'+Mouths.overlay+'.png'
       : artwork(expressions,Mouths?.mouthLayer,pose)?.src),
+    load(female && femalePath(chosen['Female Brows'])),
   ]);
+  const face=tintLabIrises(rawFace, Eyes || Expressions?.id==='EXP009' ? null : tint);
+  const eyeLayer=tintLabIrises(rawEyes,tint);
+  const eyewear=female || overlay?.startsWith('wink') || overlay?.startsWith('wild-stare')
+    ? tintLabIrises(rawOverlay,tint) : rawOverlay;
   const [back,front,garment]=[rawBack,rawFront,rawGarment].map(image=>jacket?.fitToPose ? fitOutfit(image,pose) : image);
   const frame=document.createElement('canvas');
   frame.width=1122;
@@ -91,6 +116,8 @@ export async function composeStarterFrame(pose,chosen) {
   paintBody(frame,pose,body?.colour);
   if (body?.colour && body.pattern) drawTrait(frame,pose,body.pattern,true);
   if (body?.finish) drawTrait(frame,pose,body.finish,true);
+  const eraser=chosen['Eraser Colour'];
+  if (eraser?.finish) drawTrait(frame,pose,eraser.finish,false);
   if (band?.finish) drawTrait(frame,pose,band.finish,false);
   if (print) {
     ctx.save();
@@ -98,6 +125,7 @@ export async function composeStarterFrame(pose,chosen) {
     ctx.drawImage(print,0,0);
     ctx.restore();
   }
+  if(chosen['Body Pattern']) drawTrait(frame,pose,chosen['Body Pattern'].id,true);
   const hands=arms?.shadeFront ? shadeRearArms(ctx,front,pose,true,body?.id) : front;
   if (back) {
     const rear=arms.preserveArmFinish ? back : shadeRearArms(ctx,back,pose,false,body?.id);
@@ -110,12 +138,20 @@ export async function composeStarterFrame(pose,chosen) {
     ctx.save();
     ctx.globalCompositeOperation='source-atop';
     if (face && !Eyes && !Mouths) ctx.drawImage(face,0,0);
-    else if (face) drawFacePart(ctx,face,pose,Expressions.id,!!Mouths);
+    else if (face) drawFacePart(ctx,face,pose,faceId,!!Mouths);
     if (eyeLayer) drawFacePart(ctx,eyeLayer,pose,Eyes.eyeLayer,true);
     ctx.restore();
   }
+  ctx.save();
+  if(female && Expressions && !Mouths){
+    // Keep the lash line clear of the expression mouth along the barrel.
+    const lift=({EXP001:10,EXP005:28,EXP006:6,EXP015:0,EXP017:28,EXP020:30})[Expressions.id] ?? 26;
+    ctx.translate(Math.round(lift*(pose==='left'?-.16:pose==='right'?.16:0)),-lift);
+  }
   if (eyewear) ctx.drawImage(eyewear,0,0);
   else if (Eyes && !eyeLayer) drawStarterEyes(frame,pose,Eyes);
+  if (brows) ctx.drawImage(brows,0,0);
+  ctx.restore();
   if (mouthLayer) {
     ctx.save();
     if (Mouths.overlay==="bubble-gum") drawContactShadow(ctx,mouthLayer,0,4,12,.36);
@@ -137,7 +173,9 @@ export async function composeStarterFrame(pose,chosen) {
     ctx.restore();
   }
 
+  if(chosen.Memes?.pencilCostume) await drawSamurai(ctx,pose,chosen.samuraiParts,load);
   if (hands) ctx.drawImage(hands,0,0);
+  if(chosen.Memes && !chosen.Memes.pencilCostume) drawMeme(ctx,chosen.Memes.id,pose);
   return frame;
 }
 

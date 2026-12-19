@@ -7,7 +7,11 @@ export const barrelPaths = {
 };
 
 export const polkaPink = [255, 55, 157];
-const palette = {
+export const palette = {
+  yellow: [255, 194, 0],
+  'neon-blue': [0, 202, 255],
+  'neon-pink': [255, 10, 150],
+  'neon-green': [45, 255, 0],
   pink: [255, 124, 177],
   'polka-pink': polkaPink,
   sky: [0, 189, 255],
@@ -79,7 +83,7 @@ const dotWhite=[255,250,254];
 
 export function paintBody(canvas, pose, colour) {
   const paint = palette[colour];
-  if (!paint) return;
+  if (!paint || colour==='yellow') return; // Yellow is the original master.
 
   const mask = document.createElement('canvas');
   mask.width = canvas.width;
