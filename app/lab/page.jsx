@@ -76,6 +76,11 @@ export default function Lab() {
     const current=confident?parts:[];
     equipParts(current.includes(name)?current.filter(n=>n!==name):[...current,name]);
   }
+  function switchHead(id){
+    const outfit=dress?.id || (samurai && parts.includes(costumeParts(pack)[1]) ? pack : undefined);
+    if(outfit===id) browsePack(id);
+    else equipDress(outfit,id);
+  }
   function equipDress(id,headPack=costumeId){
     setPack(headPack);
     setPose('straight');
@@ -230,6 +235,13 @@ export default function Lab() {
             })}
           </fieldset>
           {canDress(costumeId) && <>
+            <h3>Change head</h3>
+            <div className="choices">
+              {dressPacks.map(item=>{
+                const active=pack===item.id && parts.includes(costumeParts(item.id)[0]);
+                return <button key={item.id} aria-pressed={active} className={active?'on':''} onClick={()=>switchHead(item.id)}>{item.layer.symbol}</button>;
+              })}
+            </div>
             <h3>Outfit with {packFor(costumeId).layer.symbol} head</h3>
             <p>Choose from uploaded meme outfits only. Saving a mixed look requires both packs.</p>
             <div className="choices">

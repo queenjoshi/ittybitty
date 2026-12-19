@@ -38,12 +38,10 @@ export async function drawSamurai(ctx,pose,parts,load){
   for(const [i,name] of passes.entries()){
     ctx.save();
     if(name.endsWith(' lining'))ctx.globalCompositeOperation='destination-over';
-    const soloDress=parts.length===1 && !name.endsWith(' head');
+    // Keep armour and lining at the original canvas origin, even without a head.
     const neckline=parts.includes('Samurai dress')?424:parts.includes('Viking armour')?406:parts.includes('Pepe armour')?392:null;
-    const chin={'Shiba head':parts.includes('Samurai dress')?424:454,'Floki head':406,'Pepe head':392}[name];
-    const headOffset=neckline && chin ? neckline-chin : 0;
-    const shift=parts.includes('Shiba head') && !parts.includes('Samurai dress') && parts.length>1?32:0;
-    ctx.drawImage(images[i],0,soloDress?(name.startsWith('Pepe ')?154:name==='Samurai dress'||name==='Shiba lining'?122:144):headOffset+shift);
+    const chin={'Shiba head':424,'Floki head':406,'Pepe head':392}[name];
+    ctx.drawImage(images[i],0,neckline && chin ? neckline-chin : 0);
     ctx.restore();
   }
 }
