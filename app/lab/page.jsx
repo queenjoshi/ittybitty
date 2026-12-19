@@ -1,5 +1,5 @@
 'use client';
-import {layers,samuraiId,samuraiTab,compatibleParts} from './samurai.mjs';
+import {flokiId,flokiTab,canDress,costumeTab,costumeParts,pepeId,pepeTab,samuraiId,samuraiTab,compatibleParts} from './samurai.mjs';
 import SiteMenu from '../site-menu';
 import {palette} from './body-colour';
 import {WalletButton} from "../wallet";
@@ -7,13 +7,16 @@ import {useEffect, useRef, useState} from 'react';
 import {freeLayers as starter} from './starter';
 import {composeStarterFrame} from './compose';
 import Workbench from '../launch/workbench';
-import {packFor} from '../launch/ledger.mjs';
-import {dressed} from '../launch/looks';
+import {packFor,dressPacks,packs} from '../launch/ledger.mjs';
+import {dressed,equippedDress} from '../launch/looks';
 import Wordmark from '../wordmark';
 import './lab.css';
 import './studio.css';
 
 const categories = Object.keys(starter);
+const costumes=[samuraiTab,pepeTab,flokiTab];
+const packGroup=p=>p.category||'Featured';
+const groups=[...new Set(packs.map(packGroup))];
 const defaults = {female:false};
 const poses = ['left','straight','right'];
 
@@ -21,6 +24,8 @@ export default function Lab() {
   const [pack,setPack]=useState(null);
   const [pose,setPose]=useState('straight');
   const [tab,setTab]=useState(categories[0]);
+  const [group,setGroup]=useState('Memes');
+  const paid=tab==='Packs'||costumes.includes(tab);
   const [chosen,setChosen]=useState(defaults);
   const [bg,setBg]=useState('#ffe0dc');
   const [error,setError]=useState('');
@@ -29,17 +34,53 @@ export default function Lab() {
   const displayed=dressed(chosen,pack);
   const female=!!displayed.female;
   const [canExportPack,setCanExportPack]=useState(false);
-  const previewOnly=!!pack && canExportPack!==pack;
+  const dress=equippedDress(chosen,pack);
+  const previewOnly=!!pack && canExportPack!==[pack,dress?.id].filter(Boolean).join('|');
   const expansion=packFor(pack);
-  const samurai=pack===samuraiId;
-  const parts=samurai?displayed.samuraiParts:[];
-  useEffect(()=>{if(samurai)setTab(samuraiTab)},[samurai]);
-  function equipParts(names){
-    setChosen(current=>({...current,samuraiParts:names}));
-    setPack(names.length?samuraiId:null);
+  const samurai=!!costumeParts(pack);
+  const costumeId=tab===flokiTab?flokiId:tab===pepeTab?pepeId:samuraiId;
+  const confidentLayers=costumeParts(costumeId);
+  const parts=samurai?displayed.samuraiParts.filter(n=>costumeParts(pack).includes(n)):[];
+  useEffect(()=>{if(samurai){setTab(costumeTab(pack));setPose("straight")}},[samurai,pack]);
+  useEffect(()=>{
+    if(expansion&&!samurai){setGroup(packGroup(expansion));setTab('Packs');}
+  },[expansion,samurai]);
+  function browsePack(id){
+    const item=packFor(id);
+    setGroup(packGroup(item));
+    setChosen(current=>({...current,samuraiParts:costumeParts(id)||undefined,outfitPack:undefined}));
+    setPack(id);
+    setTab(costumeParts(id)?costumeTab(id):'Packs');
+    if(costumeParts(id))setPose('straight');
+  }
+  const confident=pack===costumeId;
+  function equipParts(names,outfitPack){
+    if(names.some(name=>confidentLayers.includes(name)))setPose('straight');
+    setChosen(current=>({...current,samuraiParts:names,outfitPack}));
+    setPack(names.length?costumeId:null);
   }
   function togglePart(name){
-    equipParts(parts.includes(name)?parts.filter(n=>n!==name):[...parts,name]);
+    if(name===confidentLayers[0] && canDress(costumeId) && confident && dress){
+      setChosen(current=>({...current,outfitPack:undefined,samuraiParts:[costumeParts(dress.id)[1]]}));
+      setPack(dress.id);
+      return;
+    }
+    if(!confident && samurai && name===confidentLayers[0] && parts.includes(costumeParts(pack)[1])){
+      equipDress(pack);
+      return;
+    }
+    if(!confident && samurai && name===confidentLayers[1] && parts.includes(costumeParts(pack)[0])){
+      equipDress(costumeId,pack);
+      return;
+    }
+    const current=confident?parts:[];
+    equipParts(current.includes(name)?current.filter(n=>n!==name):[...current,name]);
+  }
+  function equipDress(id,headPack=costumeId){
+    setPack(headPack);
+    setPose('straight');
+    setTab(costumeTab(headPack));
+    setChosen(current=>({...current,samuraiParts:[costumeParts(headPack)[0]],outfitPack:id}));
   }
   const motion=expansion?.layer?.css;
   const replacesBody=!!expansion && !expansion.category;
@@ -61,6 +102,10 @@ export default function Lab() {
     if(finish) initial['Body Finish']=finish;
     else if(colour) initial['Body Colour']=colour;
     if(expression && !colour) setTab('Expressions');
+    if(params.get('pack')===samuraiId && params.get('style')==='confident'){
+      initial.samuraiParts=confidentLayers;
+      setPose('straight');
+    }
     setChosen(initial);
   },[]);
   const busy=ready?.pack!==pack || ready?.pose!==pose || ready?.chosen!==chosen;
@@ -94,6 +139,7 @@ export default function Lab() {
     });
   }
   function bareBase(){
+    setTab(categories[0]);
     setPack(null);
     setChosen({female});
   }
@@ -107,7 +153,7 @@ export default function Lab() {
     if(!samurai) ctx.fillRect(0,0,out.width,out.height);
     ctx.drawImage(canvas.current,0,0);
     const link=document.createElement('a');
-    link.download=samurai?'golden-samurai.png':'itty.png';
+    link.download=pack===flokiId?'floki-viking.png':pack===pepeId?'pepe-samurai.png':samurai?'shibarium-confident.png':'itty.png';
     link.href=out.toDataURL();
     link.click();
   }
@@ -126,12 +172,23 @@ export default function Lab() {
             return <button key={label} aria-pressed={active} className={active?'on':''} onClick={()=>changeGender(index===1)}>{label}</button>;
           })}
         </div>
-        <div className="poses" role="group" aria-label="Pose">{poses.map(p=><button key={p} aria-pressed={pose===p} className={pose===p?'on':''} onClick={()=>setPose(p)}>{p}</button>)}</div>
-        <small>02 / FREE LAYERS</small>
-        <nav><button onClick={bareBase} aria-pressed={!pack && !categories.some(c=>chosen[c])}>Bare Base</button>{categories.map(c=><button key={c} className={tab===c?'on':''} aria-pressed={tab===c} onClick={event=>{setTab(c);event.currentTarget.scrollIntoView({block:"nearest",inline:"nearest"});}}>{c}<span>{starter[c].length}</span></button>)}
-          <button aria-pressed={tab===samuraiTab} className={tab===samuraiTab?'on':''} onClick={()=>setTab(samuraiTab)}>Golden Samurai<span>SHIB · Paid</span></button>
-          <button onClick={()=>window.location.assign('/expansions')}>Paid expansion packs ↗</button>
-        </nav>
+        <div className="poses" role="group" aria-label="Pose">{poses.map(p=><button key={p} aria-pressed={pose===p} className={pose===p?'on':''} onClick={()=>{if(samurai&&p!=="straight"){setPack(null);setChosen(c=>({...c,samuraiParts:undefined}));}setPose(p)}}>{p}</button>)}</div>
+        <div className="library-switch" role="group" aria-label="Layer library">
+          <button className={!paid?'on':''} aria-pressed={!paid} onClick={()=>setTab(categories[0])}>Free layers</button>
+          <button className={paid?'on':''} aria-pressed={paid} onClick={()=>setTab(samurai?costumeTab(pack):'Packs')}>Expansions</button>
+        </div>
+        {paid?<div className="pack-browser">
+          <select aria-label="Pack category" value={costumes.includes(tab)?'Memes':group} onChange={e=>{setGroup(e.target.value);setTab('Packs')}}>
+            {groups.map(g=><option key={g}>{g}</option>)}
+          </select>
+          <nav aria-label="Expansion categories">{groups.map(g=><button key={g} className={(costumes.includes(tab)?'Memes':group)===g?'on':''} onClick={()=>{setGroup(g);setTab('Packs')}}>{g}<span>{packs.filter(p=>packGroup(p)===g).length}</span></button>)}</nav>
+          <a href="/expansions">View pack store</a>
+        </div>:<>
+          <div className="mobile-traits"><select aria-label="Free layer" value={tab} onChange={e=>setTab(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select><button onClick={bareBase}>Bare base</button></div>
+          <nav aria-label="Free layers">{categories.map(c=><button key={c} className={tab===c?'on':''} aria-pressed={tab===c} onClick={()=>setTab(c)}>{c}<span>{starter[c].length}</span></button>)}
+            <button onClick={bareBase}>Bare base</button>
+          </nav>
+        </>}
       </aside>
       <article className="preview-panel" aria-label="Live preview">
         <div className="stage" style={{backgroundColor:bg}} aria-busy={busy&&!error}>
@@ -142,7 +199,7 @@ export default function Lab() {
 
         </div>
         <div className="actions">
-          <button onClick={()=>{setChosen(defaults);setPack(null);}}>Reset</button>
+          <button onClick={()=>{setChosen(defaults);setPack(null);setTab(categories[0]);}}>Reset</button>
           <button onClick={()=>select('Body Finish',starter['Body Finish'][Math.floor(Math.random()*starter['Body Finish'].length)])}>Random finish</button>
           <Workbench {...{pose,chosen,bg,pack,setPack,setPose,setChosen,setBg,setCanExportPack}} disabled={busy||!!error}/>
           <button className="gold" disabled={busy||!!error||previewOnly} onClick={download}>Export PNG</button>
@@ -150,16 +207,43 @@ export default function Lab() {
         {error ? <p role="alert">{error}</p> : previewOnly ? <p>Preview only. <a href={"/expansions?pack="+encodeURIComponent(pack)}>Buy a demo pack</a> and bind it in My Itties to export.</p> : null}
       </article>
       <aside className="layer-panel" key={tab} aria-label="Customise layers">
-        {tab===samuraiTab?<><small>SHIB · PAID EXPANSION</small><h2>Golden Samurai</h2>
-          <p>Mix pieces on your pencil. The Shiba face replaces facial traits and the sleeves replace hand gestures.</p>
-          <div className="choices">{layers.map(name=>
-            <button key={name} className={parts.includes(name)?'on':''} aria-pressed={parts.includes(name)} onClick={()=>togglePart(name)}>{name}</button>
-          )}</div>
-          <div className="choices samurai-actions">
-            <button onClick={()=>equipParts(layers)}>Full outfit</button>
-            <button disabled={!samurai} onClick={()=>equipParts([])}>Clear outfit</button>
+        {tab==='Packs'?<>
+          <small>PAID EXPANSIONS</small><h2>{group}</h2>
+          <p>Choose a pack to preview it on your Itty.</p>
+          <div className="choices pack-options">{packs.filter(p=>packGroup(p)===group).map(p=>
+            <button key={p.id} aria-pressed={pack===p.id} className={pack===p.id?'on':''} onClick={()=>browsePack(p.id)}>{p.name}{p.layer?.symbol&&<span>{p.layer.symbol}</span>}</button>)}</div>
+          {expansion&&packGroup(expansion)===group&&<p><a href={'/expansions?pack='+pack}>View {expansion.name} · {expansion.priceEth} ETH on Base</a></p>}
+        </>:costumes.includes(tab)?<><button className="all-memes" onClick={()=>{setGroup('Memes');setTab('Packs')}}>All meme packs</button><small>{packFor(costumeId).layer.symbol} · PAID EXPANSION</small><h2>{tab}</h2>
+
+          <p>Straight pose only. Tilting removes the outfit.</p>
+          <div className="choices">
+            <button aria-pressed={confident&&parts.length===2} className={confident&&parts.length===2?'on':''} onClick={()=>equipParts(confidentLayers)}>Confident set</button>
+            {confidentLayers.map(name=><button key={name} className={parts.includes(name)?'on':''} aria-pressed={parts.includes(name)} onClick={()=>togglePart(name)}>{name}</button>)}
           </div>
-          <p><a href={'/expansions?pack='+samuraiId}>View pack · {packFor(samuraiId).priceEth} ETH on Base</a></p>
+          <fieldset className="meme-colours">
+            <legend>Base pencil colour · {displayed['Body Colour']?.name || displayed['Body Finish']?.name || 'Yellow'}</legend>
+            {starter['Body Colour'].map(item=>{
+              const active=!displayed['Body Finish'] && (displayed['Body Colour']?.colour || 'yellow')===item.colour;
+              return <button key={item.colour} type="button" title={item.name} aria-label={item.name} aria-pressed={active}
+                style={{'--paint':'rgb('+palette[item.colour].join(',')+')'}}
+                onClick={()=>select('Body Colour',item)}/>;
+            })}
+          </fieldset>
+          {canDress(costumeId) && <>
+            <h3>Outfit with {packFor(costumeId).layer.symbol} head</h3>
+            <p>Choose from uploaded meme outfits only. Saving a mixed look requires both packs.</p>
+            <div className="choices">
+              {[null,...dressPacks.filter(item=>item.id!==costumeId)].map(item=>{
+                const active=confident&&parts.includes(confidentLayers[0])&&!parts.includes(confidentLayers[1])&&dress?.id===item?.id;
+                return <button key={item?.id||'none'} aria-pressed={active} className={active?'on':''} onClick={()=>equipDress(item?.id)}>{item?item.layer.symbol+' · '+costumeParts(item.id)[1]:'Head only'}</button>;
+              })}
+            </div>
+            {dress && <p><a href={'/expansions?pack='+dress.id}>View {dress.name} pack</a></p>}
+          </>}
+          <div className="choices samurai-actions">
+            <button disabled={!confident} onClick={()=>canDress(costumeId)&&parts.includes(confidentLayers[0])?equipDress():equipParts([])}>Clear outfit</button>
+          </div>
+          <p><a href={'/expansions?pack='+costumeId}>View pack · {packFor(costumeId).priceEth} ETH on Base</a></p>
         </>:<><small>03 / CUSTOMISE</small><h2>{tab}</h2>
         {tab==='Expressions' && <p>Choose a face here. Pick the arms separately under Hand Gesture.</p>}
         {tab==='Hand Gesture' && <p>Change the arms and hands while keeping the face.</p>}
@@ -176,13 +260,14 @@ export default function Lab() {
         })}>Clear selection</button>}
         </>}
         <label className="studio-color">Studio background<input aria-label="Studio background" type="color" value={bg} onChange={e=>setBg(e.target.value)}/></label>
-        <h2>Selected DNA</h2><p>{female?'Female':'Male'} · {pose}</p>
+        <details><summary>Selected DNA</summary><p>{female?'Female':'Male'} · {pose}</p>
         {expansion && <p>{expansion.series} · {expansion.name} · {previewOnly?'Paid preview':'Bound'}</p>}
-        {samurai && <p>{parts.join(' · ')}</p>}
+        {samurai && <p>{[...parts,dress&&costumeParts(dress.id)[1]].filter(Boolean).join(' · ')}</p>}
         {!samurai && expansion?.category==='Memes' && <p>This meme sets the face and gesture. Picking another face or gesture removes the pack.</p>}
         {expansion?.category==='Accessories' && displayed['Hand Gesture']!==chosen['Hand Gesture'] &&
           <p>This jacket uses the {displayed['Hand Gesture'].name} gesture for sleeve fit.</p>}
         {categories.map(c=>c!==expansion?.category && displayed[c] && !(replacesBody && c.startsWith('Body ')) && <p key={c}>{c}: {displayed[c].name}</p>)}
+        </details>
       </aside>
     </section>
   </main>;

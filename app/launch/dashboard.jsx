@@ -1,9 +1,11 @@
 'use client';
 import SiteMenu from '../site-menu';
 import {WalletButton} from "../wallet";
-import {useState,useEffect} from 'react';
+import {Fragment,useState,useEffect} from 'react';
 import Wordmark from '../wordmark';
 import Portrait from './portrait';
+import {costumeParts} from '../lab/samurai.mjs';
+
 import {coinBalance,canPayCoin} from './meme-coins.mjs';
 import {balanceWei,formatEth,toWei} from './base-eth.mjs';
 import {packs,packFor,standings,score} from './ledger.mjs';
@@ -15,6 +17,17 @@ const headlines={mint:'Start with a blank.',inventory:'My Itties',expansions:'Ex
 const name=i=>i===0?'Peach':'Mint';
 const lab=id=>'/lab?itty='+id;
 const when=time=>new Date(time).toLocaleString();
+function CostumeLayers({current,pack}){
+  const samuraiId=pack.id,confidentLayers=costumeParts(pack.id);
+  return confidentLayers.map(name=><article key={name} className="card">
+    <Portrait alt={name} pack={samuraiId} look={{version:2,pack:samuraiId,samuraiParts:[name],traits:{Expressions:'Confident Grin','Hand Gesture':'Confident Grin'}}}/>
+    <small>{pack.layer.symbol} · CONFIDENT</small>
+    <h2>{name}</h2>
+    <p>Included in {pack.name}. One pack unlocks both layers.</p>
+    <a className="cta" href={(current?lab(current.id)+'&':'/lab?')+'pack='+samuraiId+'&layer='+encodeURIComponent(name)+'&expression=EXP021'}>Preview in Lab</a>
+  </article>);
+}
+
 function Clock({end,onEnd}){
   const [now,setNow]=useState(()=>Date.now());
   useEffect(()=>{
@@ -112,14 +125,16 @@ export default function Launch({section}){
         {current && <a href={lab(current.id)+'&pack='+id}>Preview on #{current.id} →</a>}</div>)}
     </>}
     {section==='expansions' && <>
-      <p>Preview any paid layer. Buy a demo pack and bind it to an Itty to save or export. Binding is permanent. One expansion is visible at a time.</p>
+      <p>Preview any paid layer. Buy a demo pack and bind it to an Itty to save or export. Binding is permanent. Meme heads can be paired with uploaded meme outfits only.</p>
       {owned.length>0 && selector}
       <label>Pack category <select value={category} onChange={e=>setCategory(e.target.value)}>
         {[...new Set(packs.map(p=>p.category || 'Featured'))].map(c=><option key={c}>{c}</option>)}
       </select></label>
-      <div className="cards">{packs.filter(p=>(p.category || 'Featured')===category).map(pack=><article key={pack.id} className="card">
+      <div className="cards">{packs.filter(p=>(p.category || 'Featured')===category).map(pack=><Fragment key={pack.id}><article className="card">
         <Portrait pack={pack.id} alt={pack.name}/><small>{pack.layer?.symbol && pack.layer.symbol+' · '}{pack.series.toUpperCase()} · {pack.points} PTS</small>
-        <h2>{pack.name}</h2><p>{pack.priceEth} ETH on Base</p>
+        <h2>{pack.name}</h2>
+        {costumeParts(pack.id) && <p>Confident · {costumeParts(pack.id).join(" and ")}</p>}
+        <p>{pack.priceEth} ETH on Base</p>
         <p>Unopened × {wallet.packs.filter(id=>id===pack.id).length}</p>
         <button className="cta" disabled={balanceWei(wallet)<toWei(pack.priceEth)} onClick={()=>run({type:'buy',pack:pack.id,currency:'ETH'},pack.name+' added to My Itties.')}>{balanceWei(wallet)<toWei(pack.priceEth)?'Insufficient demo ETH':pack.coin?'Buy with ETH':'Buy demo pack'}</button>
         {pack.coin && <div className="coin-payment">
@@ -130,7 +145,7 @@ export default function Launch({section}){
           )}>{canPayCoin(wallet,pack.coin)?'Pay '+pack.coin.price+' '+pack.coin.symbol:'Insufficient demo '+pack.coin.symbol}</button>
         </div>}
         <p><a href={(current?lab(current.id)+'&':'/lab?')+'pack='+pack.id}>Preview in Lab →</a></p>
-      </article>)}</div><p>Pack artwork and point weights are examples for this local event.</p>
+      </article>{costumeParts(pack.id) && <CostumeLayers current={current} pack={pack}/>}</Fragment>)}</div><p>Pack artwork and point weights are examples for this local event.</p>
     </>}
     {section==='wins' && <div className="twocol"><section className="card minty">{selector}
       {current && <><Portrait look={current.look} alt={'Itty #'+current.id}/><Progress token={current}/>

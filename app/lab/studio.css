@@ -110,3 +110,71 @@
 .ittylab .gender-options button{flex:1}
 .ittylab .choices .colour-dot{display:inline-block;width:1em;height:1em;border-radius:50%;border:1px solid #35274666;vertical-align:-.13em;margin-right:.42em;flex-shrink:0;box-shadow:inset 0 2px 3px #ffffff55}
 .ittylab .choices.samurai-actions{grid-template-columns:1fr 1fr;margin-top:12px}
+
+.ittylab .meme-colours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;min-width:0;border:0;margin:16px 0;padding:0}
+.ittylab .meme-colours legend{font-size:14px;font-weight:750;margin-bottom:9px}
+.ittylab .meme-colours button{background:var(--paint);border:2px solid #352746;border-radius:50%;padding:0;width:100%;max-width:38px;aspect-ratio:1;justify-self:center;box-shadow:inset 0 3px 4px #ffffff66}
+.ittylab .meme-colours button[aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 4px #352746}
+.ittylab .meme-colours button:focus-visible{outline:3px dashed #352746;outline-offset:3px}
+
+/* Both libraries share the same preview and controls. */
+.ittylab .labgrid{min-width:0}
+.ittylab .library-switch,.ittylab .mobile-traits,.ittylab .pack-browser{display:flex;gap:8px;align-items:center;min-width:0}
+.ittylab .library-switch{padding-top:14px;border-top:1px solid #301c3938}
+.ittylab .library-switch button{flex:1;min-width:0;font-size:13px;padding:10px 3px}
+.ittylab .pack-browser{flex-direction:column;align-items:stretch}
+.ittylab .pack-browser a,.ittylab .layer-panel a,.ittylab .preview-panel a{color:#421c70;font-weight:700}
+.ittylab .pack-browser a{text-align:center;font-size:14px;margin-top:8px}
+.ittylab .mobile-traits,.ittylab .trait-panel select{display:none}
+.ittylab .labgrid nav{gap:8px}
+.ittylab .labgrid nav button{min-width:0;padding:10px 13px}
+.ittylab .layer-panel h3{font-size:16px;margin:17px 0 6px}
+.ittylab .layer-panel .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.ittylab .layer-panel .choices button{min-width:0;overflow-wrap:anywhere;line-height:1.2;padding:10px 5px;font-size:13px}
+.ittylab .layer-panel .choices button:last-child:nth-child(odd){grid-column:1/-1}
+.ittylab .layer-panel .pack-options{grid-template-columns:1fr}
+.ittylab .pack-options button{display:flex;justify-content:space-between;padding-inline:14px!important;text-align:left}
+.ittylab .pack-options span{font:700 12px monospace}
+.ittylab .all-memes{display:block;margin:0 0 14px;padding:7px 14px;font-size:13px}
+.ittylab .layer-panel summary{cursor:pointer;font-size:15px;font-weight:800}
+.ittylab .labgrid .poses{margin-bottom:16px}
+.ittylab .labgrid .gender-options{margin-bottom:8px}
+.ittylab .preview-panel .actions{align-items:center}
+.ittylab .actions .pack-chip{order:2}
+.ittylab .actions .save-status{order:3}
+.ittylab .layer-panel .meme-colours button:hover{background:var(--paint)}
+@media(min-width:921px){
+ .ittylab{padding:16px 2.5vw 26px;gap:18px;min-height:550px}
+ .ittylab .labgrid{grid-template-columns:clamp(230px,20vw,295px) minmax(0,1fr) clamp(285px,25vw,368px);gap:clamp(14px,1.6vw,28px)}
+ .ittylab .trait-panel,.ittylab .layer-panel{padding:clamp(14px,1.3vw,22px)}
+ .ittylab .layer-panel .choices button{padding-block:12px}
+}
+@media(max-width:920px){
+ .ittylab{display:block;height:auto;min-height:100dvh;overflow:visible;padding:10px 12px 28px}
+ .ittylab header{margin-bottom:12px}
+ .ittylab .labgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px;align-items:start}
+ .ittylab .labgrid .preview-panel{position:sticky;top:0;z-index:3;grid-template-rows:clamp(186px,32dvh,340px) auto auto;gap:0}
+ .ittylab .labgrid aside{overflow:visible;overscroll-behavior:auto;padding:12px}
+ .ittylab .labgrid .trait-panel{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ittylab .trait-panel nav{display:none}
+ .ittylab .labgrid .poses,.ittylab .labgrid .gender-options{margin:0;display:flex}
+ .ittylab .poses button,.ittylab .library-switch button{flex:1;padding:9px 3px;font-size:13px}
+ .ittylab .library-switch{padding-top:10px}
+ .ittylab .mobile-traits,.ittylab .pack-browser{display:flex;flex-direction:row;align-items:center}
+ .ittylab .pack-browser a{margin:0;padding:6px;font-size:13px}
+ .ittylab .trait-panel select{display:block;min-width:0;flex:1;padding:9px;border:2px solid;border-radius:12px;font:bold 14px Arial;background:var(--cream);color:var(--ink)}
+ .ittylab .mobile-traits button{padding:9px 14px}
+ .ittylab .layer-panel .choices button{min-height:40px}
+ .ittylab .layer-panel .pack-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ittylab .preview-panel .actions{padding:8px 5px;gap:6px}
+ .ittylab .actions button{font-size:12px;padding:8px}
+ .ittylab .preview-panel:has(.pack-chip) .actions .pack-chip{flex-basis:100%;padding:5px}
+ .ittylab .layer-panel button,.ittylab .trait-panel button,.ittylab select{scroll-margin-top:calc(32dvh + 145px)}
+}
+@media(min-width:600px) and (max-width:920px){
+ .ittylab .labgrid .trait-panel{grid-template-columns:1fr 1.25fr}
+ .ittylab .library-switch{padding:0;border:0}
+ .ittylab .layer-panel .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-height:610px) and (max-width:920px){.ittylab .labgrid .preview-panel{position:relative}}
+@media(max-width:380px){.ittylab .actions button{padding:7px 4px;font-size:11px}.ittylab .preview-panel .actions{gap:4px}}

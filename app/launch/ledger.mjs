@@ -1,4 +1,5 @@
 // Browser-only launch rehearsal. No on-chain transactions.
+import {canDress} from '../lab/samurai.mjs';
 import {memeCoins,spendCoin} from './meme-coins.mjs';
 import {spendEth,toWei} from './base-eth.mjs';
 export const packPriceEth='0.025';
@@ -10,6 +11,8 @@ const extraExpressions=starter.Expressions.filter(item=>!freeLayers.Expressions.
 const paidLayers={
   Memes:[
     {id:'golden-samurai',name:'Golden Samurai',symbol:'SHIB',pencilCostume:true},
+    {id:'pepe-samurai',name:'Pepe Samurai',symbol:'PEPE',pencilCostume:true},
+    {id:'floki-viking',name:'Floki Viking',symbol:'FLOKI',pencilCostume:true},
     {id:'stonks',name:'Stonks',face:'Confident',hands:'Hype',colour:'Green'},
     {id:'fine',name:'This Is Fine',face:'Happy',hands:'Chill',colour:'Orange'},
     {id:'math',name:'Confused Math',face:'Confused',hands:'Thinking',colour:'Blue'},
@@ -45,6 +48,8 @@ export const packs=[
   ...layerPacks,
 ].map(pack=>({...pack,priceEth:packPriceEth}));
 export const packFor=id=>packs.find(p=>p.id===id);
+export const dressPacks=packs.filter(p=>canDress(p.id));
+export const dressFor=id=>dressPacks.find(p=>p.id===id);
 export const score=token=>token.bound.reduce((sum,id)=>sum+packFor(id).points,0);
 const wallet=()=>({ethWei:toWei("1").toString(),king:2000,queen:2000,credits:0,passes:0,packs:[]});
 export function fresh(now=Date.now()){
@@ -96,6 +101,7 @@ export function apply(input,a,now=Date.now()){
     case 'save':
       check(active,'Choose an active Itty.');
       check(a.look && (!a.look.pack || token.bound.includes(a.look.pack)),'Pack must be attached first.');
+      if(a.look.outfitPack)check(canDress(a.look.pack) && a.look.pack!==a.look.outfitPack && dressFor(a.look.outfitPack) && token.bound.includes(a.look.outfitPack),'Choose an attached meme outfit.');
       for(const [category,name] of Object.entries(a.look.traits || {})){
         check(Object.hasOwn(freeLayers,category) && freeLayers[category].some(item=>item.name===name),'Choose paid layers through their expansion pack.');
       }
