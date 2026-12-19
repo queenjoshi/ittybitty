@@ -1,7 +1,7 @@
 'use client';
 import SiteMenu from './site-menu';
 import {WalletButton} from "./wallet";
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createFloaters} from './floaters';
 import {composeStarterFrame} from './lab/compose';
 import {freeLayers as starter} from './lab/starter';
@@ -35,6 +35,23 @@ export default function World(){
   const [chapter,setChapter]=useState(0);
   const [mood,setMood]=useState(starter.Expressions[1]);
   const [gesture,setGesture]=useState(starter.Expressions[1]);
+  useLayoutEffect(()=>{
+    const stage=holder.current;
+    const words=stage.querySelector('.chapter:not([inert]) .words');
+    const footer=stage.querySelector('.world-footer');
+    function fit(){
+      if(stage.clientWidth>760)return;
+      // Use layout offsets so chapter entrance transforms don't affect the fit.
+      const start=words.offsetTop+words.offsetHeight+18;
+      const end=footer.offsetTop-8;
+      stage.style.setProperty('--mobile-size',Math.max(0,end-start)+'px');
+      stage.style.setProperty('--mobile-top',(start+end)/2+'px');
+    }
+    const observer=new ResizeObserver(fit);
+    for(const el of [stage,words,footer])observer.observe(el);
+    fit();
+    return ()=>observer.disconnect();
+  },[chapter]);
   useEffect(()=>{
     const root=world.current,stage=holder.current;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -64,10 +81,6 @@ export default function World(){
       root.style.setProperty('--position',(50+(small?arc*8:Math.cos(phase)*21.5))+'%');
       root.style.setProperty('--rise',(Math.sin(seconds*.95)*5-arc*(small?10:28))+'px');
       root.style.setProperty('--fade',String(small?1:.26+.74*Math.min(1,Math.abs(Math.cos(phase))*2.2)));
-      if(small){
-        root.style.setProperty('--mobile-top',(65+3*t)+'%');
-        root.style.setProperty('--mobile-size',(49-5*t-Math.max(0,t-1))+'svh');
-      }
       root.style.setProperty('--progress',String(target/2));
       root.style.setProperty('--mint',String(Math.max(0,1-Math.abs(t-1))));
       root.style.setProperty('--lilac',String(Math.max(0,t-1)));

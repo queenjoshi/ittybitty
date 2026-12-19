@@ -2,12 +2,13 @@
 import {createContext,useContext,useEffect,useRef,useState} from 'react';
 
 const Wallet=createContext(null);
-const projectId=process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID;
+const projectId=process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || '1607fe4ddde7fb2718493721f8b85ae4';
+const baseChainId=8453;
 const key='itty.wallet';
 let pairing;
 function qrProvider(){
   return pairing ??= import('@walletconnect/ethereum-provider').then(({EthereumProvider})=>
-    EthereumProvider.init({projectId,chains:[1],showQrModal:true})
+    EthereumProvider.init({projectId,chains:[baseChainId],showQrModal:true})
   ).catch(error=>{pairing=null;throw error});
 }
 
@@ -37,6 +38,11 @@ export default function WalletRoot({children}){
       if(kind==='qr')dialog.current.close();
       const provider=kind==='qr'?await qrProvider():window.ethereum;
       if(kind==='qr'&&!restore&&!provider.session)await provider.connect();
+      if(kind==='qr' && Number(await provider.request({method:'eth_chainId'}))!==baseChainId){
+        if(restore)throw new Error('Reconnect on Base');
+        await provider.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x'+baseChainId.toString(16)}]});
+        if(Number(await provider.request({method:'eth_chainId'}))!==baseChainId)throw new Error('Base required');
+      }
       const [address]=await provider.request({method:restore?'eth_accounts':'eth_requestAccounts'});
       if(!address)throw new Error();
       setActive({provider,address,kind});
@@ -81,7 +87,7 @@ export default function WalletRoot({children}){
       <p>Only your public address is used. Minting and balances stay in demo mode.</p>
       {active?<><code>{active.address}</code><button onClick={disconnect}>Disconnect from site</button></>:<>
         {available?<button disabled={busy} onClick={()=>connect('browser')}>Browser wallet</button>:<p>Open this site in a wallet browser or enable an Ethereum wallet extension.</p>}
-        {projectId&&<button disabled={busy} onClick={()=>connect('qr')}>WalletConnect · QR code</button>}
+        {projectId&&<button disabled={busy} onClick={()=>connect('qr')}>WalletConnect · Base mainnet QR</button>}
       </>}
       {error&&<p role="alert">{error}</p>}
     </dialog>

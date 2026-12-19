@@ -126,3 +126,21 @@
 @media(max-width:880px){.world .world-header nav{display:none}}
 @media(max-width:410px){.world .house{font-size:14px}.world .enter{padding:9px 11px;gap:4px}.world .launch-links a:first-child{padding:9px 12px}}
 @media(max-width:355px){.world .house{font-size:0}}
+
+@media(max-width:760px){
+  .world .chapter{padding-top:max(76px,12svh)}
+  .world .scene .spot{height:min(50svh,var(--mobile-size,40svh),105vw)}
+  .world .chapter[inert]{translate:0}
+}
+@media(max-width:760px) and (max-height:600px){
+  .world .words h2{font-size:30px}
+  .world .picks{gap:5px;margin-top:6px}
+  .world .picks button{padding-block:5px}
+  .world .dress .picks{margin-top:6px}
+  .world .caption{display:none}
+}
+@media(max-width:760px){
+  .world .scene .floaters{
+    mask-image:linear-gradient(transparent calc(var(--mobile-top,65%) - var(--mobile-size,40svh)/2),black var(--mobile-top,65%),transparent 95%);
+  }
+}
