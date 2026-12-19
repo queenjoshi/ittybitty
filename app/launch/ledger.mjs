@@ -13,6 +13,7 @@ const paidLayers={
     {id:'golden-samurai',name:'Golden Samurai',symbol:'SHIB',pencilCostume:true},
     {id:'pepe-samurai',name:'Pepe Samurai',symbol:'PEPE',pencilCostume:true},
     {id:'floki-viking',name:'Floki Viking',symbol:'FLOKI',pencilCostume:true},
+    {id:'toshi',name:'Toshi',symbol:'TOSHI',pencilCostume:true},
     {id:'stonks',name:'Stonks',face:'Confident',hands:'Hype',colour:'Green'},
     {id:'fine',name:'This Is Fine',face:'Happy',hands:'Chill',colour:'Orange'},
     {id:'math',name:'Confused Math',face:'Confused',hands:'Thinking',colour:'Blue'},

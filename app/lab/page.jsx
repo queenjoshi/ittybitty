@@ -1,5 +1,5 @@
 'use client';
-import {flokiId,flokiTab,canDress,costumeTab,costumeParts,pepeId,pepeTab,samuraiId,samuraiTab,compatibleParts} from './samurai.mjs';
+import {memeWardrobe,canDress,costumeTab,costumeParts,samuraiId,compatibleParts} from './samurai.mjs';
 import SiteMenu from '../site-menu';
 import {palette} from './body-colour';
 import {WalletButton} from "../wallet";
@@ -14,7 +14,7 @@ import './lab.css';
 import './studio.css';
 
 const categories = Object.keys(starter);
-const costumes=[samuraiTab,pepeTab,flokiTab];
+const costumes=memeWardrobe.map(costumeTab);
 const packGroup=p=>p.category||'Featured';
 const groups=[...new Set(packs.map(packGroup))];
 const defaults = {female:false};
@@ -38,7 +38,7 @@ export default function Lab() {
   const previewOnly=!!pack && canExportPack!==[pack,dress?.id].filter(Boolean).join('|');
   const expansion=packFor(pack);
   const samurai=!!costumeParts(pack);
-  const costumeId=tab===flokiTab?flokiId:tab===pepeTab?pepeId:samuraiId;
+  const costumeId=memeWardrobe.find(id=>costumeTab(id)===tab)||samuraiId;
   const confidentLayers=costumeParts(costumeId);
   const parts=samurai?displayed.samuraiParts.filter(n=>costumeParts(pack).includes(n)):[];
   useEffect(()=>{if(samurai){setTab(costumeTab(pack));setPose("straight")}},[samurai,pack]);
@@ -158,7 +158,7 @@ export default function Lab() {
     if(!samurai) ctx.fillRect(0,0,out.width,out.height);
     ctx.drawImage(canvas.current,0,0);
     const link=document.createElement('a');
-    link.download=pack===flokiId?'floki-viking.png':pack===pepeId?'pepe-samurai.png':samurai?'shibarium-confident.png':'itty.png';
+    link.download=pack===samuraiId?'shibarium-confident.png':samurai?expansion.layer.id+'.png':'itty.png';
     link.href=out.toDataURL();
     link.click();
   }
