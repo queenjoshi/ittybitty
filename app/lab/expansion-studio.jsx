@@ -330,7 +330,7 @@ useEffect(() => {
           return;
         } else if (layer.category === 'Clothing') {
           context.save();
-          if (!['CLT065','CLT066','CLT067','CLT068'].includes(layer.id) && !layer.hasSleeves && layer.adaptedFrom !== 'straight') {
+          if (!layer.hasSleeves && layer.adaptedFrom !== 'straight') {
             clipSleevelessOutfit(context, pose, layer.id === 'CLT047');
           }
           if (layer.clip) drawSuppliedClothing(context, image, layer.clip);

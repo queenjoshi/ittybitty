@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {KEY,apply,fresh} from './ledger.mjs';
+import {KEY,apply,fresh,packFor} from './ledger.mjs';
 
 export function readDemo(){
   const raw=localStorage.getItem(KEY);
@@ -8,12 +8,22 @@ export function readDemo(){
   localStorage.setItem(KEY,JSON.stringify(first));
   return first;
 }
+// Hide discontinued packs without deleting ownership records in browser storage.
+function visibleCollection(data){
+  if(!data)return data;
+  return {...data,
+    wallets:data.wallets.map(wallet=>({...wallet,packs:wallet.packs.filter(packFor)})),
+    tokens:data.tokens.map(token=>({...token,bound:token.bound.filter(packFor),
+      look:token.look?.pack && !packFor(token.look.pack)?{...token.look,pack:null}:token.look
+    }))
+  };
+}
 export function useDemo(){
   const [data,setData]=useState(null);
   const [message,setMessage]=useState('');
   useEffect(()=>{
     function sync(){
-      try { setData(readDemo()); }
+      try { setData(visibleCollection(readDemo())); }
       catch { setMessage('Local storage unavailable. Allow site data to use the demo.'); }
     }
     sync();
@@ -25,11 +35,11 @@ export function useDemo(){
     try{
       const current=readDemo();
       if(!data||current.revision!==data.revision){
-        setData(current);throw Error('The collection changed. Review it and try again.');
+        setData(visibleCollection(current));throw Error('The collection changed. Review it and try again.');
       }
       const updated=apply(current,action);
       localStorage.setItem(KEY,JSON.stringify(updated));
-      setData(updated);setMessage(text||'');
+      setData(visibleCollection(updated));setMessage(text||'');
       return updated;
     }catch(error){setMessage(error.message);return null;}
   }

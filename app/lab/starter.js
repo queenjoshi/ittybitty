@@ -71,7 +71,6 @@ export const starter = {
     {name:'Greeting', id:'EXP019', femaleStyle:0},
     {name:'Sleepy', id:'EXP020', femaleStyle:4},
   ],
-  Clothing: [{name:'Pink Hibiscus Dress', id:'CLT065', fittedLayer:'CLT065'}, {"name":"Raspberry Hibiscus Dress","id":"CLT066","fittedLayer":"CLT066"},{"name":"Violet Tiered Dress","id":"CLT067","fittedLayer":"CLT067"},{"id":"CLT068","name":"Winter Snowflake Dress","fittedLayer":"CLT068"}],
   Accessories: [
     {name:'None'}, {name:'Puffer Coat', id:'CLT012', sleeves:{
       EXP001:{back:'chill-puffer-sleeves'},
