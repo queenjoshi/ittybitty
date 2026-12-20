@@ -1,3 +1,4 @@
+import {fitOutfit} from './pose-outfit.mjs';
 export const samuraiId='Memes-golden-samurai';
 export const samuraiTab='Golden Samurai';
 export const layers=['Helmet','Shiba face','Armour','Left sleeve','Right sleeve','Golden aura'];
@@ -23,7 +24,16 @@ export function applySamurai(chosen){
 export async function drawSamurai(ctx,pose,parts,load){
   if(!memeWardrobe.some(id=>costumeParts(id).every(name=>parts.includes(name))) || parts.length!==2)
     throw new Error('Choose a matching meme set.');
-  const src=name=>'/itty/samurai/'+pose+'/'+encodeURIComponent(name)+'.png';
+  const src=name=>'/itty/samurai/straight/'+encodeURIComponent(name)+'.png';
+  const target=ctx;
+  // Project only the costume. Keep the rear cape behind the untouched pose master.
+  const layer=()=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=target.canvas.width;
+    canvas.height=target.canvas.height;
+    return canvas.getContext('2d');
+  };
+  if(pose!=='straight')ctx=layer();
   const lining={'Toshi hoodie':'Toshi lining','Samurai dress':'Shiba lining','Viking armour':'Floki lining','Pepe armour':'Pepe lining'};
   const outfit=parts.find(name=>lining[name]);
   const head=parts.find(name=>name.endsWith(' head'));
@@ -42,6 +52,10 @@ export async function drawSamurai(ctx,pose,parts,load){
     ctx.drawImage(dress,441,461,237,25,441,481,237,30);
   }
   for(const [name,image] of images){
+    if(name===lining[outfit] && pose!=='straight'){
+      target.drawImage(fitOutfit(ctx.canvas,pose,true),0,0);
+      ctx=layer();
+    }
     ctx.save();
     if(name===lining[outfit]){
       ctx.globalCompositeOperation='destination-over';
@@ -56,5 +70,11 @@ export async function drawSamurai(ctx,pose,parts,load){
     }
     ctx.drawImage(image,0,0);
     ctx.restore();
+  }
+  if(pose!=='straight'){
+    target.save();
+    target.globalCompositeOperation='destination-over';
+    target.drawImage(fitOutfit(ctx.canvas,pose,true),0,0);
+    target.restore();
   }
 }

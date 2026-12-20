@@ -1,5 +1,4 @@
 import {useEffect,useRef,useState} from 'react';
-import {costumeParts} from '../lab/samurai.mjs';
 import {packFor} from './ledger.mjs';
 import {useDemo} from './store';
 import {decodeFreeLook,encodeLook} from './looks';
@@ -33,7 +32,6 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
       setPack(packFor(preview)?preview:t.look?.pack||null);
     }else if(!id && packFor(params.get('pack'))) setPack(params.get('pack'));
     else if(id)setMessage('This Itty is retired or belongs to another demo wallet.');
-    if((t||!id) && costumeParts(params.get('pack')))setPose('straight');
   },[data,setChosen,setPose,setBg,setPack]);
   function confirm(){
     const success=run(review==='bind'?{type:'bind',id:tokenId,pack:missing}:{type:'save',id:tokenId,look},

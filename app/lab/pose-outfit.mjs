@@ -16,18 +16,25 @@ export function resolveOutfit(poses, pose, expression) {
   };
 }
 
-export function projectOutfit(input, output, width, height, pose) {
+export function projectOutfit(input, output, width, height, pose, anchored=false) {
   const sign = pose === 'left' ? -1 : 1;
   for (let y=0; y<height; y++) {
     const row=Math.max(0,Math.min(offsets.length-1.001,(y-100)/50));
     const n=Math.floor(row);
-    const center=560.5+sign*(offsets[n]+(row-n)*(offsets[n+1]-offsets[n]));
+    let center=560.5+sign*(offsets[n]+(row-n)*(offsets[n+1]-offsets[n]));
     // The barrel straightens below the shoulders. Keep cuffs and hands
     // on the local slope while preserving the width of the lower jacket.
-    const slope=sign*Math.max(-.04,Math.min(.19,(820-y)*.0005));
-    const scale=1+Math.max(0,Math.min(.065,(y-400)*.00015));
+    let slope=sign*Math.max(-.04,Math.min(.19,(820-y)*.0005));
+    let scale=1+Math.max(0,Math.min(.065,(y-400)*.00015));
+    // Match the locked shoulder endpoints at row 569, then ease into the tilt.
+    const weight=anchored?Math.exp(-(((y-569)/115)**2)):0;
+    center+=(560.5+sign*23-center)*weight;
+    slope*=1-weight;
+    // Ease the helmet tips away from the top edge of the canvas.
+    if(anchored && y<220)slope*=.72+.28*y/220;
+    scale+=(220/215-scale)*weight;
     for(let x=0; x<width; x++) {
-      const u=561+(x-center)*scale;
+      const u=561+weight+(x-center)*scale;
       const v=y-(x-center)*slope;
       if(u<0 || u>=width-1 || v<0 || v>=height-1) continue;
       const ix=Math.floor(u), iy=Math.floor(v);
@@ -44,14 +51,14 @@ export function projectOutfit(input, output, width, height, pose) {
   }
 }
 
-export function fitOutfit(image, pose) {
+export function fitOutfit(image, pose, anchored=false) {
   if (!image) return null;
   const canvas=document.createElement('canvas');
   const width=canvas.width=image.width, height=canvas.height=image.height;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
   ctx.drawImage(image,0,0);
   const output=ctx.createImageData(width,height);
-  projectOutfit(ctx.getImageData(0,0,width,height).data,output.data,width,height,pose);
+  projectOutfit(ctx.getImageData(0,0,width,height).data,output.data,width,height,pose,anchored);
   ctx.putImageData(output,0,0);
   return canvas;
 }

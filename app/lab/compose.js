@@ -61,7 +61,6 @@ function drawFacePart(ctx,image,pose,id,upper) {
 }
 
 export async function composeStarterFrame(pose,chosen) {
-  if(chosen.Memes?.pencilCostume)pose='straight';
   chosen=withCoat(chosen);
   if(chosen.female && !chosen['Female Eyes'] && (chosen.Expressions || chosen['Eye Colour'])){
     chosen={...chosen,...femaleFace(chosen.Expressions)};

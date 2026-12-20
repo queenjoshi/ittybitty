@@ -67,7 +67,7 @@ export default function Lab() {
   const expansion=packFor(pack);
   const samurai=!!costumeParts(pack);
   const costumeId=memeWardrobe.find(id=>costumeTab(id)===tab)||samuraiId;
-  useEffect(()=>{if(samurai){setTab(costumeTab(pack));setPose("straight")}},[samurai,pack]);
+  useEffect(()=>{if(samurai){setTab(costumeTab(pack))}},[samurai,pack]);
   useEffect(()=>{
     if(expansion&&!samurai){setGroup(packGroup(expansion));setTab('Packs');}
   },[expansion,samurai]);
@@ -76,7 +76,6 @@ export default function Lab() {
     setGroup(packGroup(item));
     setPack(id);
     setTab(costumeParts(id)?costumeTab(id):'Packs');
-    if(costumeParts(id))setPose('straight');
   }
   const motion=expansion?.layer?.css;
   const replacesBody=!!expansion && !expansion.category;
@@ -163,7 +162,7 @@ export default function Lab() {
             return <button key={label} aria-pressed={active} className={active?'on':''} onClick={()=>changeGender(index===1)}>{label}</button>;
           })}
         </div>
-        <div className="poses" role="group" aria-label="Pose">{poses.map(p=><button key={p} aria-pressed={pose===p} className={pose===p?'on':''} onClick={()=>{if(samurai&&p!=="straight"){setPack(null);}setPose(p)}}>{p}</button>)}</div>
+        <div className="poses" role="group" aria-label="Pose">{poses.map(p=><button key={p} aria-pressed={pose===p} className={pose===p?'on':''} onClick={()=>setPose(p)}>{p}</button>)}</div>
         <div className="library-switch" role="group" aria-label="Layer library">
           <button className={!paid?'on':''} aria-pressed={!paid} onClick={()=>setTab(categories[0])}>Free layers</button>
           <button className={paid?'on':''} aria-pressed={paid} onClick={()=>setTab(samurai?costumeTab(pack):'Packs')}>Expansions</button>
@@ -207,7 +206,7 @@ export default function Lab() {
           {expansion&&packGroup(expansion)===group&&<p><a href={'/expansions?pack='+pack}>View {expansion.name} · {expansion.priceEth} ETH on Base</a></p>}
         </>:costumes.includes(tab)?<><button className="all-memes" onClick={()=>{setGroup('Memes');setTab('Packs')}}>All meme packs</button><small>{packFor(costumeId).layer.symbol} · PAID EXPANSION</small><h2>{tab}</h2>
 
-          <p>Each head stays with its matching outfit. Choosing a different pose, face or gesture removes the set.</p>
+          <p>Each head stays with its matching outfit. Switch poses freely. Choosing a face or gesture removes the set.</p>
           <div className="choices" role="group" aria-label="Meme sets">
             {memeWardrobe.map(id=><button key={id} aria-pressed={pack===id} className={pack===id?'on':''} onClick={()=>browsePack(id)}>{packFor(id).layer.symbol}</button>)}
           </div>

@@ -10,7 +10,7 @@ function femaleLayers(prefix) {
 
 export const starter = {
   'Body Colour': [
-    'Blue','Red','Purple','Yellow','Orange','Green','Black','White',
+    'Blue','Dark Blue','Red','Purple','Yellow','Orange','Green','Dark Green','Black','White',
     'Neon Blue','Neon Pink','Neon Purple','Neon Yellow','Neon Orange','Neon Green',
   ].map(name=>({name,colour:name.toLowerCase().replace(' ','-')})),
   'Body Finish': [
