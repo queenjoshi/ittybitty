@@ -1,9 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
-import {packFor} from './ledger.mjs';
+import {packFor,requiredPacks} from './ledger.mjs';
 import {useDemo} from './store';
 import {decodeFreeLook,encodeLook} from './looks';
 
-export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen,setBg,setCanExportPack,disabled}){
+export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen,setBg,setCanExportPack,disabled,browsePack}){
   const {data,run,message,setMessage}=useDemo();
   const [tokenId,setTokenId]=useState(0);
   const [review,setReview]=useState(null);
@@ -12,10 +12,11 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
   const owned=data?.tokens.filter(t=>t.owner===data.user&&!t.retired)||[];
   const token=owned.find(t=>t.id===tokenId);
   const wallet=data?.wallets[data.user];
-  const choices=[...new Set([...(token?.bound||[]),...(wallet?.packs||[]),...(pack?[pack]:[])])];
-  const bound=!!pack && !!token?.bound.includes(pack);
-  const missing=bound?null:pack;
-  const access=bound?pack:null;
+  const required=requiredPacks(pack,chosen);
+  const choices=[...new Set([...(token?.bound||[]),...(wallet?.packs||[]),...required])];
+  const missing=required.find(id=>!token?.bound.includes(id));
+  const bound=required.length>0 && !missing;
+  const access=bound?required.join('|'):null;
   useEffect(()=>{setCanExportPack(access);},[access,setCanExportPack]);
   const look=encodeLook(pose,chosen,bg,pack);
   const cost=!token?.look?'Free first look':wallet?.passes?'1 restyle pass':'50 $KING + 50 $QUEEN';
@@ -59,7 +60,7 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
             <h3>Expansion DNA</h3>
             <p>{token.bound.map(id=>packFor(id).name).join(', ')||'No packs attached.'}</p>
             {choices.length>0 && <div className="demo-packs">{[null,...choices].map(id=>
-              <button key={id||'starter'} className={pack===id?'on':''} onClick={()=>{setPack(id);setMessage('');dialog.current.close();}}>
+              <button key={id||'starter'} className={(id?required.includes(id):!required.length)?'on':''} onClick={()=>{if(id)browsePack(id);else {setPack(null);setChosen(({jacketPacks,...free})=>free);}setMessage('');dialog.current.close();}}>
                 {id?packFor(id).name+' · '+packFor(id).series:'Free layers'}{id&&token.bound.includes(id)?' · Bound':''}</button>)}</div>}
             {missing ? wallet.packs.includes(missing)?
               <button className="gold" onClick={()=>setReview('bind')}>Bind {packFor(missing).name}</button>:

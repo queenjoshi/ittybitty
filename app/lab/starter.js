@@ -1,6 +1,7 @@
 // Section 4, in blueprint order. The expansion registries are never enumerated by the UI.
+export const gestureJacket=layer=>['CLT004','CLT005','CLT008'].includes(layer?.id);
 export function supportsSleeves(outfit,expression) {
-  return !!expression && (outfit?.id==='CLT004' || !!outfit?.sleeves?.[expression.id]);
+  return !!expression && (gestureJacket(outfit) || !!outfit?.sleeves?.[expression.id]);
 }
 
 const femaleStyles = ['Original Round','Almond','Upturned','Downturned','Sleepy','Focused','Fierce','Wide Open','Relaxed','Squinting'];
@@ -91,7 +92,12 @@ export const starter = {
 };
 
 export function withCoat(chosen) {
-  if (!chosen.Accessories?.sleeves && chosen.Accessories?.id!=='CLT004') return chosen;
+  const outfit=chosen.Clothing ?? chosen.Accessories;
+  if(gestureJacket(outfit)){
+    const hand=chosen['Hand Gesture'] ?? chosen.Expressions ?? starter.Expressions[0];
+    return {...chosen,fullSleeve:supportsSleeves(outfit,hand),'Hand Gesture':hand};
+  }
+  if (!chosen.Accessories?.sleeves) return chosen;
   return {...chosen, fullSleeve:true, Expressions:chosen.Expressions || starter.Expressions[1]};
 }
 
@@ -110,6 +116,6 @@ export const freeLayers={
   'Eye Colour':starter['Eye Colour'],
   Expressions:freeExpressions,
   'Hand Gesture':freeExpressions,
+  Clothing:[{id:'CLT008',name:'Cardigan'}],
   Mouths:starter.Mouths,
-  Clothing:[{name:'Teal Hoodie',style:'teal-hoodie'}],
 };

@@ -14,7 +14,9 @@ function visibleCollection(data){
   return {...data,
     wallets:data.wallets.map(wallet=>({...wallet,packs:wallet.packs.filter(packFor)})),
     tokens:data.tokens.map(token=>({...token,bound:token.bound.filter(packFor),
-      look:token.look?.pack && !packFor(token.look.pack)?{...token.look,pack:null}:token.look
+      look:token.look?.pack==='Clothing-CLT008'
+        ? {...token.look,pack:null,traits:{...token.look.traits,Clothing:'Cardigan'}}
+        : token.look?.pack && !packFor(token.look.pack)?{...token.look,pack:null}:token.look
     }))
   };
 }

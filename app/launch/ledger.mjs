@@ -5,10 +5,19 @@ import {spendEth,toWei} from './base-eth.mjs';
 export const packPriceEth='0.025';
 export const KEY='itty.launch.demo.v5';
 export const DAY=86400000;
-import {starter,freeLayers} from '../lab/starter.js';
+import {starter,freeLayers,gestureJacket} from '../lab/starter.js';
 
 const extraExpressions=starter.Expressions.filter(item=>!freeLayers.Expressions.includes(item));
 const paidLayers={
+  Headwear:[
+    {id:'jester',name:'Jester Hat'},
+    {id:'navy',name:'Navy Beanie'},
+    {id:'baseball',name:'Blue Baseball Cap'},
+    {id:'ski',name:'Black Ski Mask'},
+    {id:'viking',name:'Viking Helmet'},
+    {id:'camo',name:'Camo Helmet'},
+    {id:'fire',name:'Firefighter Helmet'},
+  ],
   Memes:[
     {id:'golden-samurai',name:'Golden Samurai',symbol:'SHIB',pencilCostume:true},
     {id:'pepe-samurai',name:'Pepe Samurai',symbol:'PEPE',pencilCostume:true},
@@ -23,19 +32,8 @@ const paidLayers={
   ],
   'Eraser Band':starter['Eraser Band'],
   Clothing:[
-    {id:'CLT002',name:'Classic Tee',fittedLayer:'CLT002-fit'},
-    {id:'CLT005',name:'Green Jacket',fittedLayer:'CLT005'},
-    {id:'CLT008',name:'Cardigan',fittedLayer:'CLT008'},
-    {id:'CLT009',name:'Summer Shirt',fittedLayer:'CLT009'},
-    {id:'CLT012',name:'Black Puffer Vest',fittedLayer:'CLT012'},
-    {id:'CLT025',name:'Gold Embroidered Jacket',fittedLayer:'CLT025'},
-    {id:'CLT032',name:'Doctor Scrubs',fittedLayer:'CLT032'},
-    {id:'CLT034',name:'Artist Apron',fittedLayer:'CLT034'},
-    {id:'CLT046',name:'Samurai Armour',fittedLayer:'CLT046'},
-    {id:'CLT047',name:'Steampunk Jacket',fittedLayer:'CLT047'},
-    {id:'purple-puffer',name:'Purple Puffer Vest',fittedLayer:'purple-puffer'},
+    starter.Accessories.find(item=>item.id==='CLT004'),
   ],
-  Accessories:starter.Accessories.filter(item=>item.id && !item.preview),
   Expressions:extraExpressions,
   'Hand Gesture':extraExpressions,
   Eyes:starter.Eyes,
@@ -49,7 +47,8 @@ const paidLayers={
 };
 const layerPacks=Object.entries(paidLayers).flatMap(([category,items])=>
   items.map(layer=>({
-    id:category.replaceAll(' ','-')+'-'+(layer.id || layer.overlay || layer.eyeLayer || layer.css),
+    // Keep the original Denim pack ID for existing purchases and saved looks.
+    id:layer.id==='CLT004'?'Accessories-CLT004':category.replaceAll(' ','-')+'-'+(layer.id || layer.overlay || layer.eyeLayer || layer.css),
     category,layer,name:layer.name,series:category,points:15,
     coin:category==='Memes' ? memeCoins[layer.id] : undefined,
   })));
@@ -61,6 +60,14 @@ export const packs=[
   ...layerPacks,
 ].map(pack=>({...pack,priceEth:packPriceEth}));
 export const packFor=id=>packs.find(p=>p.id===id);
+export const denimId='Accessories-CLT004';
+export const isJacketPack=id=>gestureJacket(packFor(id)?.layer);
+export const jacketSlots=['Expressions','Hand Gesture'];
+export function requiredPacks(pack,chosen){
+  const primary=pack?[pack]:[];
+  if(!isJacketPack(pack) && chosen.Clothing?.id!=='CLT008')return primary;
+  return [...primary,...jacketSlots.map(slot=>chosen.jacketPacks?.[slot]).filter((id,i)=>packFor(id)?.category===jacketSlots[i] && id!==pack)];
+}
 export const score=token=>token.bound.reduce((sum,id)=>sum+(packFor(id)?.points ?? 0),0);
 const wallet=()=>({ethWei:toWei("1").toString(),king:2000,queen:2000,credits:0,passes:0,packs:[]});
 export function fresh(now=Date.now()){
@@ -112,6 +119,9 @@ export function apply(input,a,now=Date.now()){
     case 'save':
       check(active,'Choose an active Itty.');
       check(a.look && (!a.look.pack || (packFor(a.look.pack) && token.bound.includes(a.look.pack))),'Pack must be attached first.');
+      for(const [slot,id] of Object.entries(a.look.denimPacks || {})){
+        check((isJacketPack(a.look.pack) || a.look.traits?.Clothing==='Cardigan') && jacketSlots.includes(slot) && packFor(id)?.category===slot && token.bound.includes(id),'Attach the selected face and hand packs first.');
+      }
       check(!a.look.outfitPack && !(canDress(a.look.pack) && a.look.samuraiParts),'Choose a complete meme set.');
       for(const [category,name] of Object.entries(a.look.traits || {})){
         check(Object.hasOwn(freeLayers,category) && freeLayers[category].some(item=>item.name===name),'Choose paid layers through their expansion pack.');

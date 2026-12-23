@@ -2,11 +2,13 @@
 // from y=100 to y=1050 on the two tilted masters.
 const offsets = [108,103,93,82,74,61,51,41,34,26,20,15,11,8,8,7,9,10,13,17];
 
-export function resolveOutfit(poses, pose, expression) {
+export function resolveOutfit(poses, pose, expression, gestureId=expression?.id) {
   if (!poses || !expression) return;
-  const exact = poses[pose]?.byExpression?.[expression.id];
+  // Grin shares the Confident face base but has its own Cardigan sleeves.
+  const id=poses.straight?.byExpression?.[gestureId] ? gestureId : expression.id;
+  const exact = poses[pose]?.byExpression?.[id];
   if (exact) return exact;
-  const source = poses.straight?.byExpression?.[expression.id];
+  const source = poses.straight?.byExpression?.[id];
   if (!source || poses[pose]?.adaptedFrom !== 'straight') return;
   // Sleeves and both hand passes must use the same coordinate system.
   const {backSrc, frontSrc, shadeFront, preserveArmFinish} = expression.poses.straight;

@@ -8,7 +8,7 @@ const {canvas:raw} = require('./anchors.json');
 const options = {raw:{...raw,channels:4}};
 const folder = '/itty/clothing/straight/sleeves';
 const colours = {
-  CLT005:[255,235,197], CLT008:[229,189,161], CLT009:[243,222,192],
+  CLT008:[78,16,71], CLT005:[255,235,197], CLT009:[243,222,192],
   CLT032:[0,160,168], CLT047:[100,48,26]
 };
 // Inner sleeve edges in a 240 x 216 fitting grid starting at canvas (160,240).
@@ -42,7 +42,6 @@ const read = src=>sharp('public'+src).ensureAlpha().raw().toBuffer();
 // Trace the inner binding on each original front, using mirrored x coordinates.
 // Refit this edge to the sleeve, leaving a narrow strip of the original piping.
 const bindings = {
-  CLT008:[531,432,452,461,463,459,449,423,694],
   CLT009:[548,410,427,440,444,441,432,406,699],
   CLT032:[537,408,428,438,441,438,430,411,695],
   CLT047:[541,409,430,444,447,444,433,412,690]
@@ -99,13 +98,14 @@ async function build() {
       if(existing && !existing.src.startsWith(folder+'/')) continue;
       const rgb=colours[item.id];
       const green=item.id==='CLT005';
-      const data=green ? varsity.jacketFront(fronts[n],raw.width) : fitFront(fronts[n],item.id);
+      const purple=item.id==='CLT008';
+      const data=purple ? Buffer.from(fronts[n]) : green ? varsity.jacketFront(fronts[n],raw.width) : fitFront(fronts[n],item.id);
       const soft=green && await sharp(source,options).blur(2.4).raw().toBuffer();
       for(let i=0;i<data.length;i+=4) {
         if(!cut[i+3] || !source[i+3]) continue;
         const r=source[i],g=source[i+1],b=source[i+2];
         let top=front && front[i+3] || 0;
-        if(green && index===10) {
+        if((green || purple) && index===10) {
           const x=Math.abs(i/4%raw.width-561), y=Math.floor(i/4/raw.width);
           if(x<65 && y<603) top=0;
           if(x>68 && y>642 && y>672-(x-68)*.28) top=0;
@@ -115,10 +115,10 @@ async function build() {
         const opacity=f+a*(1-f);
         const mix=a*(1-f+f*top/255)/opacity;
         const light=(r*.3+g*.55+b*.15)/80;
-        const cream=green && varsity.sleeve(index,i,raw.width,(soft[i]*.3+soft[i+1]*.55+soft[i+2]*.15)/80);
+        const cream=purple ? varsity.sleeve(index,i,raw.width,light,true) : green && varsity.sleeve(index,i,raw.width,(soft[i]*.3+soft[i+1]*.55+soft[i+2]*.15)/80);
         for(let k=0;k<3;k++) {
           const shade=light<1 ? rgb[k]*light**(rgb[0]>200 ? .48 : 1) : rgb[k]+(255-rgb[k])*(light-1)/2.18;
-          const value=green ? cream[k] : r>b+22 ? source[i+k] : Math.min(255,shade);
+          const value=green || purple ? cream[k] : r>b+22 ? source[i+k] : Math.min(255,shade);
           data[i+k]=Math.round(data[i+k]*(1-mix)+value*mix);
         }
         data[i+3]=Math.round(opacity*255);

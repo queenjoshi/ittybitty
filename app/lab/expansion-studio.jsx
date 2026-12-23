@@ -45,7 +45,7 @@ const catalogs = new Map([
   ['Expression', expressions],
   ['Hair', hair],
   ['Facial hair', facialHair],
-  ['Clothing', clothing],
+  ['Clothing', clothing.filter(item=>['CLT004','CLT008'].includes(item.id))],
   ['Headwear', headwear],
   ['Eyewear', eyewear],
   ['Jewellery', jewellery],
@@ -330,7 +330,7 @@ useEffect(() => {
           return;
         } else if (layer.category === 'Clothing') {
           context.save();
-          if (!layer.hasSleeves && layer.adaptedFrom !== 'straight') {
+          if (layer.id !== 'CLT008' && !layer.hasSleeves && layer.adaptedFrom !== 'straight') {
             clipSleevelessOutfit(context, pose, layer.id === 'CLT047');
           }
           if (layer.clip) drawSuppliedClothing(context, image, layer.clip);

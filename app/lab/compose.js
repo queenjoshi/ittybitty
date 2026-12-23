@@ -1,9 +1,10 @@
+import {positionHat} from './hat-fit';
 import {fitCollar} from './garment-fit';
 import {drawTealHoodie} from './teal-hoodie';
 import {drawSamurai} from './samurai.mjs';
 import {drawMeme} from './meme-art';
 import {tintLabIrises} from './eye-effects';
-import {femaleFace,withCoat} from './starter';
+import {femaleFace,gestureJacket,withCoat} from './starter';
 import {drawStarterEyes} from './starter-preview';
 import patterns from './patterns.json';
 import expressions from './expressions.json';
@@ -88,8 +89,8 @@ export async function composeStarterFrame(pose,chosen) {
         frontSrc:sleeves.front ? clothingPath(sleeves.front) : null,
         preserveArmFinish:true,shadeFront:false,
       }}
-    : chosen.fullSleeve && Accessories.id==='CLT004'
-    ? resolveOutfit(clothing.find(c=>c.id==='CLT004').poses,pose,expression) : null;
+    : chosen.fullSleeve && gestureJacket(Accessories)
+    ? resolveOutfit(clothing.find(c=>c.id===Accessories.id).poses,pose,expression,gesture.id) : null;
   if(chosen.fullSleeve && !jacket?.hasSleeves) throw Error('No matching sleeves');
   const arms=gestureId ? {...artwork(expressions,gestureId,pose),...jacket?.arms} : null;
   const vest=!jacket && Accessories.fittedLayer
@@ -129,6 +130,8 @@ export async function composeStarterFrame(pose,chosen) {
     ctx.restore();
   }
   if(chosen['Body Pattern']) drawTrait(frame,pose,chosen['Body Pattern'].id,true);
+  const hat=chosen.Headwear?.id;
+  if(hat) positionHat(ctx,pose,hat,faceId);
   const hands=arms?.shadeFront ? shadeRearArms(ctx,front,pose,true,body?.id) : front;
   if (back) {
     const rear=arms.preserveArmFinish ? back : shadeRearArms(ctx,back,pose,false,body?.id);
@@ -182,6 +185,7 @@ export async function composeStarterFrame(pose,chosen) {
   }
 
   if(chosen.Memes?.pencilCostume) await drawSamurai(ctx,pose,chosen.samuraiParts,load);
+  if(hat) positionHat(ctx,pose,hat,faceId,await load('/itty/headwear/ref-'+hat+'.png'));
   if (hands) ctx.drawImage(hands,0,0);
   if(chosen.Memes && !chosen.Memes.pencilCostume) drawMeme(ctx,chosen.Memes.id,pose);
   return frame;

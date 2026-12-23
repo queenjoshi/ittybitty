@@ -458,48 +458,60 @@
     "poses": {
       "left": {
         "status": "approved",
-        "src": "/itty/clothing/left/CLT008.png",
+        "src": "/itty/clothing/left/CLT008-open.png",
         "adaptedFrom": "straight"
       },
       "straight": {
         "status": "approved",
-        "src": "/itty/clothing/straight/CLT008.png",
+        "src": "/itty/clothing/straight/CLT008-purple-front.png",
         "byExpression": {
           "EXP001": {
-            "src": "/itty/clothing/straight/sleeves/CLT008-EXP001.webp",
-            "hasSleeves": true
-          },
-          "EXP002": {
-            "src": "/itty/clothing/straight/sleeves/CLT008-EXP002.webp",
-            "hasSleeves": true
-          },
-          "EXP003": {
-            "src": "/itty/clothing/straight/sleeves/CLT008-EXP003.webp",
-            "hasSleeves": true
-          },
-          "EXP004": {
-            "src": "/itty/clothing/straight/sleeves/CLT008-EXP004.webp",
+            "src": "/itty/clothing/straight/CLT008-purple-chill.png",
             "hasSleeves": true,
             "arms": {
-              "backSrc": "/itty/clothing/straight/CLT004-EXP004-back.png",
-              "frontSrc": "/itty/clothing/straight/CLT004-EXP004-front.png"
+              "backSrc": "/itty/clothing/straight/CLT008-purple-cuffs.png",
+              "frontSrc": null,
+              "preserveArmFinish": true
             }
           },
-          "EXP005": {
-            "src": "/itty/clothing/straight/sleeves/CLT008-EXP005.webp",
+          "EXP002": {
+            "src": "/itty/clothing/straight/CLT008-EXP002.png",
             "hasSleeves": true,
             "arms": {
               "backSrc": null,
-              "frontSrc": "/itty/clothing/straight/CLT004-EXP005-front.png",
-              "shadeFront": true
+              "frontSrc": null
+            }
+          },
+          "EXP003": {
+            "src": "/itty/clothing/straight/CLT008-EXP003.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": null
+            }
+          },
+          "EXP004": {
+            "src": "/itty/clothing/straight/CLT008-EXP004.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": null
+            }
+          },
+          "EXP005": {
+            "src": "/itty/clothing/straight/CLT008-EXP005.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": null
             }
           },
           "EXP006": {
-            "src": "/itty/clothing/straight/sleeves/CLT008-EXP006.webp",
+            "src": "/itty/clothing/straight/CLT008-EXP006.png",
             "hasSleeves": true,
             "arms": {
-              "backSrc": "/itty/clothing/straight/CLT004-EXP006-back.png",
-              "frontSrc": "/itty/clothing/straight/CLT004-EXP006-front.png"
+              "backSrc": null,
+              "frontSrc": null
             }
           },
           "EXP007": {
@@ -624,12 +636,20 @@
               "frontSrc": "/itty/clothing/straight/CLT004-EXP020-front.png",
               "shadeFront": true
             }
+          },
+          "EXP021": {
+            "src": "/itty/clothing/straight/CLT008-EXP021.png",
+            "hasSleeves": true,
+            "arms": {
+              "backSrc": null,
+              "frontSrc": null
+            }
           }
         }
       },
       "right": {
         "status": "approved",
-        "src": "/itty/clothing/right/CLT008.png",
+        "src": "/itty/clothing/right/CLT008-open.png",
         "adaptedFrom": "straight"
       }
     }

@@ -7,6 +7,8 @@ async function build() {
   const dx = straight.left.x - 446;
   const dy = straight.left.y - 554;
   for(let y=320;y<810;y++) for(let x=333;x<792;x++) {
+    // Exclude the reference mouth above the neckline for independent faces.
+    if(y<532 && x>=510 && x<=612) continue;
     const i=4*(y*width+x);
     const [r,g,b,a]=source.subarray(i,i+4);
     if(a<15) continue;

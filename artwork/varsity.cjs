@@ -25,7 +25,7 @@ function jacketFront(original, width) {
   return data;
 }
 
-function sleeve(index,i,width,light) {
+function sleeve(index,i,width,light,purple=false) {
   const x=(i/4%width-160)*.3, y=(Math.floor(i/4/width)-240)*.3;
   for(const [cx,cy,c,s] of cuffs[index]) {
     const u=(x-cx)*c+(y-cy)*s;
@@ -34,9 +34,11 @@ function sleeve(index,i,width,light) {
     const d=Math.abs(v+.012*u*u-.6);
     if(d>1.1 && d<4.5) {
       const shade=.55+.45*Math.min(1,light);
+      if(purple)return [254*shade,230*shade,204*shade];
       return [15*shade,78*shade,32*shade];
     }
   }
+  if(purple)return [78,15,74].map(c=>Math.min(255,c*Math.min(light,1)+Math.max(0,light-1)*47));
   const t=Math.min(1,Math.max(0,light/2.1));
   return [125+130*Math.min(1,1.65*Math.sqrt(t)),80+175*Math.min(1,1.33*Math.sqrt(t)),34+218*Math.sqrt(t)];
 }

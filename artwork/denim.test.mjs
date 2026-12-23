@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {starter,freeLayers} from '../app/lab/starter.js';
+import {resolveOutfit} from '../app/lab/pose-outfit.mjs';
+import {apply,fresh,denimId,packs,requiredPacks} from '../app/launch/ledger.mjs';
+import {dressed,encodeLook,decodeLook} from '../app/launch/looks.js';
+import clothing from '../app/lab/clothing.json' with {type:'json'};
+import expressions from '../app/lab/expressions.json' with {type:'json'};
+
+
+function select(face,hand){
+  const chosen={jacketPacks:{}};
+  for(const [slot,item] of Object.entries({Expressions:face,'Hand Gesture':hand})){
+    if(!item)continue;
+    if(freeLayers[slot].includes(item))chosen[slot]=item;
+    else chosen.jacketPacks[slot]=packs.find(p=>p.category===slot && p.layer===item).id;
+  }
+  return chosen;
+}
+
+test('only Denim and Cardigan are available as clothing',()=>{
+  assert.deepEqual(packs.filter(p=>['Clothing','Accessories'].includes(p.category)).map(p=>p.id),[denimId]);
+  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008']);
+});
+
+for(const pack of [denimId,null]){
+const layer=pack?packs.find(p=>p.id===pack).layer:freeLayers.Clothing[0];
+const outfit=(...items)=>({...select(...items),...(!pack?{Clothing:layer}:{})});
+const poses=clothing.find(c=>c.id===layer.id).poses;
+test(layer.name+' follows the face until a hand is chosen and restores independent hands in every pose',()=>{
+  for(const face of starter.Expressions){
+    assert.equal(dressed(outfit(face),pack)['Hand Gesture'],face);
+    for(const hand of starter.Expressions)for(const pose of ['straight','left','right']){
+      const look=encodeLook(pose,outfit(face,hand),'#ffffff',pack);
+      const result=dressed(decodeLook(structuredClone(look)),look.pack);
+      assert.equal(result.Clothing ?? result.Accessories,layer);
+      assert.equal(result.Expressions,face);
+      assert.equal(result['Hand Gesture'],hand);
+      assert.equal(result.fullSleeve,true);
+      const source=item=>expressions.find(e=>e.id===(item.baseExpression??item.id));
+      const gesture=source(hand);
+      const jacket=resolveOutfit(poses,pose,gesture,hand.id);
+      assert.ok(jacket.hasSleeves);
+      if(!pack && freeLayers.Expressions.includes(face) && freeLayers['Hand Gesture'].includes(hand)){
+        assert.deepEqual(requiredPacks(null,result),[]);
+        assert.equal(jacket.src.endsWith(hand.id==='EXP001'?'purple-chill.png':hand.id+'.png'),true);
+      }
+      const arms=jacket.arms??gesture.poses[pose];
+      for(const path of [source(face).poses[pose].src,jacket.src,arms.backSrc,arms.frontSrc].filter(Boolean)){
+        assert.ok(existsSync(new URL('../public'+path,import.meta.url)),path);
+      }
+    }
+  }
+});
+
+test('saving '+layer.name+' requires each selected expansion to be bound',()=>{
+  const chosen=outfit(...starter.Expressions.filter(e=>!freeLayers.Expressions.includes(e)).slice(0,2));
+  const required=requiredPacks(pack,chosen);
+  assert.equal(required.length,pack?3:2);
+  const state=fresh();
+  const action={type:'save',id:1,look:encodeLook('right',chosen,'#fff',pack)};
+  state.tokens.push({id:1,owner:0,bound:[]});
+  for(const id of required){
+    assert.throws(()=>apply(state,action),/attach/i);
+    state.tokens[0].bound.push(id);
+  }
+  assert.deepEqual(apply(state,action).tokens[0].look,action.look);
+});
+}
+
+test('free Cardigan saves without binding after an expansion preview',()=>{
+  const state=fresh();
+  state.tokens.push({id:1,owner:0,bound:[]});
+  const chosen={Clothing:freeLayers.Clothing[0],Expressions:freeLayers.Expressions[0]};
+  const extra=packs.find(p=>p.category==='Hand Gesture');
+  chosen.jacketPacks={'Hand Gesture':extra.id};
+  assert.deepEqual(requiredPacks(null,chosen),[extra.id]);
+  delete chosen.jacketPacks['Hand Gesture'];
+  for(const hand of freeLayers['Hand Gesture']){
+    chosen['Hand Gesture']=hand;
+    assert.deepEqual(requiredPacks(null,chosen),[]);
+    const look=encodeLook('straight',chosen,'#fff',null);
+    assert.equal(apply(state,{type:'save',id:1,look}).tokens[0].look.traits.Clothing,'Cardigan');
+  }
+});

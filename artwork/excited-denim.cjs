@@ -6,6 +6,8 @@ async function build() {
   const layers = {jacket:Buffer.alloc(source.length),front:Buffer.alloc(source.length)};
   // The supplied face and shoulder line already align with the straight master.
   for (let y=273;y<845;y++) for (let x=320;x<797;x++) {
+    // Exclude the reference mouth above the neckline for independent faces.
+    if(y<548 && x>=520 && x<=602) continue;
     const i=4*(y*width+x);
     const [r,g,b,a]=source.subarray(i,i+4);
     if (a<20) continue;
