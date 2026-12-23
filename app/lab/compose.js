@@ -1,3 +1,4 @@
+import {drawTealHoodie} from './teal-hoodie';
 import {drawSamurai} from './samurai.mjs';
 import {drawMeme} from './meme-art';
 import {tintLabIrises} from './eye-effects';
@@ -69,7 +70,8 @@ export async function composeStarterFrame(pose,chosen) {
   const {Expressions}=chosen;
   const faceId=Expressions?.baseExpression ?? Expressions?.id;
   const Mouths=chosen.Mouths ?? Expressions?.defaultMouth;
-  const Accessories=chosen.Clothing || chosen.Accessories || {};
+  const hoodie=chosen.Clothing?.style==='teal-hoodie';
+  const Accessories=(!hoodie && chosen.Clothing) || chosen.Accessories || {};
   const female=chosen['Female Eyes'];
   const tint=chosen['Eye Colour']?.swatch;
   const Eyes=female || chosen.Eyes || (!Expressions && chosen['Eye Colour'] ? {eyeLayer:'EXP008'} : null);
@@ -165,6 +167,8 @@ export async function composeStarterFrame(pose,chosen) {
     } else ctx.drawImage(mouthLayer,0,0);
     ctx.restore();
   } else if (Mouths) drawTrait(frame,pose,Mouths.id);
+  if (hoodie && !chosen.female && !garment && !chosen.Memes?.pencilCostume)
+    drawTealHoodie(ctx,pose);
   if (garment) {
     ctx.save();
     if(!jacket && !Accessories.fittedLayer) clipSleevelessOutfit(ctx,pose,false);

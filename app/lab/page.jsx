@@ -13,7 +13,7 @@ import Wordmark from '../wordmark';
 import './lab.css';
 import './studio.css';
 
-const categories = Object.keys(starter);
+const allCategories = Object.keys(starter);
 const costumes=memeWardrobe.map(costumeTab);
 const packGroup=p=>p.category||'Featured';
 const groups=[...new Set(packs.map(packGroup))];
@@ -52,7 +52,7 @@ function MemePencil({displayed,select}) {
 export default function Lab() {
   const [pack,setPack]=useState(null);
   const [pose,setPose]=useState('straight');
-  const [tab,setTab]=useState(categories[0]);
+  const [tab,setTab]=useState(allCategories[0]);
   const [group,setGroup]=useState('Memes');
   const paid=tab==='Packs'||costumes.includes(tab);
   const [chosen,setChosen]=useState(defaults);
@@ -62,6 +62,10 @@ export default function Lab() {
   const canvas=useRef(null);
   const displayed=dressed(chosen,pack);
   const female=!!displayed.female;
+  const categories=allCategories.filter(c=>!female || c!=='Clothing');
+  useEffect(()=>{
+    if(female && tab==='Clothing') setTab(allCategories[0]);
+  },[female,tab]);
   const [canExportPack,setCanExportPack]=useState(false);
   const previewOnly=!!pack && canExportPack!==pack;
   const expansion=packFor(pack);
@@ -73,6 +77,8 @@ export default function Lab() {
   },[expansion,samurai]);
   function browsePack(id){
     const item=packFor(id);
+    if(item.category==='Accessories' || item.layer?.pencilCostume)
+      setChosen(({Clothing,...rest})=>rest);
     setGroup(packGroup(item));
     setPack(id);
     setTab(costumeParts(id)?costumeTab(id):'Packs');
@@ -81,7 +87,11 @@ export default function Lab() {
   const replacesBody=!!expansion && !expansion.category;
   function changeGender(female) {
     if(['Eyes','Female Eyes','Female Brows'].includes(expansion?.category)) setPack(null);
-    setChosen(current=>({...current,female}));
+    setChosen(current=>{
+      const next={...current,female};
+      if(female) delete next.Clothing;
+      return next;
+    });
   }
   useEffect(()=>{
     const params=new URLSearchParams(window.location.search);
@@ -97,6 +107,10 @@ export default function Lab() {
     if(finish) initial['Body Finish']=finish;
     else if(colour) initial['Body Colour']=colour;
     if(expression && !colour) setTab('Expressions');
+    if(!initial.female && params.get('clothing')==='teal-hoodie'){
+      initial.Clothing=starter.Clothing[0];
+      setTab('Clothing');
+    }
     setChosen(initial);
   },[]);
   const busy=ready?.pack!==pack || ready?.pose!==pose || ready?.chosen!==chosen;
@@ -116,6 +130,7 @@ export default function Lab() {
   },[pose,chosen,pack]);
 
   function select(category,item) {
+    if(category==='Clothing' && (samurai || expansion?.category==='Accessories' || expansion?.category==='Female Eyes' || expansion?.category==='Female Brows'))setPack(null);
     if(samurai && ['Expressions','Hand Gesture','Eye Colour','Mouths'].includes(category))setPack(null);
     if((!samurai && expansion?.category==='Memes' && ['Expressions','Hand Gesture'].includes(category)) || (replacesBody && category.startsWith('Body ')) || expansion?.category===category) setPack(null);
     setChosen(current=>{
@@ -216,6 +231,7 @@ export default function Lab() {
           </div>
           <p><a href={'/expansions?pack='+costumeId}>View pack · {packFor(costumeId).priceEth} ETH on Base</a></p>
         </>:<><small>03 / CUSTOMISE</small><h2>{tab}</h2>
+        {tab==='Clothing' && <button onClick={()=>{setGroup('Accessories');setTab('Packs')}}>Browse jacket expansions</button>}
         {tab==='Expressions' && <p>Choose a face here. Pick the arms separately under Hand Gesture.</p>}
         {tab==='Hand Gesture' && <p>Change the arms and hands while keeping the face.</p>}
         <div className="choices">{starter[tab].map(item=>

@@ -111,4 +111,5 @@ export const freeLayers={
   Expressions:freeExpressions,
   'Hand Gesture':freeExpressions,
   Mouths:starter.Mouths,
+  Clothing:[{name:'Teal Hoodie',style:'teal-hoodie'}],
 };
