@@ -1,3 +1,4 @@
+import {fitCollar} from './garment-fit';
 import {drawTealHoodie} from './teal-hoodie';
 import {drawSamurai} from './samurai.mjs';
 import {drawMeme} from './meme-art';
@@ -136,6 +137,8 @@ export async function composeStarterFrame(pose,chosen) {
     ctx.drawImage(rear,0,0);
     ctx.restore();
   }
+  ctx.save();
+  if(garment && !chosen.female)fitCollar(ctx,pose,garment,face,mouthLayer,!!Accessories.fittedLayer);
   if (face || eyeLayer) {
     ctx.save();
     ctx.globalCompositeOperation='source-atop';
@@ -167,6 +170,7 @@ export async function composeStarterFrame(pose,chosen) {
     } else ctx.drawImage(mouthLayer,0,0);
     ctx.restore();
   } else if (Mouths) drawTrait(frame,pose,Mouths.id);
+  ctx.restore();
   if (hoodie && !chosen.female && !garment && !chosen.Memes?.pencilCostume)
     drawTealHoodie(ctx,pose);
   if (garment) {
