@@ -51,7 +51,7 @@ async function build(){
   }
   // Close small holes in dark cable-knit stitches.
   for(let y=top;y<hem;y++){
-    if(n===4 && y<708)continue;
+    if((n===4 && y<708) || (n===6 && y<516))continue;
     let last=-1;
     for(let x=100;x<990;x++){
       const j=4*(y*width+x);

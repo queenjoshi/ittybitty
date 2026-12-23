@@ -38,6 +38,44 @@ async function clean(id,variant){
   for(const {data} of layers)for(let p=0;p<size;p++)if(data[4*p+3]>=128)mask[p]=1;
   let changes=0;
   const effect=p=>id==='EXP004' && (p<width*540 || (p%width>700 && p<width*630));
+  // Keep a one-pixel antialiasing margin around solid fabric. A fine
+  // filament attached to a sleeve escapes a connected-component scan.
+  const core=new Uint8Array(size), support=new Uint8Array(size);
+  for(let p=2*width;p<size-2*width;p++){
+    if(!mask[p])continue;
+    let solid=true;
+    for(let y=-2;y<=2 && solid;y++)for(let x=-2;x<=2;x++){
+      if(!mask[p+y*width+x]){solid=false;break}
+    }
+    if(!solid)continue;
+    core[p]=1;
+    // Adjacent centres share six columns of the same neighbourhood.
+    for(let y=-3;y<=3;y++){
+      if(core[p-1])support[p+y*width+3]=1;
+      else support.fill(1,p+y*width-3,p+y*width+4);
+    }
+  }
+  for(let p=0;p<size;p++){
+    if(effect(p))continue;
+    if(!support[p]){
+      mask[p]=0;
+      for(const layer of layers){
+        const a=4*p+3;
+        if(!layer.data[a])continue;
+        layer.data[a]=0;
+        layer.changed=true;
+        changes++;
+      }
+    }else if(core[p]){
+      const a=4*p+3;
+      let strongest=layers[0];
+      for(const layer of layers)if(layer.data[a]>strongest.data[a])strongest=layer;
+      if(strongest.data[a]===255)continue;
+      strongest.data[a]=255;
+      strongest.changed=true;
+      changes++;
+    }
+  }
   regions(mask,1,region=>{
     if(region.length>80 || effect(region[0]))return;
     for(const p of region){
@@ -82,7 +120,13 @@ async function main(){
   for(const c of require('../app/lab/clothing.json')){
     if(!['CLT004','CLT008'].includes(c.id))continue;
     for(const [id,v] of Object.entries(c.poses.straight.byExpression)){
-      changes+=await clean(id,v);
+      // Filling a pinhole may expose another interior edge on the next pass.
+      for(let pass=0;pass<8;pass++){
+        const delta=await clean(id,v);
+        changes+=delta;
+        if(check || !delta)break;
+        if(pass===7)throw Error("Unstable garment mask "+v.src);
+      }
       count++;
     }
   }
