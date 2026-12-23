@@ -45,6 +45,10 @@ export function dressed(chosen,pack){
     }
   }
   if(category==='Eyes') next.female=false;
+  if(category==='Clothing'){
+    next.female=false;
+    next['Hand Gesture'] ??= freeLayers['Hand Gesture'][1];
+  }
   if(category==='Female Eyes' || category==='Female Brows'){
     Object.assign(next,femaleFace(chosen.Expressions),{female:true,[category]:layer});
   }

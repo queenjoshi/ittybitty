@@ -77,7 +77,7 @@ export default function Lab() {
   },[expansion,samurai]);
   function browsePack(id){
     const item=packFor(id);
-    if(item.category==='Accessories' || item.layer?.pencilCostume)
+    if(item.category==='Clothing' || item.category==='Accessories' || item.layer?.pencilCostume)
       setChosen(({Clothing,...rest})=>rest);
     setGroup(packGroup(item));
     setPack(id);
@@ -86,7 +86,7 @@ export default function Lab() {
   const motion=expansion?.layer?.css;
   const replacesBody=!!expansion && !expansion.category;
   function changeGender(female) {
-    if(['Eyes','Female Eyes','Female Brows'].includes(expansion?.category)) setPack(null);
+    if((female && expansion?.category==='Clothing') || ['Eyes','Female Eyes','Female Brows'].includes(expansion?.category)) setPack(null);
     setChosen(current=>{
       const next={...current,female};
       if(female) delete next.Clothing;
