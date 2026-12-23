@@ -13,6 +13,7 @@ const fits=[
 ];
 async function build(){
  for(const [n,top,left,right,tip,mid,point,hem,dx] of fits){
+  if(process.argv[2] && Number(process.argv[2])!==n)continue;
   const id='EXP'+String(n).padStart(3,'0');
   const {data,info}=await sharp('artwork/originals/clothing/straight/CLT008-'+id+'.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});
   const {width,height}=info;
@@ -62,7 +63,27 @@ async function build(){
   }
   const src='/itty/clothing/straight/CLT008-'+id+'.png';
   await sharp(out,{raw:{width,height,channels:4}}).png().toFile('public'+src);
-  variants[id]={src,hasSleeves:true,arms:{backSrc:null,frontSrc:null}};
+  const arms={backSrc:null,frontSrc:null};
+  if(n===6){
+    // Continue the clipped glove edges behind the barrel so the body
+    // itself defines the contact line in each pose.
+    const rear=Buffer.alloc(out.length);
+    for(const [edge,dir,topY] of [[435,1,395],[687,-1,399]]){
+      for(let y=topY;y<=477;y++)for(let d=0;d<36;d++){
+        const i=4*(y*width+edge);
+        const j=i+4*dir*d;
+        const inset=Math.round(2*Math.sin(Math.min(d/16,1)*Math.PI/2));
+        const sample=i+4*width*Math.min(477-y,inset);
+        const shade=1-0.18*Math.min(1,d/18)**2;
+        for(let c=0;c<3;c++)rear[j+c]=Math.round(out[sample+c]*shade);
+        rear[j+3]=255;
+      }
+    }
+    arms.backSrc='/itty/clothing/straight/CLT008-EXP006-gloves.png';
+    arms.preserveArmFinish=true;
+    await sharp(rear,{raw:{width,height,channels:4}}).png().toFile('public'+arms.backSrc);
+  }
+  variants[id]={src,hasSleeves:true,arms};
  }
  fs.writeFileSync('app/lab/clothing.json',JSON.stringify(clothing,null,2)+'\n');
 }

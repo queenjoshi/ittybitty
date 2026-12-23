@@ -510,8 +510,9 @@
             "src": "/itty/clothing/straight/CLT008-EXP006.png",
             "hasSleeves": true,
             "arms": {
-              "backSrc": null,
-              "frontSrc": null
+              "backSrc": "/itty/clothing/straight/CLT008-EXP006-gloves.png",
+              "frontSrc": null,
+              "preserveArmFinish": true
             }
           },
           "EXP007": {
