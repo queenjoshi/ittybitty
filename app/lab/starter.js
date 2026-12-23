@@ -93,6 +93,9 @@ export const starter = {
 
 export function withCoat(chosen) {
   const outfit=chosen.Clothing ?? chosen.Accessories;
+  if(outfit?.id==='CLT064'){
+    return {...chosen,fullSleeve:false,'Hand Gesture':chosen['Hand Gesture'] ?? chosen.Expressions ?? starter.Expressions[0]};
+  }
   if(gestureJacket(outfit)){
     const hand=chosen['Hand Gesture'] ?? chosen.Expressions ?? starter.Expressions[0];
     return {...chosen,fullSleeve:supportsSleeves(outfit,hand),'Hand Gesture':hand};
@@ -116,6 +119,7 @@ export const freeLayers={
   'Eye Colour':starter['Eye Colour'],
   Expressions:freeExpressions,
   'Hand Gesture':freeExpressions,
-  Clothing:[{id:'CLT008',name:'Cardigan'}],
+  Headwear:[{id:'jester-gold',name:'Jester Hat'}],
+  Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT064',name:'Black Quilted Vest',fittedLayer:'CLT064'}],
   Mouths:starter.Mouths,
 };

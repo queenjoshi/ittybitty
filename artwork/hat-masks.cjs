@@ -1,6 +1,7 @@
 // Lower clip contours in the supplied right-facing reference canvases.
 // Transparent source edges provide the outer silhouette.
 const contours = {
+  'jester-gold':'M380 334H520L525 290C526 271 550 266 581 265C630 265 687 282 718 301Q739 314 735 332L743 337H930',
   jester:'M380 330H510L521 268Q555 211 749 286L764 330H930',
   navy:'M430 411H501L506 354Q522 324 606 331Q720 346 732 387L735 412H810',
   baseball:'M460 228L530 212Q552 175 635 232Q690 267 734 222L760 242L772 260H820',
@@ -13,6 +14,7 @@ const contours = {
 const sharp=require('sharp');
 async function build(){
   for(const [id,contour] of Object.entries(contours)){
+    if(process.argv[2] && id!==process.argv[2])continue;
     const holes=id==='ski' ? [[550,454],[662,478]].map(([x,y])=>
       `<ellipse cx="${x}" cy="${y}" rx="44" ry="33" transform="rotate(11 ${x} ${y})" fill="black"/>`).join('') : '';
     const mask=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1122" height="1402">

@@ -19,9 +19,9 @@ function select(face,hand){
   return chosen;
 }
 
-test('only Denim and Cardigan are available as clothing',()=>{
+test('Denim is paid and Cardigan and Black Quilted Vest are free',()=>{
   assert.deepEqual(packs.filter(p=>['Clothing','Accessories'].includes(p.category)).map(p=>p.id),[denimId]);
-  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008']);
+  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT064']);
 });
 
 for(const pack of [denimId,null]){
@@ -114,5 +114,33 @@ test('Focused shades only separate front arms, never hands embedded in the cardi
     assert.equal(arms.frontSrc,null);
     assert.equal(arms.shadeFront,false);
     assert.equal(resolveArms(base,null).shadeFront,true);
+  }
+});
+
+test('Black Quilted Vest keeps independent gestures and pose artwork after save',()=>{
+  const vest=freeLayers.Clothing.find(c=>c.id==='CLT064');
+  for(const pose of ['straight','left','right']){
+    assert.ok(existsSync('public/itty/clothing/'+pose+'/'+vest.fittedLayer+'.png'));
+    for(const gesture of starter.Expressions){
+      const chosen={...select(freeLayers.Expressions[0],gesture),Clothing:vest};
+      const look=encodeLook(pose,chosen,'#fff',null);
+      const result=dressed(decodeLook(look),null);
+      assert.equal(result.Clothing,vest);
+      assert.equal(result.fullSleeve,false);
+      assert.equal(result['Hand Gesture'],gesture);
+    }
+  }
+});
+
+test('free gold-band Jester Hat survives saving with each pose and clothing choice',()=>{
+  const hat=freeLayers.Headwear.find(item=>item.id==='jester-gold');
+  assert.ok(existsSync('public/itty/headwear/ref-'+hat.id+'.png'));
+  for(const pose of ['straight','left','right'])for(const Clothing of [undefined,...freeLayers.Clothing]){
+    const chosen={Headwear:hat,Clothing,Expressions:freeLayers.Expressions[0]};
+    const look=encodeLook(pose,chosen,'#fff',null);
+    assert.deepEqual(requiredPacks(null,chosen),[]);
+    const result=dressed(decodeLook(look),null);
+    assert.equal(result.Headwear,hat);
+    assert.equal(result.Clothing,Clothing);
   }
 });

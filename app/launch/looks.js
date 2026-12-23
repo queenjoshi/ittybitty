@@ -36,7 +36,7 @@ export function decodeLook(look){
 }
 export function dressed(chosen,pack){
   const item=packFor(pack);
-  if(chosen.Clothing?.id==='CLT008'){
+  if(freeLayers.Clothing.includes(chosen.Clothing)){
     chosen={...chosen};
     for(const id of requiredPacks(pack,chosen).slice(pack?1:0)){
       const extra=packFor(id);
@@ -82,5 +82,5 @@ export function dressed(chosen,pack){
       next['Hand Gesture']=freeLayers['Hand Gesture'][1];
     }
   }
-  return next.Clothing?.id==='CLT008' ? withCoat(next) : next;
+  return freeLayers.Clothing.includes(next.Clothing) ? withCoat(next) : next;
 }

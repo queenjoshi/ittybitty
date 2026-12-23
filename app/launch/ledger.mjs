@@ -65,7 +65,7 @@ export const isJacketPack=id=>gestureJacket(packFor(id)?.layer);
 export const jacketSlots=['Expressions','Hand Gesture'];
 export function requiredPacks(pack,chosen){
   const primary=pack?[pack]:[];
-  if(!isJacketPack(pack) && chosen.Clothing?.id!=='CLT008')return primary;
+  if(!isJacketPack(pack) && !freeLayers.Clothing.some(c=>c.id===chosen.Clothing?.id))return primary;
   return [...primary,...jacketSlots.map(slot=>chosen.jacketPacks?.[slot]).filter((id,i)=>packFor(id)?.category===jacketSlots[i] && id!==pack)];
 }
 export const score=token=>token.bound.reduce((sum,id)=>sum+(packFor(id)?.points ?? 0),0);
@@ -120,7 +120,7 @@ export function apply(input,a,now=Date.now()){
       check(active,'Choose an active Itty.');
       check(a.look && (!a.look.pack || (packFor(a.look.pack) && token.bound.includes(a.look.pack))),'Pack must be attached first.');
       for(const [slot,id] of Object.entries(a.look.denimPacks || {})){
-        check((isJacketPack(a.look.pack) || a.look.traits?.Clothing==='Cardigan') && jacketSlots.includes(slot) && packFor(id)?.category===slot && token.bound.includes(id),'Attach the selected face and hand packs first.');
+        check((isJacketPack(a.look.pack) || freeLayers.Clothing.some(c=>c.name===a.look.traits?.Clothing)) && jacketSlots.includes(slot) && packFor(id)?.category===slot && token.bound.includes(id),'Attach the selected face and hand packs first.');
       }
       check(!a.look.outfitPack && !(canDress(a.look.pack) && a.look.samuraiParts),'Choose a complete meme set.');
       for(const [category,name] of Object.entries(a.look.traits || {})){

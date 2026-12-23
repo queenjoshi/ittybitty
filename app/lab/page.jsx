@@ -120,9 +120,15 @@ export default function Lab() {
     if(finish) initial['Body Finish']=finish;
     else if(colour) initial['Body Colour']=colour;
     if(expression && !colour) setTab('Expressions');
-    if(params.get('clothing')==='CLT008' || params.get('pack')==='Clothing-CLT008'){
-      initial.Clothing=starter.Clothing[0];
+    const clothing=starter.Clothing.find(c=>params.get('clothing')===c.id || params.get('pack')==='Clothing-'+c.id);
+    if(clothing){
+      initial.Clothing=clothing;
       setTab('Hand Gesture');
+    }
+    const hat=starter.Headwear.find(item=>item.id===params.get('headwear'));
+    if(hat){
+      initial.Headwear=hat;
+      setTab('Headwear');
     }
     setChosen(initial);
   },[]);
