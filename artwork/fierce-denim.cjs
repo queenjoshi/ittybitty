@@ -12,7 +12,8 @@ async function build() {
     const [r,g,b,a]=source.subarray(i,i+4);
     if (a<32) continue;
     const side=x<420 || x>682;
-    if (!side && y<484) continue;
+    // Exclude the reference mouth above the neckline.
+    if (!side && (y<484 || (x>=495 && x<=600 && y<523))) continue;
     if (!side && (y<557 || y>815) && r>b+40 && g>b+25) continue;
     let target=layers.jacket;
     if (side && y<540) {
