@@ -45,7 +45,7 @@ export function dressed(chosen,pack){
   }
   if(!item)return withCoat(chosen);
   const {category,layer}=item;
-  if(!category)return {...chosen,'Body Finish':{name:item.name,pattern:item.id}};
+  if(!category)return withCoat({...chosen,'Body Finish':{name:item.name,pattern:item.id}});
   const next={...chosen,[category]:layer};
   if(category==='Headwear'){
     next.Expressions ??= starter.Expressions.find(e=>e.id==='EXP019');
@@ -82,5 +82,5 @@ export function dressed(chosen,pack){
       next['Hand Gesture']=freeLayers['Hand Gesture'][1];
     }
   }
-  return next;
+  return next.Clothing?.id==='CLT008' ? withCoat(next) : next;
 }

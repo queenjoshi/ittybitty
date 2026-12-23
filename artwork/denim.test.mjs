@@ -84,3 +84,22 @@ test('free Cardigan saves without binding after an expansion preview',()=>{
     assert.equal(apply(state,{type:'save',id:1,look}).tokens[0].look.traits.Clothing,'Cardigan');
   }
 });
+
+test('Focused and Relaxed keep the reference cardigan through expansion previews',()=>{
+  const cardigan=freeLayers.Clothing[0];
+  const poses=clothing.find(c=>c.id===cardigan.id).poses;
+  for(const id of ['EXP005','EXP006']){
+    const face=freeLayers.Expressions.find(e=>e.id===id);
+    const chosen={Clothing:cardigan,Expressions:face,'Hand Gesture':face};
+    for(const pack of [null,...packs.filter(p=>!p.category || p.category==='Headwear').map(p=>p.id)]){
+      const result=dressed(chosen,pack);
+      assert.equal(result.fullSleeve,true);
+      assert.equal(result['Hand Gesture'],face);
+      for(const pose of ['straight','left','right']){
+        const variant=resolveOutfit(poses,pose,expressions.find(e=>e.id===face.id));
+        assert.equal(variant.src,`/itty/clothing/straight/CLT008-${id}.png`);
+        assert.ok(existsSync('public'+variant.src));
+      }
+    }
+  }
+});

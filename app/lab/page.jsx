@@ -163,6 +163,11 @@ export default function Lab() {
       return next;
     });
   }
+  function cardiganLook(item) {
+    select('Clothing',starter.Clothing[0]);
+    select('Expressions',item);
+    select('Hand Gesture',item);
+  }
   function bareBase(){
     setTab(categories[0]);
     setPack(null);
@@ -259,6 +264,13 @@ export default function Lab() {
             {tab==='Body Colour' && <span aria-hidden="true" className="colour-dot" style={{backgroundColor:'rgb('+palette[item.colour].join(',')+')'}}/>}
             {item.name}{item.preview && <small> · Pending</small>}
           </button>)}</div>
+        {tab==='Clothing' && <>
+          <p>Cardigan · matching face and hands</p>
+          <div className="choices">{starter.Expressions.map(item=>{
+            const active=displayed.Clothing?.id==='CLT008' && displayed.Expressions===item && displayed['Hand Gesture']===item;
+            return <button key={item.id} className={active?'on':''} aria-pressed={active} onClick={()=>cardiganLook(item)}>{item.name}</button>;
+          })}</div>
+        </>}
         {displayed[tab] && !(replacesBody && tab.startsWith('Body ')) && <button className="clear-trait" onClick={()=>setChosen(current=>{
           const next={...current};
           if(current.jacketPacks?.[tab]){
