@@ -64,3 +64,10 @@ export function fitOutfit(image, pose, anchored=false) {
   ctx.putImageData(output,0,0);
   return canvas;
 }
+
+export function resolveArms(base, jacket) {
+  const arms={...base,...jacket?.arms};
+  // Some garments include both gloves, replacing the standalone arm images.
+  if (!arms.frontSrc) arms.shadeFront=false;
+  return arms;
+}

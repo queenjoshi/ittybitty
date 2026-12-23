@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {starter,freeLayers} from '../app/lab/starter.js';
-import {resolveOutfit} from '../app/lab/pose-outfit.mjs';
+import {resolveArms,resolveOutfit} from '../app/lab/pose-outfit.mjs';
 import {apply,fresh,denimId,packs,requiredPacks} from '../app/launch/ledger.mjs';
 import {dressed,encodeLook,decodeLook} from '../app/launch/looks.js';
 import clothing from '../app/lab/clothing.json' with {type:'json'};
@@ -101,5 +101,18 @@ test('Focused and Relaxed keep the reference cardigan through expansion previews
         assert.ok(existsSync('public'+variant.src));
       }
     }
+  }
+});
+
+test('Focused shades only separate front arms, never hands embedded in the cardigan',()=>{
+  const focused=expressions.find(e=>e.id==='EXP005');
+  const cardigan=clothing.find(c=>c.id==='CLT008');
+  for(const pose of ['straight','left','right']){
+    const base=focused.poses[pose];
+    const jacket=resolveOutfit(cardigan.poses,pose,focused);
+    const arms=resolveArms(base,jacket);
+    assert.equal(arms.frontSrc,null);
+    assert.equal(arms.shadeFront,false);
+    assert.equal(resolveArms(base,null).shadeFront,true);
   }
 });

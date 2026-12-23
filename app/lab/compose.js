@@ -14,7 +14,7 @@ import {drawTrait} from './trait-effects';
 import {shadeRearArms} from './expression-artwork';
 import {clipSleevelessOutfit} from './clothing-artwork';
 import {drawContactShadow} from './contact-shadow';
-import {resolveOutfit,fitOutfit} from './pose-outfit.mjs';
+import {resolveArms,resolveOutfit,fitOutfit} from './pose-outfit.mjs';
 function artwork(registry,id,pose) {
   if (!id) return;
   const layer = registry.find(item=>item.id===id)?.poses[pose];
@@ -92,7 +92,7 @@ export async function composeStarterFrame(pose,chosen) {
     : chosen.fullSleeve && gestureJacket(Accessories)
     ? resolveOutfit(clothing.find(c=>c.id===Accessories.id).poses,pose,expression,gesture.id) : null;
   if(chosen.fullSleeve && !jacket?.hasSleeves) throw Error('No matching sleeves');
-  const arms=gestureId ? {...artwork(expressions,gestureId,pose),...jacket?.arms} : null;
+  const arms=gestureId ? resolveArms(artwork(expressions,gestureId,pose),jacket) : null;
   const vest=!jacket && Accessories.fittedLayer
     ? {src:`/itty/clothing/${pose}/${Accessories.fittedLayer}.png`}
     : jacket || artwork(clothing,Accessories.id,pose);
