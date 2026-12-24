@@ -402,3 +402,18 @@ test('Purple Tulle and Ruby Velvet cover the waist at every gesture height',asyn
     }
   }
 });
+
+test('Ruby Velvet has no breaks from the bodice through the front fur trim',async()=>{
+  const {default:sharp}=await import('sharp');
+  for(const pose of ['left','straight','right']){
+    const path='public/itty/clothing/'+pose+'/CLT072';
+    const alpha=await sharp(path+'.png').extractChannel('alpha').raw().toBuffer();
+    for(let x=430;x<690;x++){
+      let ended=false;
+      for(let y=850;y<1220;y++){
+        if(alpha[y*1122+x]<128)ended=true;
+        else if(ended)assert.fail(pose+' detached trim at '+x+', '+y);
+      }
+    }
+  }
+});
