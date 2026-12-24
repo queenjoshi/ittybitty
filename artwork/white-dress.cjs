@@ -2,6 +2,8 @@ const sharp=require('sharp');
 const {canvas:{width,height},poses}=require('./anchors.json');
 const {projectOutfit}=require('../app/lab/pose-outfit.mjs');
 
+const smooth=t=>Math.max(0,Math.min(1,t))**2*(3-2*Math.max(0,Math.min(1,t)));
+
 async function build(name,hem){
   const {data,info}=await sharp('artwork/originals/'+name+'.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});
   if(info.width!==1408 || info.height!==1760)throw Error('Unexpected white dress reference size');
@@ -31,21 +33,26 @@ async function build(name,hem){
   if(name==='white-flare'){
     // The opening moves relative to the barrel on tilts. Carry the inner hem
     // across behind it so the exposed edges always meet the pencil.
+    const original=Buffer.from(data);
     const lining=Buffer.alloc(data.length);
-    for(let y=1300;y<1376;y++)for(let x=528;x<892;x++){
+    for(let y=1300;y<1386;y++)for(let x=528;x<892;x++){
       const p=(y*info.width+x)*4;
       const t=(x-528)/364;
       const end=1366-3*t+18*Math.sin(Math.PI*t);
-      const opacity=Math.min(1,(y-1300)/10,(x-528)/28,(892-x)/28,end-y);
-      if(opacity<=0)continue;
-      const sample=(Math.min(1350,Math.max(y,1340))*info.width+(x<710?533:900))*4;
-      const join=Math.max(0,Math.min(1,(x-535)/34,(883-x)/32));
-      const shade=Math.min(1,Math.max(0,(y-1314)/28));
+      const join=smooth((x-528)/40)*smooth((892-x)/39);
+      const opacity=join*smooth((y-1300)/12)*smooth((end-y)/2);
+      if(!opacity)continue;
+      // Blend neighbouring folds across the opening without repeating one column.
+      const row=Math.max(1338,Math.min(1356,y));
+      const offset=Math.round(10*Math.sin(x/14));
+      const left=(row*info.width+541+offset)*4;
+      const right=(row*info.width+886+offset)*4;
+      const shade=14*(1-smooth((y-1314)/28));
+      const under=data[p+3] ? join*smooth((205-data[p+2])/28) : 0;
       for(let c=0;c<3;c++){
-        const tone=data[sample+c]+(shade-1)*14;
-        lining[p+c]=tone;
-        if((x<572 || x>849) && data[p+3] && data[p+2]<175)
-          data[p+c]=Math.round(data[p+c]*(1-join)+tone*join);
+        const tone=original[left+c]*(1-t)+original[right+c]*t-shade;
+        lining[p+c]=Math.round(tone);
+        data[p+c]=Math.round(data[p+c]*(1-under)+tone*under);
       }
       lining[p+3]=Math.round(255*opacity);
     }
@@ -54,12 +61,47 @@ async function build(name,hem){
   await project(name,data,info);
 }
 
+// Match the neckline to the actual barrel on each tilt. Ease into the
+// original waist below the armholes and keep the sleeve edges antialiased.
+async function fitShoulders(pixels,pose){
+  const body=await sharp('public/itty/'+pose+'.webp').extractChannel('alpha').raw().toBuffer();
+  const reference=pixels.subarray(550*width*4,551*width*4);
+  const start=Math.floor(reference.findIndex((v,i)=>i%4===3 && v>128)/4);
+  const end=Math.floor(reference.findLastIndex((v,i)=>i%4===3 && v>128)/4);
+  const edges=y=>{
+    const barrel=body.subarray(y*width,(y+1)*width);
+    return [barrel.findIndex(a=>a>128),barrel.findLastIndex(a=>a>128)];
+  };
+  const [left,right]=edges(530),[lowerLeft,lowerRight]=edges(630);
+  for(let y=525;y<670;y++){
+    const row=pixels.subarray(y*width*4,(y+1)*width*4);
+    const original=Buffer.from(row);
+    const fit=1-smooth((y-580)/90);
+    const progress=(y-530)/100;
+    const ease=6*smooth((y-535)/35);
+    const l=left-4-ease+(lowerLeft-left)*progress;
+    const r=right+4+ease+(lowerRight-right)*progress;
+
+    const x0=start+fit*(l-start),x1=end+fit*(r-end);
+    for(let x=300;x<825;x++){
+      const sx=start+(x-x0)*(end-start)/(x1-x0);
+      const i=Math.floor(sx)*4,t=sx-Math.floor(sx);
+      const alpha=original[i+3]*(1-t)+original[i+7]*t;
+      row[x*4+3]=Math.round(alpha);
+      if(alpha)for(let c=0;c<3;c++){
+        row[x*4+c]=Math.round((original[i+c]*original[i+3]*(1-t)+original[i+c+4]*original[i+7]*t)/alpha);
+      }
+    }
+  }
+}
+
 async function project(name,data,info){
   const raw={width,height,channels:4};
   const base=await sharp(data,{raw:info}).resize(width+74,height,{fit:'fill'}).extract({left:39,top:0,width,height}).raw().toBuffer();
   for(const pose of Object.keys(poses)){
-    const pixels=pose==='straight'?base:Buffer.alloc(base.length);
-    if(pixels!==base)projectOutfit(base,pixels,width,height,pose,true);
+    const pixels=pose==='straight'?Buffer.from(base):Buffer.alloc(base.length);
+    if(pose!=='straight')projectOutfit(base,pixels,width,height,pose,true);
+    if(name==='white-flare')await fitShoulders(pixels,pose);
     await sharp(pixels,{raw}).png().toFile('public/itty/clothing/'+pose+'/'+name+'.png');
   }
 }

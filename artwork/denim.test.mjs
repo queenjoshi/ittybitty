@@ -434,3 +434,20 @@ test('Midnight Stars does not stretch highlights into horizontal side seams',asy
     }
   }
 });
+
+test('White underdress follows both shoulder edges without detached strips',async()=>{
+  const {default:sharp}=await import('sharp');
+  for(const pose of ['left','straight','right']){
+    const alpha=file=>sharp(file).extractChannel('alpha').raw().toBuffer();
+    const body=await alpha('public/itty/'+pose+'.webp');
+    const front=await alpha('public/itty/clothing/'+pose+'/white-flare.png');
+    for(let y=530;y<600;y++){
+      const row=body.subarray(y*1122,(y+1)*1122);
+      const left=row.findIndex(a=>a>128),right=row.findLastIndex(a=>a>128);
+      const dress=front.subarray(y*1122,(y+1)*1122);
+      assert.ok(!dress.subarray(0,left-11).some(a=>a>128),pose+' left shoulder at '+y);
+      assert.ok(!dress.subarray(right+12).some(a=>a>128),pose+' right shoulder at '+y);
+      if(y>=550)assert.ok(dress[left]>200 && dress[right]>200,pose+' armhole gap at '+y);
+    }
+  }
+});
