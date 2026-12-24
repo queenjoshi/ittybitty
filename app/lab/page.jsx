@@ -4,7 +4,7 @@ import SiteMenu from '../site-menu';
 import {palette} from './body-colour';
 import {WalletButton} from "../wallet";
 import {useEffect, useRef, useState} from 'react';
-import {freeLayers as starter,presetFace} from './starter';
+import {freeLayers as starter,availableClothing,compatibleClothing} from './starter';
 import {composeStarterFrame} from './compose';
 import Workbench from '../launch/workbench';
 import {packFor,packs,isJacketPack,jacketSlots,requiredPacks} from '../launch/ledger.mjs';
@@ -18,7 +18,6 @@ const allCategories = Object.keys(starter);
 const costumes=memeWardrobe.map(costumeTab);
 const packGroup=p=>p.category||'Featured';
 const groups=[...new Set(packs.map(packGroup))];
-const femaleDressLook = (outfit,item) => ['CLT070','CLT071'].includes(outfit.id) || outfit.id==='CLT069' && ['EXP002','EXP004','EXP005','EXP006','EXP021'].includes(item.id);
 const defaults = {female:false};
 const poses = ['left','straight','right'];
 
@@ -65,6 +64,8 @@ export default function Lab() {
   const displayed=dressed(chosen,pack);
   const female=!!displayed.female;
   const categories=allCategories;
+  const clothingOptions=availableClothing(female);
+  const choices=tab==='Clothing'?clothingOptions:starter[tab];
   const [canExportPack,setCanExportPack]=useState(false);
   const required=requiredPacks(pack,chosen);
   const previewOnly=required.length>0 && canExportPack!==required.join('|');
@@ -105,7 +106,7 @@ export default function Lab() {
     setChosen(current=>{
       const next={...current,female};
       if(!female)delete next['Female Hair'];
-      return next;
+      return compatibleClothing(next);
     });
   }
   useEffect(()=>{
@@ -122,7 +123,9 @@ export default function Lab() {
     if(finish) initial['Body Finish']=finish;
     else if(colour) initial['Body Colour']=colour;
     if(expression && !colour) setTab('Expressions');
-    const clothing=starter.Clothing.find(c=>params.get('clothing')===c.id || params.get('pack')==='Clothing-'+c.id);
+    const hair=starter['Female Hair'].find(item=>item.id===params.get('hair'));
+    if(hair)initial.female=true;
+    const clothing=availableClothing(initial.female).find(c=>params.get('clothing')===c.id || params.get('pack')==='Clothing-'+c.id);
     if(clothing){
       initial.Clothing=clothing;
       if(clothing.defaultGesture && !params.has('gesture'))applyDressGesture(initial,clothing);
@@ -133,9 +136,7 @@ export default function Lab() {
       initial.Headwear=hat;
       setTab('Headwear');
     }
-    const hair=starter['Female Hair'].find(item=>item.id===params.get('hair'));
     if(hair){
-      initial.female=true;
       initial['Female Hair']=hair;
       setTab('Female Hair');
     }
@@ -181,6 +182,7 @@ export default function Lab() {
       if(category==='Clothing' && jacketSlots.includes(expansion?.category)){
         next.jacketPacks={...current.jacketPacks,[expansion.category]:pack};
       }
+      if(category==='Clothing' && item?.femaleOnly)next.female=true;
       if(category==='Clothing' && item?.defaultGesture)applyDressGesture(next,item);
       if(!item)delete next[category];
       if(category==='Body Colour') delete next['Body Finish'];
@@ -189,12 +191,6 @@ export default function Lab() {
       }
       return next;
     });
-  }
-  function matchingLook(outfit,item) {
-    if(femaleDressLook(outfit,item))changeGender(true);
-    select('Clothing',outfit);
-    select('Expressions',presetFace(outfit,item));
-    select('Hand Gesture',item);
   }
   function bareBase(){
     setTab(categories[0]);
@@ -243,7 +239,7 @@ export default function Lab() {
           <a href="/expansions">View pack store</a>
         </div>:<>
           <div className="mobile-traits"><select aria-label="Regular Packs" value={tab} onChange={e=>setTab(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select><button onClick={bareBase}>Bare base</button></div>
-          <nav aria-label="Regular Packs">{categories.map(c=><button key={c} className={tab===c?'on':''} aria-pressed={tab===c} onClick={()=>setTab(c)}>{c}<span>{starter[c].length}</span></button>)}
+          <nav aria-label="Regular Packs">{categories.map(c=><button key={c} className={tab===c?'on':''} aria-pressed={tab===c} onClick={()=>setTab(c)}>{c}<span>{c==='Clothing'?clothingOptions.length:starter[c].length}</span></button>)}
             <button onClick={bareBase}>Bare base</button>
           </nav>
         </>}
@@ -295,21 +291,12 @@ export default function Lab() {
         </>:<><small>Customise</small><h2>{tab}</h2>
         {tab==='Expressions' && <p>Choose a face here. Pick the arms separately under Hand Gesture.</p>}
         {tab==='Hand Gesture' && <p>Change the arms and hands while keeping the face.</p>}
-        <div className="choices" data-category={tab}>{starter[tab].map(item=>
+        <div className="choices" data-category={tab}>{choices.map(item=>
           <button key={item.name} disabled={!!item.preview} className={!(replacesBody && tab.startsWith("Body ")) && displayed[tab]===item?'on':''} aria-pressed={!(replacesBody && tab.startsWith("Body ")) && displayed[tab]===item} onClick={()=>select(tab,item)}>
             {item.swatch && <span aria-hidden="true" className="colour-dot" style={{backgroundColor:item.swatch}}/>}
             {tab==='Body Colour' && <span aria-hidden="true" className="colour-dot" style={{backgroundColor:'rgb('+palette[item.colour].join(',')+')'}}/>}
             {item.name}{item.preview && <small> · Pending</small>}
           </button>)}</div>
-        {tab==='Clothing' && starter.Clothing.map(outfit=>
-          <div key={outfit.id}>
-            <p>{outfit.name} · matching face and hands</p>
-            <div className="choices">{starter.Expressions.filter(item=>!outfit.presets || outfit.presets.includes(item.id)).map(item=>{
-              const femalePreset=femaleDressLook(outfit,item);
-              const active=(!femalePreset || female) && displayed.Clothing===outfit && displayed.Expressions===presetFace(outfit,item) && displayed['Hand Gesture']===item;
-              return <button key={item.id} className={active?'on':''} aria-pressed={active} onClick={()=>matchingLook(outfit,item)}>{item.name}{femalePreset && ' (Female)'}</button>;
-            })}</div>
-          </div>)}
         {displayed[tab] && !(replacesBody && tab.startsWith('Body ')) && <button className="clear-trait" onClick={()=>setChosen(current=>{
           const next={...current};
           if(current.jacketPacks?.[tab]){

@@ -111,7 +111,7 @@ export async function composeStarterFrame(pose,chosen) {
       : artwork(expressions,Mouths?.mouthLayer,pose)?.src),
     load(female && femalePath(chosen['Female Brows'])),
     hairPart('back'),hairPart('front'),
-    load(['CLT070','CLT071'].includes(Accessories.id) && clothingPath(Accessories.id+'-back')),
+    load(dress==='white-flare' ? clothingPath('white-flare-back') : ['CLT070','CLT071'].includes(Accessories.id) && clothingPath(Accessories.id+'-back')),
   ]);
   const face=tintLabIrises(rawFace, Eyes || Expressions?.id==='EXP009' ? null : tint);
   const eyeLayer=tintLabIrises(rawEyes,tint);

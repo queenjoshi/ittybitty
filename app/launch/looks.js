@@ -1,7 +1,8 @@
 import {applySamurai} from '../lab/samurai.mjs';
-import {femaleFace,freeLayers,starter,supportsSleeves,withCoat} from '../lab/starter.js';
+import {compatibleClothing,femaleFace,freeLayers,starter,supportsSleeves,withCoat} from '../lab/starter.js';
 import {packFor,isJacketPack,requiredPacks} from './ledger.mjs';
 export function encodeLook(pose,chosen,bg,pack){
+  chosen=compatibleClothing(chosen);
   const traits={};
   for(const [category,items] of Object.entries(freeLayers)){
     if(items.includes(chosen[category]))traits[category]=chosen[category].name;
@@ -19,7 +20,7 @@ export function decodeFreeLook(look){
   }
   if((isJacketPack(look?.pack) || chosen.Clothing) && look.denimPacks)chosen.jacketPacks={...look.denimPacks};
   if(!look?.version && chosen.Expressions) chosen['Hand Gesture']=chosen.Expressions;
-  return chosen;
+  return compatibleClothing(chosen);
 }
 export function decodeLook(look){
   if(look?.version===2) return decodeFreeLook(look);
@@ -35,6 +36,7 @@ export function decodeLook(look){
   return {...legacy,'Hand Gesture':legacy.Expressions};
 }
 export function dressed(chosen,pack){
+  chosen=compatibleClothing(chosen);
   const item=packFor(pack);
   if(freeLayers.Clothing.includes(chosen.Clothing)){
     chosen={...chosen};
@@ -82,5 +84,5 @@ export function dressed(chosen,pack){
       next['Hand Gesture']=freeLayers['Hand Gesture'][1];
     }
   }
-  return freeLayers.Clothing.includes(next.Clothing) ? withCoat(next) : next;
+  return freeLayers.Clothing.includes(next.Clothing) ? withCoat(next) : compatibleClothing(next);
 }

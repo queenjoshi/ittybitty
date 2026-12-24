@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {defaultDress,starter,freeLayers,presetFace} from '../app/lab/starter.js';
+import {defaultDress,starter,freeLayers,availableClothing} from '../app/lab/starter.js';
 import {resolveArms,resolveOutfit} from '../app/lab/pose-outfit.mjs';
 import {apply,fresh,denimId,packs,requiredPacks} from '../app/launch/ledger.mjs';
 import {dressed,encodeLook,decodeLook} from '../app/launch/looks.js';
@@ -122,7 +122,7 @@ test('Pink Floral Sundress keeps independent gestures and pose artwork after sav
   for(const pose of ['straight','left','right']){
     assert.ok(existsSync('public/itty/clothing/'+pose+'/'+dress.fittedLayer+'.png'));
     for(const gesture of starter.Expressions){
-      const chosen={...select(freeLayers.Expressions[0],gesture),Clothing:dress};
+      const chosen={...select(freeLayers.Expressions[0],gesture),female:true,Clothing:dress};
       const look=encodeLook(pose,chosen,'#fff',null);
       const result=dressed(decodeLook(look),null);
       assert.equal(result.Clothing,dress);
@@ -136,7 +136,7 @@ for(const id of ['jester-gold','royal-blue'])test(id+' survives saving with each
   const hat=freeLayers.Headwear.find(item=>item.id===id);
   assert.ok(existsSync('public/itty/headwear/ref-'+hat.id+'.png'));
   for(const pose of ['straight','left','right'])for(const Clothing of [undefined,...freeLayers.Clothing]){
-    const chosen={Headwear:hat,Clothing,Expressions:freeLayers.Expressions[0]};
+    const chosen={female:!!Clothing?.femaleOnly,Headwear:hat,Clothing,Expressions:freeLayers.Expressions[0]};
     const look=encodeLook(pose,chosen,'#fff',null);
     assert.deepEqual(requiredPacks(null,chosen),[]);
     const result=dressed(decodeLook(look),null);
@@ -190,8 +190,7 @@ test('Purple Tulle Dress preserves Chill, Hype, Fierce, Glitch, Focused, Relaxed
     assert.deepEqual([image.width,image.height,image.hasAlpha],[1122,1402,true]);
     for(const id of dress.presets){
       const hand=freeLayers['Hand Gesture'].find(e=>e.id===id);
-      const face=presetFace(dress,hand);
-      assert.equal(face.id,['EXP003','EXP004','EXP005','EXP021'].includes(id)?'EXP002':id);
+      const face=hand;
       const saved=encodeLook(pose,{...select(face,hand),female:true,Clothing:dress},'#fff',null);
       const result=dressed(decodeLook(saved),null);
       assert.equal(result.Clothing,dress);
@@ -258,13 +257,62 @@ test('Midnight Stars keeps all seven expressions and gestures in each direction'
       assert.deepEqual([image.width,image.height,image.hasAlpha],[1122,1402,true]);
     }
     for(const hand of freeLayers['Hand Gesture']){
-      assert.equal(presetFace(dress,hand),hand);
       const chosen={...select(hand,hand),female:true,Clothing:dress};
       const result=dressed(decodeLook(encodeLook(pose,chosen,'#fff',null)),null);
       assert.equal(result.Clothing,dress);
       assert.equal(result.Expressions,hand);
       assert.equal(result['Hand Gesture'],hand);
       assert.deepEqual(requiredPacks(null,chosen),[]);
+    }
+  }
+});
+
+test('Midnight Stars covers the waist and has no strips below the train',async()=>{
+  const {default:sharp}=await import('sharp');
+  for(const pose of ['left','straight','right']){
+    const path='public/itty/clothing/'+pose+'/CLT071';
+    const [body,front,train]=await Promise.all(['public/itty/'+pose+'.webp',path+'.png',path+'-back.png']
+      .map(file=>sharp(file).ensureAlpha().extractChannel('alpha').raw().toBuffer()));
+    for(let i=610*1122;i<840*1122;i++){
+      if(body[i]>200 && front[i]<250)assert.fail(pose+' waist gap at '+i%1122+', '+Math.floor(i/1122));
+    }
+    assert.ok(train.subarray(1290*1122,1318*1122).some(a=>a>100),pose+' missing train');
+    assert.ok(!train.subarray(1320*1122).some(a=>a>10),pose+' stray train pixels');
+  }
+});
+
+test('only Female Itty can select, restore or render dresses',()=>{
+  assert.deepEqual(availableClothing(false).map(c=>c.name),['Cardigan']);
+  assert.deepEqual(availableClothing(true),freeLayers.Clothing);
+  for(const Clothing of freeLayers.Clothing.slice(1)){
+    const male={female:false,Clothing,Expressions:freeLayers.Expressions[1]};
+    assert.equal(dressed(male,null).Clothing,undefined);
+    assert.equal(encodeLook('straight',male,'#fff',null).traits.Clothing,undefined);
+    const saved=encodeLook('straight',{...male,female:true},'#fff',null);
+    assert.equal(decodeLook({...saved,female:false}).Clothing,undefined);
+    assert.equal(decodeLook(saved).Clothing,Clothing);
+  }
+});
+
+test('white base outfits cover the barrel with every gesture and direction',async()=>{
+  const {default:sharp}=await import('sharp');
+  const alpha=file=>sharp(file).ensureAlpha().extractChannel('alpha').raw().toBuffer();
+  for(const pose of ['left','straight','right']){
+    const body=await alpha('public/itty/'+pose+'.webp');
+    const path='public/itty/clothing/'+pose+'/';
+    const lining=await alpha(path+'white-flare-back.png');
+    for(const female of [false,true]){
+      const name=female?'white-flare':'white-dress';
+      for(const gesture of freeLayers['Hand Gesture']){
+        assert.equal(defaultDress(dressed({female,'Hand Gesture':gesture},null)),name);
+      }
+      const front=await alpha(path+name+'.png');
+      for(let i=601*1122;i<1040*1122;i++){
+        if(body[i]>200 && front[i]<245)assert.fail(name+' gap in '+pose+' at '+i);
+      }
+    }
+    for(let y=1056;y<1080;y++){
+      assert.ok(lining[y*1122+561]>245,pose+' missing inner hem at '+y);
     }
   }
 });

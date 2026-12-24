@@ -92,6 +92,7 @@ export const starter = {
 };
 
 export function withCoat(chosen) {
+  chosen=compatibleClothing(chosen);
   const outfit=chosen.Clothing ?? chosen.Accessories;
   if(outfit?.fittedLayer){
     return {...chosen,fullSleeve:false,'Hand Gesture':chosen['Hand Gesture'] ?? chosen.Expressions ?? starter.Expressions[0]};
@@ -121,15 +122,20 @@ export const freeLayers={
   'Hand Gesture':freeExpressions,
   'Female Hair':[{id:'auburn-waves',name:'Auburn Waves'},{id:'copper-waves',name:'Copper Waves'},{id:'caramel-bob',name:'Caramel Bob'}],
   Headwear:[{id:'jester-gold',name:'Jester Hat'},{id:'royal-blue',name:'Royal Blue Cap'}],
-  Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT069',name:'Pink Floral Sundress',fittedLayer:'CLT069',defaultGesture:'EXP003'},
-    {id:'CLT070',name:'Purple Tulle Dress',fittedLayer:'CLT070',defaultGesture:'EXP001',presets:['EXP001','EXP002','EXP003','EXP004','EXP005','EXP006','EXP021'],presetFaces:{EXP003:'EXP002',EXP004:'EXP002',EXP005:'EXP002',EXP021:'EXP002'}},    {id:'CLT071',name:'Midnight Stars Dress',fittedLayer:'CLT071',defaultGesture:'EXP021'}],
+  Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT069',name:'Pink Floral Sundress',femaleOnly:true,fittedLayer:'CLT069',defaultGesture:'EXP003'},
+    {id:'CLT070',name:'Purple Tulle Dress',femaleOnly:true,fittedLayer:'CLT070',defaultGesture:'EXP001',presets:['EXP001','EXP002','EXP003','EXP004','EXP005','EXP006','EXP021']},
+    {id:'CLT071',name:'Midnight Stars Dress',femaleOnly:true,fittedLayer:'CLT071',defaultGesture:'EXP021'}],
   Mouths:starter.Mouths,
 };
 
-// The purple dress reference pairs Fierce, Glitch, Focused and Grin gestures with the Hype smile.
-export function presetFace(outfit,hand){
-  const id=outfit.presetFaces?.[hand.id];
-  return id ? freeLayers.Expressions.find(face=>face.id===id) : hand;
+export function availableClothing(female) {
+  return freeLayers.Clothing.filter(item=>female || !item.femaleOnly);
+}
+
+export function compatibleClothing(chosen) {
+  if(chosen.female || !chosen.Clothing?.femaleOnly)return chosen;
+  const {Clothing,jacketPacks,...rest}=chosen;
+  return rest;
 }
 
 export function defaultDress(chosen) {
