@@ -12,8 +12,8 @@ async function build(){
     let opacity=1;
     const outside=x<510 || x>805;
     const yellow=g-b>53 && b<148;
-    if((y<713 && (x<525 || x>790)) || (y>1226 && (x<530 || x>795) && b>225) || y<615 || y>1235 || x<315 || x>1003 || (y<780 && outside)
-      || (y<685 && Math.abs(Math.abs(x-657)-(129-(y-615)*.25))>6)
+    if((y<713 && (x<525 || x>790)) || (y>1226 && (x<530 || x>795) && b>225) || y<686 || y>1235 || x<315 || x>1003 || (y<780 && outside)
+      || (y<698 && (x<553 || x>756))
       || (y<722 && yellow) || (y>1125 && x>=526 && x<=800 && yellow))opacity=0;
     else if(outside || (y<855 && (x<529 || x>787)) || (y>1140 && (x<400 || x>920))){
       opacity*=Math.min(1,Math.max(0,(250-Math.min(r,g,b))/19));

@@ -17,7 +17,7 @@ const allCategories = Object.keys(starter);
 const costumes=memeWardrobe.map(costumeTab);
 const packGroup=p=>p.category||'Featured';
 const groups=[...new Set(packs.map(packGroup))];
-const femaleDressLook = (outfit,item) => outfit.id==='CLT069' && ['EXP002','EXP004','EXP005','EXP006','EXP021'].includes(item.id);
+const femaleDressLook = (outfit,item) => outfit.id==='CLT070' || outfit.id==='CLT069' && ['EXP002','EXP004','EXP005','EXP006','EXP021'].includes(item.id);
 const defaults = {female:false};
 const poses = ['left','straight','right'];
 
@@ -103,7 +103,6 @@ export default function Lab() {
     if((female && expansion?.category==='Clothing' && !isJacketPack(pack)) || ['Eyes','Female Eyes','Female Brows'].includes(expansion?.category)) setPack(null);
     setChosen(current=>{
       const next={...current,female};
-      if(!female)delete next['Female Hair'];
 
       return next;
     });
@@ -133,12 +132,6 @@ export default function Lab() {
       initial.Headwear=hat;
       setTab('Headwear');
     }
-    const hair=starter['Female Hair'].find(item=>item.id===params.get('hair'));
-    if(hair){
-      initial.female=true;
-      initial['Female Hair']=hair;
-      setTab('Female Hair');
-    }
     setChosen(initial);
   },[]);
   const busy=ready?.pack!==pack || ready?.pose!==pose || ready?.chosen!==chosen;
@@ -159,7 +152,8 @@ export default function Lab() {
 
   function applyDressGesture(next,item){
     const current=(next['Hand Gesture'] ?? next.Expressions)?.id;
-    const id=starter['Hand Gesture'].some(hand=>hand.id===current) ? current : item.defaultGesture;
+    const supported=item.presets?.includes(current) ?? starter['Hand Gesture'].some(hand=>hand.id===current);
+    const id=supported ? current : item.defaultGesture;
     next['Hand Gesture']=starter['Hand Gesture'].find(hand=>hand.id===id);
     next.Expressions ??= next['Hand Gesture'];
     next.jacketPacks={...next.jacketPacks};
@@ -172,7 +166,6 @@ export default function Lab() {
     if((!samurai && expansion?.category==='Memes' && ['Expressions','Hand Gesture'].includes(category)) || (replacesBody && category.startsWith('Body ')) || expansion?.category===category) setPack(null);
     setChosen(current=>{
       const next={...current,[category]:item};
-      if(category==='Female Hair' && item)next.female=true;
       if(current.jacketPacks?.[category]){
         next.jacketPacks={...current.jacketPacks};
         delete next.jacketPacks[category];
@@ -291,10 +284,10 @@ export default function Lab() {
             {tab==='Body Colour' && <span aria-hidden="true" className="colour-dot" style={{backgroundColor:'rgb('+palette[item.colour].join(',')+')'}}/>}
             {item.name}{item.preview && <small> · Pending</small>}
           </button>)}</div>
-        {tab==='Clothing' && starter.Clothing.filter(outfit=>outfit.id==='CLT008' || outfit.id==='CLT069').map(outfit=>
+        {tab==='Clothing' && starter.Clothing.map(outfit=>
           <div key={outfit.id}>
             <p>{outfit.name} · matching face and hands</p>
-            <div className="choices">{starter.Expressions.map(item=>{
+            <div className="choices">{starter.Expressions.filter(item=>!outfit.presets || outfit.presets.includes(item.id)).map(item=>{
               const femalePreset=femaleDressLook(outfit,item);
               const active=(!femalePreset || female) && displayed.Clothing===outfit && displayed.Expressions===item && displayed['Hand Gesture']===item;
               return <button key={item.id} className={active?'on':''} aria-pressed={active} onClick={()=>matchingLook(outfit,item)}>{item.name}{femalePreset && ' (Female)'}</button>;

@@ -19,9 +19,9 @@ function select(face,hand){
   return chosen;
 }
 
-test('Denim is paid while Cardigan and Pink Floral Sundress are free',()=>{
+test('Denim is paid while Cardigan and both dresses are free',()=>{
   assert.deepEqual(packs.filter(p=>['Clothing','Accessories'].includes(p.category)).map(p=>p.id),[denimId]);
-  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT069']);
+  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT069','CLT070']);
 });
 
 for(const pack of [denimId,null]){
@@ -145,18 +145,17 @@ for(const id of ['jester-gold','royal-blue'])test(id+' survives saving with each
   }
 });
 
-test('female hairstyles save independently of pose, clothing and hats',()=>{
-  for(const hair of freeLayers['Female Hair']){
-    assert.ok(existsSync('public/itty/hair/straight/'+hair.id+'.png'));
-    for(const pose of ['left','straight','right']){
-      const chosen={female:true,'Female Hair':hair,Headwear:freeLayers.Headwear[0],Clothing:freeLayers.Clothing[1]};
-      const look=encodeLook(pose,chosen,'#fff',null);
-      const result=dressed(decodeLook(look),null);
-      assert.equal(result['Female Hair'],hair);
-      assert.equal(result.Headwear,chosen.Headwear);
-      assert.equal(result.Clothing,chosen.Clothing);
-      assert.deepEqual(requiredPacks(null,chosen),[]);
-    }
+test('saved looks ignore retired hair while retaining female faces and hats',()=>{
+  assert.ok(!('Female Hair' in freeLayers));
+  for(const hat of freeLayers.Headwear){
+    const face=freeLayers.Expressions[0];
+    const look=encodeLook('straight',{female:true,Headwear:hat,Expressions:face},'#fff',null);
+    look.traits['Female Hair']='Chestnut Bob';
+    const result=dressed(decodeLook(look),null);
+    assert.equal(result['Female Hair'],undefined);
+    assert.equal(result.female,true);
+    assert.equal(result.Expressions,face);
+    assert.equal(result.Headwear,hat);
   }
 });
 
@@ -170,5 +169,32 @@ for(const id of ['EXP002','EXP004','EXP005','EXP006','EXP021'])test('Female sund
     assert.equal(result.Expressions,gesture);
     assert.equal(result['Hand Gesture'],gesture);
     assert.equal(result.Clothing,dress);
+  }
+});
+
+test('strapless sundress leaves shoulders clear in all poses',async()=>{
+  const {default:sharp}=await import('sharp');
+  for(const pose of ['left','straight','right']){
+    const alpha=await sharp('public/itty/clothing/'+pose+'/CLT069.png').extractChannel('alpha').raw().toBuffer();
+    assert.ok(!alpha.subarray(0,1122*580).some(Boolean),pose);
+    assert.ok(alpha[740*1122+561]>240,pose);
+  }
+});
+
+test('Purple Tulle Dress preserves Chill and Relaxed in every direction',async()=>{
+  const {default:sharp}=await import('sharp');
+  const dress=freeLayers.Clothing.find(item=>item.id==='CLT070');
+  assert.deepEqual(dress.presets,['EXP001','EXP006']);
+  for(const pose of ['left','straight','right']){
+    const image=await sharp('public/itty/clothing/'+pose+'/'+dress.fittedLayer+'.png').metadata();
+    assert.deepEqual([image.width,image.height,image.hasAlpha],[1122,1402,true]);
+    for(const id of dress.presets){
+      const face=freeLayers.Expressions.find(e=>e.id===id);
+      const saved=encodeLook(pose,{...select(face,face),female:true,Clothing:dress},'#fff',null);
+      const result=dressed(decodeLook(saved),null);
+      assert.equal(result.Clothing,dress);
+      assert.equal(result.Expressions,face);
+      assert.equal(result['Hand Gesture'],face);
+    }
   }
 });
