@@ -124,7 +124,8 @@ export const freeLayers={
   Headwear:[{id:'jester-gold',name:'Jester Hat'},{id:'royal-blue',name:'Royal Blue Cap'}],
   Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT069',name:'Pink Floral Sundress',femaleOnly:true,fittedLayer:'CLT069',defaultGesture:'EXP003'},
     {id:'CLT070',name:'Purple Tulle Dress',femaleOnly:true,fittedLayer:'CLT070',defaultGesture:'EXP001',presets:['EXP001','EXP002','EXP003','EXP004','EXP005','EXP006','EXP021']},
-    {id:'CLT071',name:'Midnight Stars Dress',femaleOnly:true,fittedLayer:'CLT071',defaultGesture:'EXP021'}],
+    {id:'CLT071',name:'Midnight Stars Dress',femaleOnly:true,fittedLayer:'CLT071',defaultGesture:'EXP021'},
+    {id:'CLT072',name:'Ruby Velvet Dress',femaleOnly:true,fittedLayer:'CLT072',defaultGesture:'EXP021'}],
   Mouths:starter.Mouths,
 };
 

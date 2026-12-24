@@ -19,9 +19,9 @@ function select(face,hand){
   return chosen;
 }
 
-test('Denim is paid while Cardigan and both dresses are free',()=>{
+test('Denim is paid while Cardigan and dresses are free',()=>{
   assert.deepEqual(packs.filter(p=>['Clothing','Accessories'].includes(p.category)).map(p=>p.id),[denimId]);
-  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT069','CLT070','CLT071']);
+  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT069','CLT070','CLT071','CLT072']);
 });
 
 for(const pack of [denimId,null]){
@@ -367,5 +367,38 @@ test('Pink Floral Sundress has continuous lace, waist coverage and a separate re
     assert.ok(!back.subarray(0,900*1122).some(Boolean));
     assert.ok(!front.subarray(1075*1122).some(Boolean));
     assert.ok(!back.subarray(1075*1122).some(Boolean));
+  }
+});
+
+test('Ruby Velvet preserves every female expression and gesture independently',()=>{
+  const ruby=freeLayers.Clothing.find(o=>o.id==='CLT072');
+  assert.equal(ruby.femaleOnly,true);
+  for(const pose of ['left','straight','right']){
+    for(const face of freeLayers.Expressions)for(const hand of freeLayers['Hand Gesture']){
+      const chosen={female:true,Clothing:ruby,Expressions:face,'Hand Gesture':hand};
+      const result=dressed(decodeLook(encodeLook(pose,chosen,'#fff',null)),null);
+      assert.equal(result.Clothing,ruby);
+      assert.equal(result.Expressions,face);
+      assert.equal(result['Hand Gesture'],hand);
+      assert.deepEqual(requiredPacks(null,chosen),[]);
+    }
+  }
+});
+
+test('Purple Tulle and Ruby Velvet cover the waist at every gesture height',async()=>{
+  const {default:sharp}=await import('sharp');
+  const alpha=file=>sharp(file).ensureAlpha().extractChannel('alpha').raw().toBuffer();
+  for(const pose of ['left','straight','right']){
+    const body=await alpha('public/itty/'+pose+'.webp');
+    for(const [id,start,lifts] of [['CLT070',650,[0,42,44]],['CLT072',608,[0]]]){
+      const path='public/itty/clothing/'+pose+'/'+id;
+      const front=await alpha(path+'.png');
+      assert.equal(front.length,1122*1402);
+      assert.equal((await alpha(path+'-back.png')).length,front.length);
+      for(const lift of lifts)for(let y=start;y<800;y++)for(let x=300;x<825;x++){
+        const i=y*1122+x;
+        if(body[i-lift*1122]>180 && front[i]<235)assert.fail(id+' '+pose+' gap at '+x+', '+y);
+      }
+    }
   }
 });
