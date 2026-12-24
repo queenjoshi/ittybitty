@@ -19,7 +19,8 @@ async function build() {
     const raised=y<441 && (x<415 || x>678);
     const glove=raised && r>=b-8 && b>65 && Math.abs(r-g)<54;
     const wrist=raised && y>=410 && yellow;
-    if(y<409 && !glove) continue;
+    // Include the narrow cuff rims and wrist shadows on both sides.
+    if(y<409 && !glove && x>408 && x<684)continue;
     source.copy(glove || wrist ? layers.front : layers.jacket,j,i,i+4);
   }
   for(const [name,data] of Object.entries(layers))

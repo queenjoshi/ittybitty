@@ -22,6 +22,15 @@ async function build() {
     }
     source.copy(glove || wrist ? layers.front : layers.jacket,j,i,i+4);
   }
+  // Carry the shaded side seam to the barrel below the raised elbow.
+  for(let y=626;y<695;y++){
+    let x=470;
+    while(x>443 && layers.jacket[4*(y*width+x-1)+3]>235)x--;
+    for(let col=x-1;col>=Math.round(450-4*Math.cos((y-650)/15)+Math.max(0,y-672)*.4);col--){
+      const p=4*(y*width+col),q=4*(y*width+2*x-col);
+      layers.jacket.copy(layers.jacket,p,q,q+4);
+    }
+  }
   for(const [name,data] of Object.entries(layers))
     await sharp(data,{raw:{width,height,channels:4}}).png().toFile('public/itty/clothing/straight/CLT004-EXP020-'+name+'.png');
 }

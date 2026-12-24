@@ -115,10 +115,35 @@ async function clean(id,variant){
   }
   return changes;
 }
+// Projecting masks separately can expose the barrel at a shared subpixel
+// edge. Carry denim one pixel under the glove, never past its silhouette.
+async function overlapCuffs(variant,id){
+  const arms=variant.arms ?? require('../app/lab/expressions.json').find(e=>e.id===id).poses.straight;
+  if(!arms.frontSrc)return;
+  const [{data,src},{data:front}]=await Promise.all([variant.src,arms.frontSrc].map(read));
+  const jacket=Buffer.from(data);
+  const neighbours=[...steps,width-1,width+1,-width-1,-width+1];
+  let changed=false;
+  for(let i=4*width;i<data.length-4*width;i+=4){
+    if(front[i+3]<230 || jacket[i+3]===255)continue;
+    // Shared bare-hand layers are outside the garment cleanup mask. Avoid
+    // extending the very tips of exposed cuffs beyond their supported edge.
+    if(!variant.arms && neighbours.filter(d=>jacket[i+4*d+3]>230 && front[i+4*d+3]<16).length<3)continue;
+    const d=neighbours.find(d=>jacket[i+4*d+3]>230 && front[i+4*d+3]<16);
+    if(d===undefined)continue;
+    jacket.copy(data,i,i+4*d,i+4*d+3);
+    data[i+3]=255;
+    changed=true;
+  }
+  if(changed && !check)await sharp(data,{raw:{width,height,channels:4}}).png().toFile('public'+src);
+  return changed;
+}
+
 async function main(){
   let count=0,changes=0;
   for(const c of require('../app/lab/clothing.json')){
     if(!['CLT004','CLT008'].includes(c.id))continue;
+    if(process.argv.includes('--denim') && c.id!=='CLT004')continue;
     for(const [id,v] of Object.entries(c.poses.straight.byExpression)){
       // Filling a pinhole may expose another interior edge on the next pass.
       for(let pass=0;pass<8;pass++){
@@ -127,6 +152,7 @@ async function main(){
         if(check || !delta)break;
         if(pass===7)throw Error("Unstable garment mask "+v.src);
       }
+      if(c.id==='CLT004' && await overlapCuffs(v,id))changes++;
       count++;
     }
   }

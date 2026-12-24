@@ -21,7 +21,10 @@ async function build() {
       if(y>839 && r>b+55 && g>b+30) continue;
       if(y<552 && x>470 && x<595) continue;
     }
-    const interior = x>=426 && x<=673 && y>=558 && y<=835;
+    // The inside elbow is black denim against black. Preserve the fold up to
+    // the curved opening instead of keying its shadow as background.
+    const sleeve=x>=675 && x<=782 && y>551+(x-676)*.7 && y<631+(x-676)*.36;
+    const interior = sleeve || (x>=426 && x<=673 && y>=558 && y<=835);
     const alpha=interior ? 255 : Math.min(255,Math.max(0,(Math.max(r,g,b)-12)*9));
     if(!alpha) continue;
     const target=front?layers.front:layers.jacket;

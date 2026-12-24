@@ -474,3 +474,32 @@ test('Cardigan knit covers the barrel and keeps Grin sleeves intact on every til
     }
   }
 });
+
+test('Denim and foreground hands cover the barrel after projection for every gesture',async()=>{
+  const {default:sharp}=await import('sharp');
+  const poses=clothing.find(c=>c.id==='CLT004').poses;
+  for(const pose of ['left','straight','right']){
+    const body=await sharp('public/itty/'+pose+'.webp').extractChannel('alpha').raw().toBuffer();
+    for(const hand of starter.Expressions){
+      const base=expressions.find(e=>e.id===(hand.baseExpression??hand.id));
+      const jacket=resolveOutfit(poses,pose,base,hand.id);
+      const arms=resolveArms(base.poses[pose],jacket);
+      const load=async path=>{
+        const pixels=await sharp('public'+path).ensureAlpha().raw().toBuffer();
+        if(!jacket.fitToPose)return pixels;
+        const projected=Buffer.alloc(pixels.length);
+        projectOutfit(pixels,projected,1122,1402,pose);
+        return projected;
+      };
+      const fabric=await load(jacket.src);
+      const front=arms.frontSrc && await load(arms.frontSrc);
+      for(let y=650;y<790;y++)for(let x=380;x<740;x++){
+        const i=y*1122+x;
+        if(body[i]<=200)continue;
+        const a=4*i+3;
+        const exposed=(255-fabric[a])*(255-(front?.[a]??0))/255;
+        if(exposed>15)assert.fail(hand.id+' '+pose+' denim seam at '+x+', '+y);
+      }
+    }
+  }
+});
