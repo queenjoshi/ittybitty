@@ -127,6 +127,6 @@ export const freeLayers={
     {id:'fringe-bob',name:'Bob with Bangs'},
   ],
   Headwear:[{id:'jester-gold',name:'Jester Hat'},{id:'royal-blue',name:'Royal Blue Cap'}],
-  Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT064',name:'Black Quilted Vest',fittedLayer:'CLT064'},{id:'CLT069',name:'Pink Floral Sundress',fittedLayer:'CLT069',defaultGesture:'EXP003'}],
+  Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT069',name:'Pink Floral Sundress',fittedLayer:'CLT069',defaultGesture:'EXP003'}],
   Mouths:starter.Mouths,
 };

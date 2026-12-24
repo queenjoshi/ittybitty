@@ -19,9 +19,9 @@ function select(face,hand){
   return chosen;
 }
 
-test('Denim is paid and Cardigan and fitted garments are free',()=>{
+test('Denim is paid while Cardigan and Pink Floral Sundress are free',()=>{
   assert.deepEqual(packs.filter(p=>['Clothing','Accessories'].includes(p.category)).map(p=>p.id),[denimId]);
-  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT064','CLT069']);
+  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT069']);
 });
 
 for(const pack of [denimId,null]){
@@ -117,15 +117,15 @@ test('Focused shades only separate front arms, never hands embedded in the cardi
   }
 });
 
-for(const id of ['CLT064','CLT069'])test(id+' keeps independent gestures and pose artwork after save',()=>{
-  const vest=freeLayers.Clothing.find(c=>c.id===id);
+test('Pink Floral Sundress keeps independent gestures and pose artwork after save',()=>{
+  const dress=freeLayers.Clothing.find(c=>c.id==='CLT069');
   for(const pose of ['straight','left','right']){
-    assert.ok(existsSync('public/itty/clothing/'+pose+'/'+vest.fittedLayer+'.png'));
+    assert.ok(existsSync('public/itty/clothing/'+pose+'/'+dress.fittedLayer+'.png'));
     for(const gesture of starter.Expressions){
-      const chosen={...select(freeLayers.Expressions[0],gesture),Clothing:vest};
+      const chosen={...select(freeLayers.Expressions[0],gesture),Clothing:dress};
       const look=encodeLook(pose,chosen,'#fff',null);
       const result=dressed(decodeLook(look),null);
-      assert.equal(result.Clothing,vest);
+      assert.equal(result.Clothing,dress);
       assert.equal(result.fullSleeve,false);
       assert.equal(result['Hand Gesture'],gesture);
     }
