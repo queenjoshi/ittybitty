@@ -7,6 +7,7 @@ async function build(){
   const {data,info}=await sharp('artwork/originals/midnight-stars.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});
   const w=info.width;
   if(w!==1312 || info.height!==1632)throw Error('Unexpected Midnight Stars reference');
+  const original=Buffer.from(data);
   const rear=Buffer.alloc(data.length);
   const smooth=t=>clamp(t)**2*(3-2*clamp(t));
   const path='M524 701 C531 645 592 645 655 680 C718 642 780 650 790 703 Q789 820 794 867 L800 901 L1050 1390 L999 1540 H400 L390 1390 L516 901 Q527 842 525 796Z';
@@ -22,31 +23,32 @@ async function build(){
     const mix=(a,b,f)=>Math.round(a+(b-a)*f);
     // Continue the waist under the gloves from the intact pleats below.
     const glove=smooth((y-780)/22)*smooth((921-y)/26)*smooth((Math.abs(x-655)-99)/12);
+    // Compress the side panels gradually so no single border pixel stretches into a stripe.
+    const inset=smooth((y-694)/46)*smooth((909-y)/46);
+    const side=x<655?Math.max(0,565-x)*.24:-Math.max(0,x-750)*.25;
+    const inner=sample(x+side*inset,y);
     const waist=sample(x,905+(y-780)*.88);
     const hem=1301+Math.max(0,574-x)*.65+Math.max(0,x-574)*.46;
     const centre=smooth((x-515)/29)*smooth((802-x)/43);
     const fold=centre*smooth((y-1210)/42);
-    const mesh=sample(x,y-134);
+    const mesh=sample(x,y-156);
     // The train passes behind the barrel. Extend the dark lining inside the pencil silhouette.
-    const lining=sample(x,864+(y-1210)*.93);
+    const lining=sample(x,978+(y-1210)*.72);
     const hidden=smooth((x-520)/21)*smooth((797-x)/31)*smooth((y-1210)/48);
     for(let c=0;c<3;c++){
-      // Sample inward along the waist to avoid including the reference background.
-      const inset=smooth((y-704)/45)*smooth((906-y)/47);
-      const inner=sample(Math.max(532,Math.min(783,x)),y);
-      const fabric=mix(mix(data[p+c],data[inner+c],inset),data[waist+c],glove);
-      rear[p+c]=mix(fabric,Math.min(110,data[lining+c])*.42+[4,7,22][c],hidden);
-      data[p+c]=mix(fabric,data[mesh+c],fold);
+      const fabric=mix(original[inner+c],original[waist+c],glove);
+      rear[p+c]=mix(fabric,Math.min(110,original[lining+c])*.42+[4,7,22][c],hidden);
+      data[p+c]=mix(fabric,original[mesh+c],fold);
     }
     // Only the side mesh is translucent. Keep highlights inside the satin opaque.
-    const outer=y>901 && (x<515 || x>800 || y>1460);
+    const outer=smooth((y-900)/20)*Math.max(smooth((515-x)/14),smooth((x-800)/14),smooth((y-1430)/45));
     // Separate the white backdrop by blue chroma. Keep the sheer folds
     // continuous even where the gold specks are brighter than the mesh.
-    const opacity=outer?Math.max(smooth((252-rear[p+1])/130),
-      .48*smooth((rear[p+2]-rear[p])/32)):1;
+    const opacity=1-outer*(1-Math.max(smooth((252-rear[p+1])/130),
+      .48*smooth((rear[p+2]-rear[p])/32)));
     const front=1-smooth((y-hem+4)/8);
     if(y>1150)rear[p+3]=Math.round(mask[i]*opacity*train[i]/255*smooth((y-hem+125)/65)*(1-.35*hidden*smooth((y-1480)/48)));
-    data[p+3]=Math.round(mask[i]*opacity*front*(1-.31*centre*smooth((y-1220)/80)));
+    data[p+3]=Math.round(mask[i]*opacity*front*(1-.22*centre*smooth((y-1230)/80)));
   }
   // Fill isolated transparent flecks from gold reflections without growing the silhouette.
   for(const layer of [data,rear]){

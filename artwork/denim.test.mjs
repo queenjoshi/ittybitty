@@ -417,3 +417,20 @@ test('Ruby Velvet has no breaks from the bodice through the front fur trim',asyn
     }
   }
 });
+
+test('Midnight Stars does not stretch highlights into horizontal side seams',async()=>{
+  const {default:sharp}=await import('sharp');
+  for(const pose of ['left','straight','right']){
+    const pixels=await sharp('public/itty/clothing/'+pose+'/CLT071.png').raw().toBuffer();
+    for(let y=610;y<685;y++)for(const step of [1,-1]){
+      let x=step===1?350:770;
+      while(x!==560 && pixels[4*(1122*y+x)+3]<250)x+=step;
+      assert.notEqual(x,560,pose+' missing bodice at '+y);
+      // Ignore the antialiased edge and detect bright, flat bands extending inward.
+      const green=4*(1122*y+x+step)+1;
+      if(pixels[green]>50 && [1,2,3,4].every(d=>Math.abs(pixels[green]-pixels[green+step*d*4])<6)){
+        assert.fail(pose+' stretched highlight at '+x+', '+y);
+      }
+    }
+  }
+});
