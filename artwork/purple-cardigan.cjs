@@ -1,7 +1,9 @@
+const cleanKnit=require('./cardigan-mask.cjs');
 const sharp=require('sharp');
 const {canvas}=require('./anchors.json');
 async function extract(){
  const data=await sharp('artwork/originals/clothing/straight/CLT008-purple.png').ensureAlpha().raw().toBuffer();
+ const source=Buffer.from(data);
  const front=Buffer.alloc(data.length);
  for(let y=390;y<920;y++)for(let x=298;x<813;x++){
    const i=4*(y*canvas.width+x);
@@ -39,6 +41,12 @@ async function extract(){
      last=x;
    }
  }
+ // Clip the last background row below the ribbed hem.
+ for(let x=298;x<813;x++){
+   const end=916-Math.floor(8*((x-560)/135)**2);
+   for(let y=end;y<920;y++)data[at(x,y)+3]=0;
+ }
+ await cleanKnit(data,source,{...canvas,top:390,hem:920,dx:0,n:1});
  // Composite the inner cuffs behind the barrel. Overlap the original
  // ribbing by whole pixels to cover the wider spacing on tilted bases.
  for(let y=390;y<481;y++){
@@ -49,9 +57,18 @@ async function extract(){
        data.copy(rear,i,i,i+4);
        data[i+3]=0;
      }
-     for(let x=start;x<end;x++){
-       const i=at(x,y),j=at(x+offset,y);
-       if((x+offset<start+7 || x+offset>=end-7) && rear[i+3] && !rear[j+3])rear.copy(rear,j,i,i+4);
+     const dir=Math.sign(offset);
+     const seam=dir>0?start:end-1;
+     // Overlap the front pass before projection to prevent an interpolation seam.
+     for(let k=1;k<=4;k++){
+       const i=at(seam-dir*k,y);
+       data.copy(rear,i,i,i+4);
+     }
+     // Continue the ribbing behind the barrel without duplicating its yellow edge.
+     const edge=dir>0?end-1:start;
+     for(let k=-3;k<13;k++){
+       const i=at(edge-dir*(5+Math.floor((k+3)/6)),y),j=at(edge+dir*k,y);
+       if(rear[i+3])rear.copy(rear,j,i,i+4);
      }
    }
  }

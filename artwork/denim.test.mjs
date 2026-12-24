@@ -451,3 +451,26 @@ test('White underdress follows both shoulder edges without detached strips',asyn
     }
   }
 });
+
+test('Cardigan knit covers the barrel and keeps Grin sleeves intact on every tilt',async()=>{
+  const {default:sharp}=await import('sharp');
+  const variants=clothing.find(c=>c.id==='CLT008').poses.straight.byExpression;
+  for(const gesture of freeLayers['Hand Gesture']){
+    const layer=variants[gesture.id];
+    const source=await sharp('public'+layer.src).ensureAlpha().raw().toBuffer();
+    if(gesture.id==='EXP021'){
+      for(const [x,y,solid] of [[734,642,true],[419,664,false],[705,663,false]]){
+        assert.equal(source[(1122*y+x)*4+3]>128,solid,'Grin elbow at '+x+', '+y);
+      }
+    }
+    for(const pose of ['straight','left','right']){
+      const pixels=pose==='straight'?source:Buffer.alloc(source.length);
+      if(pixels!==source)projectOutfit(source,pixels,1122,1402,pose);
+      const body=await sharp('public/itty/'+pose+'.webp').extractChannel('alpha').raw().toBuffer();
+      for(let y=656;y<890;y++)for(let x=385;x<735;x++){
+        const i=y*1122+x;
+        if(body[i]>200 && pixels[4*i+3]<245)assert.fail(gesture.id+' '+pose+' gap at '+x+', '+y);
+      }
+    }
+  }
+});
