@@ -21,7 +21,7 @@ function select(face,hand){
 
 test('Denim is paid while Cardigan and both dresses are free',()=>{
   assert.deepEqual(packs.filter(p=>['Clothing','Accessories'].includes(p.category)).map(p=>p.id),[denimId]);
-  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT069','CLT070']);
+  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT069','CLT070','CLT071']);
 });
 
 for(const pack of [denimId,null]){
@@ -245,6 +245,26 @@ test('white defaults follow gender and give way to explicit outfits',async()=>{
     for(const pose of ['straight','left','right']){
       const {width,height,hasAlpha}=await sharp('public/itty/clothing/'+pose+'/'+layer+'.png').metadata();
       assert.deepEqual([width,height,hasAlpha],[1122,1402,true]);
+    }
+  }
+});
+
+test('Midnight Stars keeps all seven expressions and gestures in each direction',async()=>{
+  const {default:sharp}=await import('sharp');
+  const dress=freeLayers.Clothing.find(item=>item.id==='CLT071');
+  for(const pose of ['left','straight','right']){
+    for(const suffix of ['','-back']){
+      const image=await sharp('public/itty/clothing/'+pose+'/'+dress.fittedLayer+suffix+'.png').metadata();
+      assert.deepEqual([image.width,image.height,image.hasAlpha],[1122,1402,true]);
+    }
+    for(const hand of freeLayers['Hand Gesture']){
+      assert.equal(presetFace(dress,hand),hand);
+      const chosen={...select(hand,hand),female:true,Clothing:dress};
+      const result=dressed(decodeLook(encodeLook(pose,chosen,'#fff',null)),null);
+      assert.equal(result.Clothing,dress);
+      assert.equal(result.Expressions,hand);
+      assert.equal(result['Hand Gesture'],hand);
+      assert.deepEqual(requiredPacks(null,chosen),[]);
     }
   }
 });

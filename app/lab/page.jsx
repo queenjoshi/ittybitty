@@ -18,7 +18,7 @@ const allCategories = Object.keys(starter);
 const costumes=memeWardrobe.map(costumeTab);
 const packGroup=p=>p.category||'Featured';
 const groups=[...new Set(packs.map(packGroup))];
-const femaleDressLook = (outfit,item) => outfit.id==='CLT070' || outfit.id==='CLT069' && ['EXP002','EXP004','EXP005','EXP006','EXP021'].includes(item.id);
+const femaleDressLook = (outfit,item) => ['CLT070','CLT071'].includes(outfit.id) || outfit.id==='CLT069' && ['EXP002','EXP004','EXP005','EXP006','EXP021'].includes(item.id);
 const defaults = {female:false};
 const poses = ['left','straight','right'];
 

@@ -111,7 +111,7 @@ export async function composeStarterFrame(pose,chosen) {
       : artwork(expressions,Mouths?.mouthLayer,pose)?.src),
     load(female && femalePath(chosen['Female Brows'])),
     hairPart('back'),hairPart('front'),
-    load(Accessories.id==='CLT070' && '/itty/clothing/'+pose+'/CLT070-back.png'),
+    load(['CLT070','CLT071'].includes(Accessories.id) && clothingPath(Accessories.id+'-back')),
   ]);
   const face=tintLabIrises(rawFace, Eyes || Expressions?.id==='EXP009' ? null : tint);
   const eyeLayer=tintLabIrises(rawEyes,tint);
@@ -121,7 +121,7 @@ export async function composeStarterFrame(pose,chosen) {
   // Apply the same waist lift to both layers so the folded hem stays joined.
   const lift=gestureId==='EXP003'?42:44;
   function fitTulle(image){
-    if(!image || !skirtBack || !['EXP002','EXP003','EXP004','EXP005','EXP021'].includes(gesture?.id))return image;
+    if(!image || Accessories.id!=='CLT070' || !skirtBack || !['EXP002','EXP003','EXP004','EXP005','EXP021'].includes(gesture?.id))return image;
     const canvas=document.createElement('canvas');
     const width=canvas.width=image.width;
     const height=canvas.height=image.height;
