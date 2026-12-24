@@ -3,6 +3,15 @@ export function positionHat(ctx, pose, id, expression, image) {
     : ['navy','viking'].includes(id) ? 50 : 0;
   ctx.save();
   const [x,angle] = {left:[477,-23],straight:[561,-11],right:[644,0]}[pose];
+  if(id==='christmas'){
+    // The fur band is level and centred left of the hanging pompom.
+    ctx.translate(x,240);
+    ctx.rotate((angle+11)*Math.PI/180);
+    if(image)ctx.drawImage(image,-561,-240);
+    else ctx.clearRect(-200,-360,400,310);
+    ctx.restore();
+    return;
+  }
   const offset = id==='jester-gold' ? -4 : id==='royal-blue' ? -9
     : pose==='straight' ? 0 : ({navy:5, viking:5, camo:7}[id] ?? 0);
   ctx.translate(x + offset,245);

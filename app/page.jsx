@@ -8,6 +8,7 @@ import {freeLayers as starter} from './lab/starter';
 import './world.css';
 
 const homeDress=starter.Clothing.find(item=>item.id==='CLT072');
+const homeHat=starter.Headwear.find(item=>item.id==='christmas');
 const homeHair=starter['Female Hair'].find(item=>item.id==='copper-waves');
 const chapters=['Meet Itty','Expressions','Hand gestures'];
 import Wordmark from './wordmark';
@@ -18,7 +19,7 @@ function Itty({pose,mood,gesture}){
   const canvas=useRef(null);
   useEffect(()=>{
     let cancelled=false;
-    composeStarterFrame(pose,{female:true,Clothing:homeDress,'Female Hair':homeHair,Expressions:mood,'Hand Gesture':gesture || mood})
+    composeStarterFrame(pose,{female:true,Clothing:homeDress,Headwear:homeHat,'Female Hair':homeHair,Expressions:mood,'Hand Gesture':gesture || mood})
       .then(frame=>{
         if(cancelled)return;
         const ctx=canvas.current.getContext('2d');
@@ -109,7 +110,7 @@ export default function World(){
   function jump(i){
     window.scrollTo({top:world.current.offsetTop+i*holder.current.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
-  const link='/lab?gender=female&clothing='+homeDress.id+'&hair='+homeHair.id+'&expression='+mood.id+'&gesture='+(chapter===2?gesture:mood).id;
+  const link='/lab?gender=female&clothing='+homeDress.id+'&headwear='+homeHat.id+'&hair='+homeHair.id+'&expression='+mood.id+'&gesture='+(chapter===2?gesture:mood).id;
   return <main className="world" ref={world}>
     <div className="scene" data-step={chapter} ref={holder}>
       <div className="paper"/>

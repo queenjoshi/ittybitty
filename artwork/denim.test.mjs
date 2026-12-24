@@ -132,9 +132,11 @@ test('Pink Floral Sundress keeps independent gestures and pose artwork after sav
   }
 });
 
-for(const id of ['jester-gold','royal-blue'])test(id+' survives saving with each pose and clothing choice',()=>{
+for(const id of ['jester-gold','royal-blue','christmas'])test(id+' survives saving with each pose and clothing choice',async()=>{
   const hat=freeLayers.Headwear.find(item=>item.id===id);
-  assert.ok(existsSync('public/itty/headwear/ref-'+hat.id+'.png'));
+  const {default:sharp}=await import('sharp');
+  const {width,height,hasAlpha}=await sharp('public/itty/headwear/ref-'+hat.id+'.png').metadata();
+  assert.deepEqual([width,height,hasAlpha],[1122,1402,true]);
   for(const pose of ['straight','left','right'])for(const Clothing of [undefined,...freeLayers.Clothing]){
     const chosen={female:!!Clothing?.femaleOnly,Headwear:hat,Clothing,Expressions:freeLayers.Expressions[0]};
     const look=encodeLook(pose,chosen,'#fff',null);
