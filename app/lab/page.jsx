@@ -232,18 +232,18 @@ export default function Lab() {
         </div>
         <div className="poses" role="group" aria-label="Pose">{poses.map(p=><button key={p} aria-pressed={pose===p} className={pose===p?'on':''} onClick={()=>setPose(p)}>{p}</button>)}</div>
         <div className="library-switch" role="group" aria-label="Layer library">
-          <button className={!paid?'on':''} aria-pressed={!paid} onClick={()=>setTab(categories[0])}>Free layers</button>
-          <button className={paid?'on':''} aria-pressed={paid} onClick={()=>setTab(samurai?costumeTab(pack):'Packs')}>Expansions</button>
+          <button className={!paid?'on':''} aria-pressed={!paid} onClick={()=>setTab(categories[0])}>Regular Packs</button>
+          <button className={paid?'on':''} aria-pressed={paid} onClick={()=>setTab(samurai?costumeTab(pack):'Packs')}>Expansion Packs</button>
         </div>
         {paid?<div className="pack-browser">
-          <select aria-label="Pack category" value={costumes.includes(tab)?'Memes':group} onChange={e=>{setGroup(e.target.value);setTab('Packs')}}>
+          <select aria-label="Expansion pack category" value={costumes.includes(tab)?'Memes':group} onChange={e=>{setGroup(e.target.value);setTab('Packs')}}>
             {groups.map(g=><option key={g}>{g}</option>)}
           </select>
           <nav aria-label="Expansion categories">{groups.map(g=><button key={g} className={(costumes.includes(tab)?'Memes':group)===g?'on':''} onClick={()=>{setGroup(g);setTab('Packs')}}>{g}<span>{packs.filter(p=>packGroup(p)===g).length}</span></button>)}</nav>
           <a href="/expansions">View pack store</a>
         </div>:<>
-          <div className="mobile-traits"><select aria-label="Free layer" value={tab} onChange={e=>setTab(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select><button onClick={bareBase}>Bare base</button></div>
-          <nav aria-label="Free layers">{categories.map(c=><button key={c} className={tab===c?'on':''} aria-pressed={tab===c} onClick={()=>setTab(c)}>{c}<span>{starter[c].length}</span></button>)}
+          <div className="mobile-traits"><select aria-label="Regular Packs" value={tab} onChange={e=>setTab(e.target.value)}>{categories.map(c=><option key={c}>{c}</option>)}</select><button onClick={bareBase}>Bare base</button></div>
+          <nav aria-label="Regular Packs">{categories.map(c=><button key={c} className={tab===c?'on':''} aria-pressed={tab===c} onClick={()=>setTab(c)}>{c}<span>{starter[c].length}</span></button>)}
             <button onClick={bareBase}>Bare base</button>
           </nav>
         </>}
@@ -275,13 +275,13 @@ export default function Lab() {
       </article>
       <aside className="layer-panel" key={tab} aria-label="Customise layers">
         {tab==='Packs'?<>
-          <small>PAID EXPANSIONS</small><h2>{group}</h2>
+          <small>PAID EXPANSION PACKS</small><h2>{group}</h2>
           <p>Choose a pack to preview it on your Itty.</p>
           <div className="choices pack-options">{packs.filter(p=>packGroup(p)===group).map(p=>
             <button key={p.id} aria-pressed={required.includes(p.id)} className={required.includes(p.id)?'on':''} onClick={()=>browsePack(p.id)}>{p.name}{p.layer?.symbol&&<span>{p.layer.symbol}</span>}</button>)}</div>
           {group==='Memes' && <MemePencil displayed={displayed} select={select}/>}
           {viewed&&<p><a href={'/expansions?pack='+viewed.id}>View {viewed.name} · {viewed.priceEth} ETH on Base</a></p>}
-        </>:costumes.includes(tab)?<><button className="all-memes" onClick={()=>{setGroup('Memes');setTab('Packs')}}>All meme packs</button><small>{packFor(costumeId).layer.symbol} · PAID EXPANSION</small><h2>{tab}</h2>
+        </>:costumes.includes(tab)?<><button className="all-memes" onClick={()=>{setGroup('Memes');setTab('Packs')}}>All meme packs</button><small>{packFor(costumeId).layer.symbol} · PAID EXPANSION PACK</small><h2>{tab}</h2>
 
           <p>Each head stays with its matching outfit. Switch poses freely. Choosing a face or gesture removes the set.</p>
           <div className="choices" role="group" aria-label="Meme sets">

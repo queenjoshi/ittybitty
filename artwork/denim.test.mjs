@@ -146,7 +146,7 @@ for(const id of ['jester-gold','royal-blue'])test(id+' survives saving with each
 });
 
 test('saved looks ignore retired hair while retaining female faces and hats',()=>{
-  assert.deepEqual(freeLayers['Female Hair'].map(item=>item.id),['auburn-waves']);
+  assert.deepEqual(freeLayers['Female Hair'].map(item=>item.id),['auburn-waves','copper-waves','caramel-bob']);
   for(const hat of freeLayers.Headwear){
     const face=freeLayers.Expressions[0];
     const look=encodeLook('straight',{female:true,Headwear:hat,Expressions:face},'#fff',null);
@@ -217,9 +217,8 @@ test('purple tulle has continuous coverage through the waist and front hem',asyn
   }
 });
 
-test('Auburn Waves saves with each pose and both hair passes load',async()=>{
+for(const hair of freeLayers['Female Hair']) test(hair.name+' saves with each pose and both hair passes load',async()=>{
   const {default:sharp}=await import('sharp');
-  const hair=freeLayers['Female Hair'][0];
   for(const part of ['front','back']){
     const image=await sharp('public/itty/hair/straight/'+hair.id+'-'+part+'.png').metadata();
     assert.deepEqual([image.width,image.height,image.hasAlpha],[1122,1402,true]);

@@ -61,13 +61,13 @@ export default function Workbench({pose,chosen,bg,pack,setPack,setPose,setChosen
             <p>{token.bound.map(id=>packFor(id).name).join(', ')||'No packs attached.'}</p>
             {choices.length>0 && <div className="demo-packs">{[null,...choices].map(id=>
               <button key={id||'starter'} className={(id?required.includes(id):!required.length)?'on':''} onClick={()=>{if(id)browsePack(id);else {setPack(null);setChosen(({jacketPacks,...free})=>free);}setMessage('');dialog.current.close();}}>
-                {id?packFor(id).name+' · '+packFor(id).series:'Free layers'}{id&&token.bound.includes(id)?' · Bound':''}</button>)}</div>}
+                {id?packFor(id).name+' · '+packFor(id).series:'Regular Packs'}{id&&token.bound.includes(id)?' · Bound':''}</button>)}</div>}
             {missing ? wallet.packs.includes(missing)?
               <button className="gold" onClick={()=>setReview('bind')}>Bind {packFor(missing).name}</button>:
               <p>Preview only. Get {packFor(missing).name} before binding.</p> :
               <button disabled={disabled} className="gold" onClick={()=>setReview('save')}>Save look · {cost}</button>}
           </>}</>}
-        <div className="demo-links"><a href="/mint">Mint</a><a href="/inventory">Inventory</a><a href={'/expansions?itty='+tokenId}>Packs</a><a href="/tournament">Tournament</a></div>
+        <div className="demo-links"><a href="/mint">Mint</a><a href="/inventory">Inventory</a><a href={'/expansions?itty='+tokenId}>Expansion Packs</a><a href="/tournament">Tournament</a></div>
       </>}
     </dialog>
     {pack && <button className="pack-chip" onClick={()=>setPack(null)}>{packFor(pack).name} {bound?'· Bound':'· Preview'} ×</button>}
