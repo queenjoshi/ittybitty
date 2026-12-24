@@ -111,7 +111,19 @@ export async function composeStarterFrame(pose,chosen) {
   const eyeLayer=tintLabIrises(rawEyes,tint);
   const eyewear=female || overlay?.startsWith('wink') || overlay?.startsWith('wild-stare')
     ? tintLabIrises(rawOverlay,tint) : rawOverlay;
-  const [back,front,garment]=[rawBack,rawFront,rawGarment].map(image=>jacket?.fitToPose ? fitOutfit(image,pose) : image);
+  const [back,front,fittedGarment]=[rawBack,rawFront,rawGarment].map(image=>jacket?.fitToPose ? fitOutfit(image,pose) : image);
+  let garment=fittedGarment;
+  if(Accessories.id==='CLT070' && ['EXP002','EXP003','EXP004','EXP005','EXP021'].includes(gesture?.id)){
+    // Raise the neckline and belt for raised arms, keeping the hem at its original height.
+    garment=document.createElement('canvas');
+    garment.width=fittedGarment.width;
+    garment.height=fittedGarment.height;
+    const layer=garment.getContext('2d');
+    const waist=800, lift=gestureId==='EXP003'?42:44, hem=1220;
+    layer.drawImage(fittedGarment,0,0,garment.width,waist,0,-lift,garment.width,waist);
+    layer.drawImage(fittedGarment,0,waist,garment.width,hem-waist,0,waist-lift,garment.width,hem-waist+lift);
+    layer.drawImage(fittedGarment,0,hem,garment.width,garment.height-hem,0,hem,garment.width,garment.height-hem);
+  }
   const frame=document.createElement('canvas');
   frame.width=1122;
   frame.height=1402;

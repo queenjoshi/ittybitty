@@ -4,7 +4,7 @@ import SiteMenu from '../site-menu';
 import {palette} from './body-colour';
 import {WalletButton} from "../wallet";
 import {useEffect, useRef, useState} from 'react';
-import {freeLayers as starter} from './starter';
+import {freeLayers as starter,presetFace} from './starter';
 import {composeStarterFrame} from './compose';
 import Workbench from '../launch/workbench';
 import {packFor,packs,isJacketPack,jacketSlots,requiredPacks} from '../launch/ledger.mjs';
@@ -185,7 +185,7 @@ export default function Lab() {
   function matchingLook(outfit,item) {
     if(femaleDressLook(outfit,item))changeGender(true);
     select('Clothing',outfit);
-    select('Expressions',item);
+    select('Expressions',presetFace(outfit,item));
     select('Hand Gesture',item);
   }
   function bareBase(){
@@ -289,7 +289,7 @@ export default function Lab() {
             <p>{outfit.name} · matching face and hands</p>
             <div className="choices">{starter.Expressions.filter(item=>!outfit.presets || outfit.presets.includes(item.id)).map(item=>{
               const femalePreset=femaleDressLook(outfit,item);
-              const active=(!femalePreset || female) && displayed.Clothing===outfit && displayed.Expressions===item && displayed['Hand Gesture']===item;
+              const active=(!femalePreset || female) && displayed.Clothing===outfit && displayed.Expressions===presetFace(outfit,item) && displayed['Hand Gesture']===item;
               return <button key={item.id} className={active?'on':''} aria-pressed={active} onClick={()=>matchingLook(outfit,item)}>{item.name}{femalePreset && ' (Female)'}</button>;
             })}</div>
           </div>)}

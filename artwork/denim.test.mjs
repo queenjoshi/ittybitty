@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {starter,freeLayers} from '../app/lab/starter.js';
+import {starter,freeLayers,presetFace} from '../app/lab/starter.js';
 import {resolveArms,resolveOutfit} from '../app/lab/pose-outfit.mjs';
 import {apply,fresh,denimId,packs,requiredPacks} from '../app/launch/ledger.mjs';
 import {dressed,encodeLook,decodeLook} from '../app/launch/looks.js';
@@ -181,20 +181,22 @@ test('strapless sundress leaves shoulders clear in all poses',async()=>{
   }
 });
 
-test('Purple Tulle Dress preserves Chill and Relaxed in every direction',async()=>{
+test('Purple Tulle Dress preserves Chill, Hype, Fierce, Glitch, Focused, Relaxed and Grin in every direction',async()=>{
   const {default:sharp}=await import('sharp');
   const dress=freeLayers.Clothing.find(item=>item.id==='CLT070');
-  assert.deepEqual(dress.presets,['EXP001','EXP006']);
+  assert.deepEqual(dress.presets,['EXP001','EXP002','EXP003','EXP004','EXP005','EXP006','EXP021']);
   for(const pose of ['left','straight','right']){
     const image=await sharp('public/itty/clothing/'+pose+'/'+dress.fittedLayer+'.png').metadata();
     assert.deepEqual([image.width,image.height,image.hasAlpha],[1122,1402,true]);
     for(const id of dress.presets){
-      const face=freeLayers.Expressions.find(e=>e.id===id);
-      const saved=encodeLook(pose,{...select(face,face),female:true,Clothing:dress},'#fff',null);
+      const hand=freeLayers['Hand Gesture'].find(e=>e.id===id);
+      const face=presetFace(dress,hand);
+      assert.equal(face.id,['EXP003','EXP004','EXP005','EXP021'].includes(id)?'EXP002':id);
+      const saved=encodeLook(pose,{...select(face,hand),female:true,Clothing:dress},'#fff',null);
       const result=dressed(decodeLook(saved),null);
       assert.equal(result.Clothing,dress);
       assert.equal(result.Expressions,face);
-      assert.equal(result['Hand Gesture'],face);
+      assert.equal(result['Hand Gesture'],hand);
     }
   }
 });

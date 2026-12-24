@@ -121,6 +121,12 @@ export const freeLayers={
   'Hand Gesture':freeExpressions,
   Headwear:[{id:'jester-gold',name:'Jester Hat'},{id:'royal-blue',name:'Royal Blue Cap'}],
   Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT069',name:'Pink Floral Sundress',fittedLayer:'CLT069',defaultGesture:'EXP003'},
-    {id:'CLT070',name:'Purple Tulle Dress',fittedLayer:'CLT070',defaultGesture:'EXP001',presets:['EXP001','EXP006']}],
+    {id:'CLT070',name:'Purple Tulle Dress',fittedLayer:'CLT070',defaultGesture:'EXP001',presets:['EXP001','EXP002','EXP003','EXP004','EXP005','EXP006','EXP021'],presetFaces:{EXP003:'EXP002',EXP004:'EXP002',EXP005:'EXP002',EXP021:'EXP002'}}],
   Mouths:starter.Mouths,
 };
+
+// The purple dress reference pairs Fierce, Glitch, Focused and Grin gestures with the Hype smile.
+export function presetFace(outfit,hand){
+  const id=outfit.presetFaces?.[hand.id];
+  return id ? freeLayers.Expressions.find(face=>face.id===id) : hand;
+}
