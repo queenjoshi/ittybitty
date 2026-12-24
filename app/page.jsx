@@ -7,7 +7,7 @@ import {composeStarterFrame} from './lab/compose';
 import {freeLayers as starter} from './lab/starter';
 import './world.css';
 
-const homeDress=starter.Clothing.find(item=>item.id==='CLT071');
+const homeDress=starter.Clothing.find(item=>item.id==='CLT072');
 const homeHair=starter['Female Hair'].find(item=>item.id==='copper-waves');
 const chapters=['Meet Itty','Expressions','Hand gestures'];
 import Wordmark from './wordmark';
