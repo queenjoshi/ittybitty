@@ -1,6 +1,6 @@
 .world {
   position:relative;
-  --ink:#301c39; --position:71.5%; --progress:0; --mint:0; --lilac:0;
+  --ink:#301c39; --position:71.5%; --progress:0; --scene-mint:0; --lilac:0;
   height:300vh; height:300svh; color:var(--ink); font:600 16px Arial,sans-serif;
   background:#ffe0dc;
 }
@@ -9,7 +9,7 @@
 .world button:focus-visible,.world a:focus-visible{outline:4px solid #6142cb;outline-offset:4px}
 .world .scene {height:100vh;height:100svh;position:sticky;top:0;isolation:isolate;overflow:clip}
 .world .scene:before,.world .scene:after,.world .paper,.world .floaters{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.world .scene:before,.world .scene:after {content:"";z-index:-3;background:#bdeee1;opacity:var(--mint)}
+.world .scene:before,.world .scene:after {content:"";z-index:-3;background:#bdeee1;opacity:var(--scene-mint)}
 .world .scene:after {background:#ded4ff;opacity:var(--lilac)}
 .world .paper {
   z-index:-2;

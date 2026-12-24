@@ -7,6 +7,7 @@ import {composeStarterFrame} from './lab/compose';
 import {freeLayers as starter} from './lab/starter';
 import './world.css';
 
+const homeDress=starter.Clothing.find(item=>item.id==='CLT071');
 const chapters=['Meet Itty','Expressions','Hand gestures'];
 import Wordmark from './wordmark';
 function Arrow({down=false}){
@@ -16,7 +17,7 @@ function Itty({pose,mood,gesture}){
   const canvas=useRef(null);
   useEffect(()=>{
     let cancelled=false;
-    composeStarterFrame(pose,{Expressions:mood,'Hand Gesture':gesture || mood})
+    composeStarterFrame(pose,{female:true,Clothing:homeDress,Expressions:mood,'Hand Gesture':gesture || mood})
       .then(frame=>{
         if(cancelled)return;
         const ctx=canvas.current.getContext('2d');
@@ -82,7 +83,7 @@ export default function World(){
       root.style.setProperty('--rise',(Math.sin(seconds*.95)*5-arc*(small?10:28))+'px');
       root.style.setProperty('--fade',String(small?1:.26+.74*Math.min(1,Math.abs(Math.cos(phase))*2.2)));
       root.style.setProperty('--progress',String(target/2));
-      root.style.setProperty('--mint',String(Math.max(0,1-Math.abs(t-1))));
+      root.style.setProperty('--scene-mint',String(Math.max(0,1-Math.abs(t-1))));
       root.style.setProperty('--lilac',String(Math.max(0,t-1)));
       if(time-previousTime>30 || reduced.matches){
         graphics?.draw(t,seconds,small);
@@ -107,7 +108,7 @@ export default function World(){
   function jump(i){
     window.scrollTo({top:world.current.offsetTop+i*holder.current.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
-  const link='/lab?expression='+mood.id+'&gesture='+(chapter===2?gesture:mood).id;
+  const link='/lab?gender=female&clothing='+homeDress.id+'&expression='+mood.id+'&gesture='+(chapter===2?gesture:mood).id;
   return <main className="world" ref={world}>
     <div className="scene" data-step={chapter} ref={holder}>
       <div className="paper"/>

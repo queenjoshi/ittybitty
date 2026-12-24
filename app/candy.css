@@ -1,13 +1,13 @@
-body .world,body .ittylab,body .launch{
+body :is(.world,.ittylab,.launch,.itty-info){
  --ink:#351c50;--mint:#9af1d9;--purple:#d6c2ff;--gold:#ffda42;--yellow:#ffda42;
  --candy:radial-gradient(ellipse at 8% 6%,#ffe799 0%,transparent 39%),radial-gradient(ellipse at 96% 10%,#baaaff,transparent 48%),radial-gradient(ellipse at 94% 95%,#85ebf0,transparent 45%),linear-gradient(135deg,#ffb5da,#ffdae7 52%,#ffc395);
 }
-body .ittylab,body .launch,.world .scene{
+body :is(.ittylab,.launch,.itty-info,.world.lost),.world .scene{
  background:linear-gradient(#fff5 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,#fff5 1px,transparent 1px) 0 0/36px 36px,var(--candy)
 }
 .world .scene:before{background:linear-gradient(125deg,#8de4ff,#adffcf,#fff2a5)}
 .world .scene:after{background:linear-gradient(130deg,#ffbae2,#e4caff,#96e8ff)}
-.world .scene .paper{background:radial-gradient(ellipse at var(--position) 51%,#fffadcce,transparent 42%)}
+.world .scene .paper,.world.lost .paper{background:radial-gradient(ellipse at var(--position) 51%,#fffadcce,transparent 42%)}
 .world .spot:after{
  content:"";position:absolute;inset:10% 0;z-index:-1;border-radius:50%;
  background:radial-gradient(circle,#fff7cc 57%,#fff8 57.4% 60%,#ff92bf 60.4% 63%,#ffde58 63.4% 66%,#69e7d4 66.4% 69%,transparent 69.4%);

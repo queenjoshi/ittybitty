@@ -1,12 +1,10 @@
 body .ittylab.royal {
-  --ink:#392050;
   --cream:#fffbf4;
   --trim:#e8bc71;
-  --velvet:#65369a;
-  background:radial-gradient(ellipse at top,#714597 0%,transparent 72%),#32194e;
+  --velvet:#6332b0;
   font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;
 }
-.royal header .house,.royal header h1 {color:#fff5d8}
+.royal header .house,.royal header h1 {color:var(--ink)}
 .royal header .house img {border:1px solid var(--trim)}
 .royal .labgrid > :is(aside,article) {
   border:2px solid var(--trim);
@@ -40,7 +38,7 @@ body .royal .labgrid :is(nav,.choices) > button:not(.on,[aria-pressed=true],:dis
 }
 .royal .labgrid :is(.poses,.library-switch) button:not(.on) {background:transparent;border-color:transparent;box-shadow:none}
 .royal .labgrid button.on:not(.meme-colours button) {
-  color:white;background:linear-gradient(#8051b4,#602c92);border-color:#592a86;box-shadow:0 2px #411a66;
+  color:white;background:var(--velvet);border-color:#592a86;box-shadow:0 2px #411a66;
 }
 body .royal .labgrid :is(nav,.choices,.poses,.library-switch,.actions) > button:hover:not(:disabled) {
   border-color:#ab7cc8;box-shadow:0 2px 6px #65369a33;
@@ -77,7 +75,7 @@ body .royal .labgrid :is(nav,.choices,.poses,.library-switch,.actions) > button:
 .royal .sparkles::before,.royal .sparkles::after {content:"✦";position:absolute;left:12%;top:30%;text-shadow:16px -14px #fff8dc,0 1px #9e602a}
 .royal .sparkles::after {left:auto;right:13%;top:70%;transform:scale(.75)}
 .royal .preview-panel .actions {background:#fffbf4;padding:14px 8px;gap:7px}
-.royal .preview-panel .actions > button.gold {background:linear-gradient(#ffe79b,#ffca57);color:#502e31;border-color:#ca8b31;box-shadow:0 2px #ba7923}
+.royal .preview-panel .actions > button.gold {background:linear-gradient(#fff28c,#ffcb30);color:#502e31;border-color:#ca8b31;box-shadow:0 2px #ba7923}
 @media (max-width:920px) {
   .royal .labgrid .layer-panel h2 {font-size:22px;margin:0 0 10px}
   .royal .labgrid .trait-panel {grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:7px;padding:9px}

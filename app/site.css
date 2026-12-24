@@ -7,7 +7,7 @@
 .itty-footer .itty-name,.itty-info header a,.itty-actions,.itty-info header{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
 .itty-actions{justify-self:end}
 .itty-footer p{font-size:14px;color:#e1d0fa}
-.itty-info{background:linear-gradient(125deg,#ffdf96,#ffd3ea 45%,#c5bcff);padding:24px 5vw 70px;min-height:80vh}
+.itty-info{padding:24px 5vw 70px;min-height:80vh}
 .itty-info header{justify-content:space-between;max-width:1240px;margin:auto}
 .itty-info article,.wallet-box{background:#fff9ee;border:3px solid #351c50;box-shadow:5px 6px #351c50;border-radius:28px;padding:clamp(22px,4vw,50px);max-width:710px;margin:48px auto 0}
 .itty-info h1{font-size:clamp(32px,5vw,58px);line-height:1.05;letter-spacing:-.045em;margin:0 0 28px}
