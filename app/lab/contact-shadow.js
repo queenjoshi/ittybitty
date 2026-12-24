@@ -1,7 +1,8 @@
+import {createSurface} from './drawing.mjs';
 // Cast a neutral shadow from the trait's alpha onto the existing composite.
 export function drawContactShadow(context, artwork, x, y, blur, opacity) {
   const padding = Math.ceil(blur * 3);
-  const shadow = document.createElement('canvas');
+  const shadow = createSurface();
   shadow.width = artwork.width + padding * 2;
   shadow.height = artwork.height + padding * 2;
   const mask = shadow.getContext('2d');

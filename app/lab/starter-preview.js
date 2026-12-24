@@ -1,3 +1,4 @@
+import {path2d} from './drawing.mjs';
 import {drawEyes, eyePlacements} from './eye-effects';
 import {drawEyebrows} from './eyebrow-effects';
 
@@ -25,7 +26,7 @@ export function drawStarterEyes(canvas, pose, eyes) {
   ctx.lineWidth=9;
   ctx.strokeStyle='#271829';
   if (eyes.wink) {
-    ctx.stroke(new Path2D('M18 6 Q46 -19 78 6'));
+    ctx.stroke(path2d('M18 6 Q46 -19 78 6'));
   }
   ctx.restore();
 }

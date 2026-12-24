@@ -1,3 +1,4 @@
+import {createSurface,path2d} from './drawing.mjs';
 // These paths follow the painted barrel between the ferrule and the wood.
 // The source image supplies the side edges, texture and transparency.
 export const barrelPaths = {
@@ -87,11 +88,11 @@ export function paintBody(canvas, pose, colour) {
   const paint = palette[colour];
   if (!paint || colour==='yellow') return; // Yellow is the original master.
 
-  const mask = document.createElement('canvas');
+  const mask = createSurface();
   mask.width = canvas.width;
   mask.height = canvas.height;
   const maskContext = mask.getContext('2d');
-  const barrel = new Path2D(barrelPaths[pose]);
+  const barrel = path2d(barrelPaths[pose]);
   maskContext.fill(barrel);
   const coverage = maskContext.getImageData(0, 0, canvas.width, canvas.height).data;
 

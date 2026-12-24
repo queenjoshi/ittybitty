@@ -1,3 +1,4 @@
+import {createSurface} from './drawing.mjs';
 import {fitOutfit} from './pose-outfit.mjs';
 export const samuraiId='Memes-golden-samurai';
 export const samuraiTab='Golden Samurai';
@@ -28,7 +29,7 @@ export async function drawSamurai(ctx,pose,parts,load){
   const target=ctx;
   // Project only the costume. Keep the rear cape behind the untouched pose master.
   const layer=()=>{
-    const canvas=document.createElement('canvas');
+    const canvas=createSurface();
     canvas.width=target.canvas.width;
     canvas.height=target.canvas.height;
     return canvas.getContext('2d');

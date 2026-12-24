@@ -1,10 +1,11 @@
+import {createSurface} from './drawing.mjs';
 import {shoulderAnchors} from './shoulder-anchors';
 
 // Read only the upper torso. All coordinates refer to the locked 1122 × 1402 canvas.
 export function fitCollar(ctx,pose,garment,face,mouth,lined) {
   const {left,right}=shoulderAnchors[pose];
   const center=Math.round((left.x+right.x)/2), x0=center-200, y0=390;
-  const canvas=document.createElement('canvas');
+  const canvas=createSurface();
   canvas.width=400;canvas.height=360;
   const mask=canvas.getContext('2d',{willReadFrequently:true});
   mask.drawImage(garment,-x0,-y0);

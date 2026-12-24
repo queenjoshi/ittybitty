@@ -102,3 +102,25 @@ body .royal .labgrid :is(nav,.choices,.poses,.library-switch,.actions) > button:
   .royal .labgrid nav button {padding-block:5px}
   .royal .labgrid .poses {margin:7px 0}
 }
+
+.royal .labgrid .actions > button.share-itty {
+  background:#6434ae;
+  color:white;
+  border-color:#48227e;
+  box-shadow:0 2px #48227e;
+}
+@media (max-width:920px) {
+  .royal .labgrid .preview-panel .actions {gap:6px;padding:8px}
+  .royal .preview-panel .actions > button {min-height:42px;flex:1 0 auto;font-size:12px}
+  .royal .labgrid .layer-panel .choices button,
+  .royal .trait-panel :is(button,select) {min-height:44px}
+  .royal .preview-panel .actions .pack-chip {white-space:normal;overflow-wrap:anywhere;min-width:0}
+  .royal .layer-panel :is(button,select,summary) {scroll-margin-top:calc(32dvh + 130px)}
+}
+@media (max-width:480px) {
+  .royal .labgrid .preview-panel .actions {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .royal .preview-panel .actions > button {grid-column:span 2;min-width:0;padding:5px 1px}
+  .royal .preview-panel .actions > :is(.share-itty,.gold) {grid-column:span 3;font-size:14px}
+  .royal .preview-panel .actions > :is(.pack-chip,.save-status) {grid-column:1/-1}
+  .royal .labgrid .preview-panel:has(.pack-chip) {position:relative}
+}

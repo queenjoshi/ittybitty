@@ -1,3 +1,4 @@
+import {createSurface} from './drawing.mjs';
 // Distance from the centre line of the straight master, sampled every 50px
 // from y=100 to y=1050 on the two tilted masters.
 const offsets = [108,103,93,82,74,61,51,41,34,26,20,15,11,8,8,7,9,10,13,17];
@@ -55,7 +56,7 @@ export function projectOutfit(input, output, width, height, pose, anchored=false
 
 export function fitOutfit(image, pose, anchored=false) {
   if (!image) return null;
-  const canvas=document.createElement('canvas');
+  const canvas=createSurface();
   const width=canvas.width=image.width, height=canvas.height=image.height;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
   ctx.drawImage(image,0,0);

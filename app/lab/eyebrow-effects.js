@@ -1,3 +1,4 @@
+import {createSurface,path2d} from './drawing.mjs';
 import {eyePlacements, eyeSpacing} from './eye-effects';
 import {drawFaceRelief, referencePaint} from './face-relief';
 
@@ -28,7 +29,7 @@ function drawBrow(context, shape, finish, preset) {
   const right = width;
   const tip = thickness * .16;
   const ridge = Math.min(inner, outer) - arch;
-  const path = new Path2D();
+  const path = path2d();
   path.moveTo(left, inner - thickness / 2);
   if (preset === 6) {
     path.lineTo(width * .18, ridge - thickness / 2);
@@ -174,12 +175,12 @@ export function drawSuppliedEyebrows(canvas, source, clip, offsetY = 0) {
   const paths = suppliedBrows[clip];
   const x = 450;
   const y = clip === 'hype-brows' ? 314 : 320;
-  const layer = document.createElement('canvas');
+  const layer = createSurface();
   layer.width = 224;
   layer.height = 124;
   const context = layer.getContext('2d', {willReadFrequently: true});
-  const outline = new Path2D();
-  for (const path of paths) outline.addPath(new Path2D(path));
+  const outline = path2d();
+  for (const path of paths) outline.addPath(path2d(path));
   const target = canvas.getContext('2d');
   drawFaceRelief(target, source, outline, [446, 321, 230, 123], [317, 499], 5, referencePaint, offsetY);
   context.save();

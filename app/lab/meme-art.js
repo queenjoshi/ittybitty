@@ -1,8 +1,9 @@
+import {createSurface,path2d} from './drawing.mjs';
 // Original vector props in the same 1122 × 1402 space as the character.
 export function drawMeme(ctx,id,pose){
   const ink='#211932',gold='#ffcb31',pink='#ff54b3',mint='#50ffd4';
   const path=(shape,fill,stroke=ink,width=9)=>{
-    const p=new Path2D(shape);
+    const p=path2d(shape);
     if(fill){ctx.fillStyle=fill;ctx.fill(p)}
     if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke(p)}
   };
@@ -32,7 +33,7 @@ export function drawMeme(ctx,id,pose){
   }
   // Props sit behind arms and the locked pencil silhouette.
   ctx.globalCompositeOperation='destination-over';
-  const back=document.createElement('canvas');
+  const back=createSurface();
   back.width=1122;back.height=1402;
   const target=ctx;
   ctx=back.getContext('2d');ctx.lineJoin='round';ctx.lineCap='round';

@@ -1,3 +1,4 @@
+import {createSurface,path2d,decodeArt} from './drawing.mjs';
 import {positionHat} from './hat-fit';
 import {fitCollar} from './garment-fit';
 import {drawTealHoodie} from './teal-hoodie';
@@ -24,9 +25,7 @@ function artwork(registry,id,pose) {
 
 async function load(src) {
   if (!src) return;
-  const image = new Image();
-  image.src=src;
-  await image.decode();
+  const image=await decodeArt(src);
   if (src!=='/itty/logo.webp' && (image.naturalWidth!==1122 || image.naturalHeight!==1402))
     throw Error('Incompatible canvas: '+src);
   return image;
@@ -122,7 +121,7 @@ export async function composeStarterFrame(pose,chosen) {
   const lift=gestureId==='EXP003'?42:44;
   function fitTulle(image){
     if(!image || Accessories.id!=='CLT070' || !skirtBack || !['EXP002','EXP003','EXP004','EXP005','EXP021'].includes(gesture?.id))return image;
-    const canvas=document.createElement('canvas');
+    const canvas=createSurface();
     const width=canvas.width=image.width;
     const height=canvas.height=image.height;
     const layer=canvas.getContext('2d');
@@ -133,7 +132,7 @@ export async function composeStarterFrame(pose,chosen) {
     return canvas;
   }
   const garment=fitTulle(fittedGarment);
-  const frame=document.createElement('canvas');
+  const frame=createSurface();
   frame.width=1122;
   frame.height=1402;
   const ctx=frame.getContext('2d',{willReadFrequently:true});
@@ -221,7 +220,7 @@ export async function composeStarterFrame(pose,chosen) {
   if(fringe && back){
     // Raised hands can live in the rear arm pass. Exclude only its visible
     // pixels from the fringe so hidden shoulder anchors stay behind the body.
-    const mask=document.createElement('canvas');
+    const mask=createSurface();
     mask.width=frame.width;
     mask.height=frame.height;
     const layer=mask.getContext('2d');
@@ -236,7 +235,7 @@ export async function composeStarterFrame(pose,chosen) {
       layer.globalCompositeOperation='source-over';
       const lift=pose==='straight' ? 0 : 11;
       layer.translate(shift,-lift);
-      layer.clip(new Path2D('M380 502 L440 502 Q453 524 483 531 L516 531 V590 H380 Z M745 502 L687 502 Q671 524 644 531 L604 531 V590 H745 Z'));
+      layer.clip(path2d('M380 502 L440 502 Q453 524 483 531 L516 531 V590 H380 Z M745 502 L687 502 Q671 524 644 531 L604 531 V590 H745 Z'));
       layer.drawImage(back,-shift,lift);
       layer.drawImage(base,-shift,lift);
       layer.restore();

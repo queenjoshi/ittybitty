@@ -1,3 +1,4 @@
+import {path2d} from './drawing.mjs';
 // Motifs use the same coordinate system so the highlight and relief shadow align.
 const motifs = [
   null,
@@ -39,7 +40,7 @@ const motifs = [
 
 export function drawPattern(context, index, [top, middle, bottom], logo) {
   const motif = motifs[index];
-  const path = motif.path && new Path2D(motif.path);
+  const path = motif.path && path2d(motif.path);
   const glyphs = motif.rotateGlyphs && motif.text.split(' ');
   context.textAlign = 'center';
   context.textBaseline = 'middle';

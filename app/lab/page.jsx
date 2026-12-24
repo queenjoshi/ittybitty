@@ -9,6 +9,7 @@ import {composeStarterFrame} from './compose';
 import Workbench from '../launch/workbench';
 import {packFor,packs,isJacketPack,jacketSlots,requiredPacks} from '../launch/ledger.mjs';
 import {dressed} from '../launch/looks';
+import {shareCode,readShare} from './share.mjs';
 import Wordmark from '../wordmark';
 import './lab.css';
 import './studio.css';
@@ -50,7 +51,25 @@ function MemePencil({displayed,select}) {
   </>;
 }
 
-export default function Lab() {
+export default function Lab({sharedCode}) {
+  const [shareStatus,setShareStatus]=useState('');
+  const shareTimer=useRef(null);
+  useEffect(()=>()=>clearTimeout(shareTimer.current),[]);
+  async function share(){
+    const url=location.origin+'/share/'+shareCode(pose,chosen,bg,pack);
+    try{
+      if(navigator.share){
+        await navigator.share({title:'Meet my Itty',url});
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setShareStatus('Copied!');
+      clearTimeout(shareTimer.current);
+      shareTimer.current=setTimeout(()=>setShareStatus(''),2200);
+    }catch(reason){
+      if(reason.name!=='AbortError')window.prompt('Copy your Itty link',url);
+    }
+  }
   const [pack,setPack]=useState(null);
   const [pose,setPose]=useState('straight');
   const [tab,setTab]=useState(allCategories[0]);
@@ -110,6 +129,14 @@ export default function Lab() {
     });
   }
   useEffect(()=>{
+    const shared=readShare(sharedCode);
+    if(shared){
+      setChosen(shared.chosen);
+      setPose(shared.pose);
+      setPack(shared.pack);
+      setBg(shared.bg);
+      return;
+    }
     const params=new URLSearchParams(window.location.search);
     const requestedPose=params.get('pose');
     if(poses.includes(requestedPose)) setPose(requestedPose);
@@ -141,7 +168,7 @@ export default function Lab() {
       setTab('Female Hair');
     }
     setChosen(initial);
-  },[]);
+  },[sharedCode]);
   const busy=ready?.pack!==pack || ready?.pose!==pose || ready?.chosen!==chosen;
   useEffect(()=>{
     let cancelled=false;
@@ -265,6 +292,7 @@ export default function Lab() {
           <button onClick={()=>{setChosen(defaults);setPack(null);setTab(categories[0]);}}>Reset</button>
           <button onClick={()=>select('Body Finish',starter['Body Finish'][Math.floor(Math.random()*starter['Body Finish'].length)])}>Random finish</button>
           <Workbench {...{browsePack,pose,chosen,bg,pack,setPack,setPose,setChosen,setBg,setCanExportPack}} disabled={busy||!!error}/>
+          <button className="share-itty" aria-live="polite" disabled={busy||!!error} onClick={share}>{shareStatus||'Share Itty'}</button>
           <button className="gold" disabled={busy||!!error||previewOnly} onClick={download}>Export PNG</button>
         </div>
         {error ? <p role="alert">{error}</p> : previewOnly ? <p>Preview only. <a href={"/expansions?pack="+encodeURIComponent(pack || required[0])}>Buy a demo pack</a> and bind it in My Itties to export.</p> : null}

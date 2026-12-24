@@ -1,3 +1,4 @@
+import {createSurface,path2d} from './drawing.mjs';
 import {drawContactShadow} from './contact-shadow';
 import {barrelPaths} from './body-colour';
 import {referencePaint} from './face-relief';
@@ -9,13 +10,13 @@ const suppliedHair = {
 export function drawSuppliedHair(context, source, clip, palette) {
   const x = 441;
   const y = 267;
-  const sprite = document.createElement('canvas');
+  const sprite = createSurface();
   sprite.width = 235;
   sprite.height = 88;
   const layer = sprite.getContext('2d', {willReadFrequently: true});
   layer.translate(-x, -y);
-  layer.clip(new Path2D(barrelPaths.straight));
-  layer.clip(new Path2D(suppliedHair[clip]));
+  layer.clip(path2d(barrelPaths.straight));
+  layer.clip(path2d(suppliedHair[clip]));
   layer.drawImage(source, 0, 0);
 
   const frame = layer.getImageData(0, 0, sprite.width, sprite.height);
@@ -34,7 +35,7 @@ export function drawSuppliedHair(context, source, clip, palette) {
 }
 
 export function recolourHair(source, palette) {
-  const sprite = document.createElement('canvas');
+  const sprite = createSurface();
   sprite.width = source.naturalWidth;
   sprite.height = source.naturalHeight;
   const layer = sprite.getContext('2d', {willReadFrequently: true});

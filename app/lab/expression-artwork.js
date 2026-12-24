@@ -1,3 +1,4 @@
+import {createSurface,path2d} from './drawing.mjs';
 import {polkaPink} from './body-colour';
 import {drawSuppliedEyes} from './eye-effects';
 import {drawSuppliedEyebrows} from './eyebrow-effects';
@@ -31,12 +32,12 @@ const suppliedExpressions = {
 function drawArm(context, source, arm) {
   const x = 297;
   const y = 386;
-  const canvas = document.createElement('canvas');
+  const canvas = createSurface();
   canvas.width = 525;
   canvas.height = 219;
   const layer = canvas.getContext('2d', {willReadFrequently: true});
   layer.translate(-x, -y);
-  layer.clip(new Path2D(arm.path));
+  layer.clip(path2d(arm.path));
   layer.drawImage(source, 0, 0);
 
   const frame = layer.getImageData(0, 0, canvas.width, canvas.height);
@@ -53,8 +54,8 @@ export function drawSuppliedExpression(canvas, source, clip, irisColour, gloveOv
   const expression = suppliedExpressions[clip];
   const context = canvas.getContext('2d');
   for (const arm of expression.arms) drawArm(context, source, arm);
-  const gloves = new Path2D();
-  for (const glove of expression.gloves) gloves.addPath(new Path2D(glove));
+  const gloves = path2d();
+  for (const glove of expression.gloves) gloves.addPath(path2d(glove));
   context.save();
   context.clip(gloves);
   context.drawImage(gloveOverlay ?? source, 0, 0);
@@ -113,7 +114,7 @@ function applyArmFinish(frame, originY, finishForX, preserveGloves = false) {
 }
 
 export function shadeRearArms(context, image, pose, preserveGloves = false, bodyId) {
-  const canvas = document.createElement('canvas');
+  const canvas = createSurface();
   canvas.width = image.width;
   canvas.height = image.height;
   const layer = canvas.getContext('2d', {willReadFrequently: true});
@@ -148,7 +149,7 @@ export function shadeRearArms(context, image, pose, preserveGloves = false, body
 
 // Read coverage from the original gloves before the body finish changes arm colours.
 export function colourGloves(source, finished, palette, glitch) {
-  const canvas = document.createElement('canvas');
+  const canvas = createSurface();
   canvas.width = source.width;
   canvas.height = source.height;
   const context = canvas.getContext('2d', {willReadFrequently: true});

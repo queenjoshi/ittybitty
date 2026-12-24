@@ -1,16 +1,9 @@
-import { headers } from "next/headers";
+import {siteOrigin} from './origin';
 import WalletRoot from "./wallet";
 import Footer from "./footer";
 import "./site.css";
 import "./candy.css";
 const page = { title: "Itty Bitty · House of Joshi", description: "Meet Itty, choose an expression and dress your pencil in Itty Lab." };
-
-async function siteOrigin() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  const host = (await headers()).get("host") || "localhost:3000";
-  return (/^(localhost|127[.]0[.]0[.]1)(:|$)/.test(host) ? "http://" : "https://") + host;
-}
 
 export async function generateMetadata() {
   const images = [{

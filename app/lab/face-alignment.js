@@ -1,3 +1,4 @@
+import {createSurface} from './drawing.mjs';
 // The face follows the local barrel axis of each locked pose. The centres
 // were measured at the same canvas row on all three master images.
 const origin = {x: 561, y: 438};
@@ -32,7 +33,7 @@ export function drawAlignedFace(canvas, pose, draw) {
 
   // Feed the existing reference renderer a canonical view of the current
   // finish, then transfer only its RGB changes back to the angled pose.
-  const scratch = document.createElement('canvas');
+  const scratch = createSurface();
   scratch.width = canvas.width;
   scratch.height = canvas.height;
   const canonical = scratch.getContext('2d', {willReadFrequently: true});

@@ -1,3 +1,4 @@
+import {createSurface,path2d} from './drawing.mjs';
 import {drawContactShadow} from './contact-shadow';
 import {referencePaint, smoothstep} from './face-relief';
 import {shoulderAnchors} from './shoulder-anchors';
@@ -26,7 +27,7 @@ export function clipSleevelessOutfit(context, pose, raisedCollar = false) {
   const {left, right} = shoulderAnchors[pose];
   const collarHeight = raisedCollar ? 120 : 94;
   const collarWidth = raisedCollar ? 60 : 35;
-  const armhole = new Path2D(`M ${left.x - collarWidth} ${left.y - collarHeight}
+  const armhole = path2d(`M ${left.x - collarWidth} ${left.y - collarHeight}
     H ${right.x + collarWidth}
     L ${right.x + 22} ${right.y - 10}
     Q ${right.x + 15} ${right.y + 44} ${right.x + 18} ${right.y + 132}
@@ -39,13 +40,13 @@ export function clipSleevelessOutfit(context, pose, raisedCollar = false) {
 export function drawSuppliedClothing(context, source, clip) {
   const x = 400;
   const y = 527;
-  const canvas = document.createElement('canvas');
+  const canvas = createSurface();
   canvas.width = 311;
   canvas.height = 365;
   const layer = canvas.getContext('2d', {willReadFrequently: true});
   layer.save();
   layer.translate(-x, -y);
-  layer.clip(new Path2D(suppliedClothing[clip]));
+  layer.clip(path2d(suppliedClothing[clip]));
   layer.drawImage(source, 0, 0);
 
   // The reference gloves cover narrow strips at the shoulders. Fill those
@@ -56,7 +57,7 @@ export function drawSuppliedClothing(context, source, clip) {
   ] : [];
   for (const [path, sampleX, targetX] of occlusions) {
     layer.save();
-    layer.clip(new Path2D(path));
+    layer.clip(path2d(path));
     layer.drawImage(source, sampleX, 560, 24, 102, targetX, 560, 29, 102);
     layer.restore();
   }

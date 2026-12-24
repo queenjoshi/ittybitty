@@ -1,3 +1,4 @@
+import {createSurface,path2d} from './drawing.mjs';
 import {barrelPaths} from './body-colour';
 import {materials, erasers} from './finish-profiles';
 import {drawPattern} from './pattern-effects';
@@ -32,11 +33,11 @@ const centerline = {
 };
 
 function maskFor(canvas, path) {
-  const mask = document.createElement('canvas');
+  const mask = createSurface();
   mask.width = canvas.width;
   mask.height = canvas.height;
   const context = mask.getContext('2d');
-  context.fill(new Path2D(path));
+  context.fill(path2d(path));
   return context.getImageData(0, 0, canvas.width, canvas.height).data;
 }
 
@@ -165,12 +166,12 @@ function drawFinish(canvas, pose, profile, isEraser, useBodyColour) {
 }
 
 function drawBodyPattern(canvas, pose, index, logo) {
-  const texture = document.createElement('canvas');
+  const texture = createSurface();
   texture.width = canvas.width;
   texture.height = canvas.height;
   const context = texture.getContext('2d');
   context.save();
-  context.clip(new Path2D(barrelPaths[pose]));
+  context.clip(path2d(barrelPaths[pose]));
   drawPattern(context, index, centerline[pose], logo);
   context.restore();
 

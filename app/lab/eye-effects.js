@@ -1,3 +1,4 @@
+import {createSurface,path2d} from './drawing.mjs';
 import {drawInsetRim} from './face-relief';
 import {drawFaceRelief, referencePaint, smoothstep} from './face-relief';
 
@@ -31,7 +32,7 @@ function ellipse(context, x, y, width, height, fill) {
 }
 
 function eyeOutline(w, h, rounded) {
-  const path = new Path2D();
+  const path = path2d();
   path.moveTo(-w, 0);
   path.bezierCurveTo(-w * rounded, -h, w * rounded, -h, w, 0);
   path.bezierCurveTo(w * rounded, h, -w * rounded, h, -w, 0);
@@ -190,8 +191,8 @@ const suppliedEyeRims = {
 };
 
 export function drawSuppliedEyes(context, source, clip, irisColour) {
-  const rims = new Path2D();
-  for (const rim of suppliedEyeRims[clip]) rims.addPath(new Path2D(rim));
+  const rims = path2d();
+  for (const rim of suppliedEyeRims[clip]) rims.addPath(path2d(rim));
 
   const loweredLids = clip === 'sleepy-rims' || clip === 'relaxed-rims' || clip === 'squinting-rims';
   const hype = clip === 'hype-rims';
@@ -204,7 +205,7 @@ export function drawSuppliedEyes(context, source, clip, irisColour) {
   const y = hype ? 369 : 380;
   const width = 224;
   const height = hype ? 126 : 115;
-  const overlay = document.createElement('canvas');
+  const overlay = createSurface();
   overlay.width = width;
   overlay.height = height;
   const layer = overlay.getContext('2d', {willReadFrequently: true});
@@ -258,7 +259,7 @@ export function drawSuppliedEyes(context, source, clip, irisColour) {
 // Work on a copy of the transparent face, before the body and props are composited.
 export function tintLabIrises(source, swatch) {
   if (!source || !swatch) return source;
-  const layer=document.createElement('canvas');
+  const layer=createSurface();
   layer.width=source.width;
   layer.height=source.height;
   const ctx=layer.getContext('2d');

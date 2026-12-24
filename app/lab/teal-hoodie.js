@@ -1,3 +1,4 @@
+import {path2d} from './drawing.mjs';
 // Master canvas coordinates. Follow the curved barrel independently of the gesture.
 export function drawTealHoodie(ctx,pose) {
   const tilt=pose==='left'?1:pose==='right'?-1:0;
@@ -11,7 +12,7 @@ export function drawTealHoodie(ctx,pose) {
     return g;
   }
   function paint(d,fill,line,width=1) {
-    const path=new Path2D(d);
+    const path=path2d(d);
     if(fill){ctx.fillStyle=fill;ctx.fill(path);}
     if(line){ctx.strokeStyle=line;ctx.lineWidth=width;ctx.stroke(path);}
   }

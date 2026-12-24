@@ -1,3 +1,4 @@
+import {createSurface} from './drawing.mjs';
 export function smoothstep(low, high, value) {
   const t = Math.max(0, Math.min(1, (value - low) / (high - low)));
   return t * t * (3 - 2 * t);
@@ -15,7 +16,7 @@ function luminance(red, green, blue) {
 }
 
 function buffer(width, height) {
-  const canvas = document.createElement('canvas');
+  const canvas = createSurface();
   canvas.width = width;
   canvas.height = height;
   return canvas.getContext('2d', {willReadFrequently: true});

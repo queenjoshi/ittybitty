@@ -1,3 +1,4 @@
+import {createSurface,path2d} from './drawing.mjs';
 import {drawInsetRim} from './face-relief';
 import {eyePlacements} from './eye-effects';
 import {drawFaceRelief, smoothstep} from './face-relief';
@@ -27,7 +28,7 @@ const grills = {
 };
 
 function mouthShape(w, opening, curve) {
-  const path = new Path2D();
+  const path = path2d();
   path.moveTo(-w, 0);
   path.bezierCurveTo(-w * .58, curve - opening, w * .58, curve - opening, w, 0);
   path.bezierCurveTo(w * .62, curve + opening, -w * .62, curve + opening, -w, 0);
@@ -158,7 +159,7 @@ function mouthPaint(red, green, blue) {
 }
 
 export function drawSuppliedMouth(context, source, clip) {
-  const outline = new Path2D(suppliedMouths[clip]);
+  const outline = path2d(suppliedMouths[clip]);
   const tall = clip === 'hype-mouth';
   drawFaceRelief(context, source, outline, tall ? [494, 473, 141, 100] : [494, 499, 141, 73],
     tall ? [470, 574] : [498, 574], 6, mouthPaint);
@@ -167,7 +168,7 @@ export function drawSuppliedMouth(context, source, clip) {
 
   const x = 502;
   const y = tall ? 477 : 509;
-  const sprite = document.createElement('canvas');
+  const sprite = createSurface();
   sprite.width = 125;
   sprite.height = tall ? 86 : 52;
   const layer = sprite.getContext('2d', {willReadFrequently: true});
