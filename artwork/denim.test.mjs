@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {defaultDress,starter,freeLayers,availableClothing} from '../app/lab/starter.js';
-import {resolveArms,resolveOutfit} from '../app/lab/pose-outfit.mjs';
+import {projectOutfit,resolveArms,resolveOutfit} from '../app/lab/pose-outfit.mjs';
 import {apply,fresh,denimId,packs,requiredPacks} from '../app/launch/ledger.mjs';
 import {dressed,encodeLook,decodeLook} from '../app/launch/looks.js';
 import clothing from '../app/lab/clothing.json' with {type:'json'};
@@ -313,6 +313,35 @@ test('white base outfits cover the barrel with every gesture and direction',asyn
     }
     for(let y=1056;y<1080;y++){
       assert.ok(lining[y*1122+561]>245,pose+' missing inner hem at '+y);
+    }
+  }
+});
+
+test('hair stays joined at the temples for each pose before hands are drawn',async()=>{
+  const {default:sharp}=await import('sharp');
+  const pixels=path=>sharp(path).ensureAlpha().raw().toBuffer();
+  for(const pose of ['straight','left','right']){
+    const base=await pixels('public/itty/'+pose+'.webp');
+    for(const {id} of freeLayers['Female Hair']){
+      const [front,back]=await Promise.all(['front','back'].map(async part=>{
+        const input=await pixels('public/itty/hair/straight/'+id+'-'+part+'.png');
+        if(pose==='straight')return input;
+        const output=Buffer.alloc(input.length);
+        projectOutfit(input,output,1122,1402,pose);
+        return output;
+      }));
+      for(let y=335;y<=465;y++){
+        const alpha=x=>4*(1122*y+x)+3;
+        for(const sign of [-1,1]){
+          let x=561;
+          while(base[alpha(x)]>128)x+=sign;
+          for(let offset=-2;offset<=10;offset++){
+            const i=alpha(x+sign*offset);
+            if(Math.max(base[i],front[i],back[i])<180)
+              assert.fail(id+' '+pose+' gap at '+(x+sign*offset)+', '+y);
+          }
+        }
+      }
     }
   }
 });
