@@ -218,7 +218,20 @@ export async function composeStarterFrame(pose,chosen) {
   }
 
   if(chosen.Memes?.pencilCostume) await drawSamurai(ctx,pose,chosen.samuraiParts,load);
-  if(fringe)ctx.drawImage(fringe,0,0);
+  if(fringe && back){
+    // Raised hands can live in the rear arm pass. Exclude only its visible
+    // pixels from the fringe so hidden shoulder anchors stay behind the body.
+    const mask=document.createElement('canvas');
+    mask.width=frame.width;
+    mask.height=frame.height;
+    const layer=mask.getContext('2d');
+    layer.drawImage(back,0,0);
+    layer.globalCompositeOperation='destination-out';
+    layer.drawImage(base,0,0);
+    layer.globalCompositeOperation='source-out';
+    layer.drawImage(fringe,0,0);
+    ctx.drawImage(mask,0,0);
+  }else if(fringe)ctx.drawImage(fringe,0,0);
   if(hat) positionHat(ctx,pose,hat,faceId,await load('/itty/headwear/ref-'+hat+'.png'));
   if (hands) ctx.drawImage(hands,0,0);
   if(chosen.Memes && !chosen.Memes.pencilCostume) drawMeme(ctx,chosen.Memes.id,pose);
