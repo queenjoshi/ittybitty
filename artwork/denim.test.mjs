@@ -19,9 +19,9 @@ function select(face,hand){
   return chosen;
 }
 
-test('Denim is paid and Cardigan and Black Quilted Vest are free',()=>{
+test('Denim is paid and Cardigan and fitted garments are free',()=>{
   assert.deepEqual(packs.filter(p=>['Clothing','Accessories'].includes(p.category)).map(p=>p.id),[denimId]);
-  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT064']);
+  assert.deepEqual(freeLayers.Clothing.map(c=>c.id),['CLT008','CLT064','CLT069']);
 });
 
 for(const pack of [denimId,null]){
@@ -117,8 +117,8 @@ test('Focused shades only separate front arms, never hands embedded in the cardi
   }
 });
 
-test('Black Quilted Vest keeps independent gestures and pose artwork after save',()=>{
-  const vest=freeLayers.Clothing.find(c=>c.id==='CLT064');
+for(const id of ['CLT064','CLT069'])test(id+' keeps independent gestures and pose artwork after save',()=>{
+  const vest=freeLayers.Clothing.find(c=>c.id===id);
   for(const pose of ['straight','left','right']){
     assert.ok(existsSync('public/itty/clothing/'+pose+'/'+vest.fittedLayer+'.png'));
     for(const gesture of starter.Expressions){
@@ -157,5 +157,18 @@ test('female hairstyles save independently of pose, clothing and hats',()=>{
       assert.equal(result.Clothing,chosen.Clothing);
       assert.deepEqual(requiredPacks(null,chosen),[]);
     }
+  }
+});
+
+for(const id of ['EXP002','EXP004','EXP005','EXP006','EXP021'])test('Female sundress saves with matching hands for '+id+' in each direction',()=>{
+  const gesture=freeLayers.Expressions.find(item=>item.id===id);
+  const dress=freeLayers.Clothing.find(item=>item.id==='CLT069');
+  for(const pose of ['straight','left','right']){
+    const look=encodeLook(pose,{...select(gesture,gesture),female:true,Clothing:dress},'#fff',null);
+    const result=dressed(decodeLook(look),null);
+    assert.equal(result.female,true);
+    assert.equal(result.Expressions,gesture);
+    assert.equal(result['Hand Gesture'],gesture);
+    assert.equal(result.Clothing,dress);
   }
 });

@@ -17,6 +17,7 @@ const allCategories = Object.keys(starter);
 const costumes=memeWardrobe.map(costumeTab);
 const packGroup=p=>p.category||'Featured';
 const groups=[...new Set(packs.map(packGroup))];
+const femaleDressLook = (outfit,item) => outfit.id==='CLT069' && ['EXP002','EXP004','EXP005','EXP006','EXP021'].includes(item.id);
 const defaults = {female:false};
 const poses = ['left','straight','right'];
 
@@ -124,6 +125,7 @@ export default function Lab() {
     const clothing=starter.Clothing.find(c=>params.get('clothing')===c.id || params.get('pack')==='Clothing-'+c.id);
     if(clothing){
       initial.Clothing=clothing;
+      if(clothing.defaultGesture && !params.has('gesture'))applyDressGesture(initial,clothing);
       setTab('Hand Gesture');
     }
     const hat=starter.Headwear.find(item=>item.id===params.get('headwear'));
@@ -155,6 +157,15 @@ export default function Lab() {
     return ()=>{cancelled=true;};
   },[pose,chosen,pack]);
 
+  function applyDressGesture(next,item){
+    const current=(next['Hand Gesture'] ?? next.Expressions)?.id;
+    const id=starter['Hand Gesture'].some(hand=>hand.id===current) ? current : item.defaultGesture;
+    next['Hand Gesture']=starter['Hand Gesture'].find(hand=>hand.id===id);
+    next.Expressions ??= next['Hand Gesture'];
+    next.jacketPacks={...next.jacketPacks};
+    delete next.jacketPacks['Hand Gesture'];
+  }
+
   function select(category,item) {
     if(category==='Clothing' && (jacketSlots.includes(expansion?.category) || samurai || expansion?.category==='Accessories' || expansion?.category==='Female Eyes' || expansion?.category==='Female Brows'))setPack(null);
     if(samurai && ['Expressions','Hand Gesture','Eye Colour','Mouths'].includes(category))setPack(null);
@@ -169,6 +180,7 @@ export default function Lab() {
       if(category==='Clothing' && jacketSlots.includes(expansion?.category)){
         next.jacketPacks={...current.jacketPacks,[expansion.category]:pack};
       }
+      if(category==='Clothing' && item?.defaultGesture)applyDressGesture(next,item);
       if(!item)delete next[category];
       if(category==='Body Colour') delete next['Body Finish'];
       if(category==='Body Finish'){
@@ -177,8 +189,9 @@ export default function Lab() {
       return next;
     });
   }
-  function cardiganLook(item) {
-    select('Clothing',starter.Clothing[0]);
+  function matchingLook(outfit,item) {
+    if(femaleDressLook(outfit,item))changeGender(true);
+    select('Clothing',outfit);
     select('Expressions',item);
     select('Hand Gesture',item);
   }
@@ -278,13 +291,15 @@ export default function Lab() {
             {tab==='Body Colour' && <span aria-hidden="true" className="colour-dot" style={{backgroundColor:'rgb('+palette[item.colour].join(',')+')'}}/>}
             {item.name}{item.preview && <small> · Pending</small>}
           </button>)}</div>
-        {tab==='Clothing' && <>
-          <p>Cardigan · matching face and hands</p>
-          <div className="choices">{starter.Expressions.map(item=>{
-            const active=displayed.Clothing?.id==='CLT008' && displayed.Expressions===item && displayed['Hand Gesture']===item;
-            return <button key={item.id} className={active?'on':''} aria-pressed={active} onClick={()=>cardiganLook(item)}>{item.name}</button>;
-          })}</div>
-        </>}
+        {tab==='Clothing' && starter.Clothing.filter(outfit=>outfit.id==='CLT008' || outfit.id==='CLT069').map(outfit=>
+          <div key={outfit.id}>
+            <p>{outfit.name} · matching face and hands</p>
+            <div className="choices">{starter.Expressions.map(item=>{
+              const femalePreset=femaleDressLook(outfit,item);
+              const active=(!femalePreset || female) && displayed.Clothing===outfit && displayed.Expressions===item && displayed['Hand Gesture']===item;
+              return <button key={item.id} className={active?'on':''} aria-pressed={active} onClick={()=>matchingLook(outfit,item)}>{item.name}{femalePreset && ' (Female)'}</button>;
+            })}</div>
+          </div>)}
         {displayed[tab] && !(replacesBody && tab.startsWith('Body ')) && <button className="clear-trait" onClick={()=>setChosen(current=>{
           const next={...current};
           if(current.jacketPacks?.[tab]){
