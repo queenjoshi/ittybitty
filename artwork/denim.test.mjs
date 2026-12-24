@@ -132,8 +132,8 @@ test('Black Quilted Vest keeps independent gestures and pose artwork after save'
   }
 });
 
-test('free gold-band Jester Hat survives saving with each pose and clothing choice',()=>{
-  const hat=freeLayers.Headwear.find(item=>item.id==='jester-gold');
+for(const id of ['jester-gold','royal-blue'])test(id+' survives saving with each pose and clothing choice',()=>{
+  const hat=freeLayers.Headwear.find(item=>item.id===id);
   assert.ok(existsSync('public/itty/headwear/ref-'+hat.id+'.png'));
   for(const pose of ['straight','left','right'])for(const Clothing of [undefined,...freeLayers.Clothing]){
     const chosen={Headwear:hat,Clothing,Expressions:freeLayers.Expressions[0]};

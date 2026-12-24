@@ -119,7 +119,7 @@ export const freeLayers={
   'Eye Colour':starter['Eye Colour'],
   Expressions:freeExpressions,
   'Hand Gesture':freeExpressions,
-  Headwear:[{id:'jester-gold',name:'Jester Hat'}],
+  Headwear:[{id:'jester-gold',name:'Jester Hat'},{id:'royal-blue',name:'Royal Blue Cap'}],
   Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT064',name:'Black Quilted Vest',fittedLayer:'CLT064'}],
   Mouths:starter.Mouths,
 };
