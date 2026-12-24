@@ -8,9 +8,9 @@ async function build(){
   const silhouette=`M410 610 L410 310 L522 331 L522 345
     C550 304 741 298 791 346 L791 329 L906 315 L906 610
     L823 656 Q793 669 755 661 Q731 654 721 624
-    C773 637 799 577 785 460 L737 376
-    Q685 454 615 438 Q602 427 580 439 Q557 448 532 451
-    C519 551 522 631 589 622 Q580 680 494 655 Z`;
+    C757 634 792 601 785 460 L737 376
+    Q688 448 615 433 Q603 426 581 437 Q557 448 532 451
+    C521 550 523 581 555 611 Q566 629 589 622 Q580 680 494 655 Z`;
   const mask=await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1312" height="1632"><path fill="white" d="${silhouette}"/></svg>`)).extractChannel('alpha').raw().toBuffer();
   const front=Buffer.alloc(data.length),back=Buffer.alloc(data.length);
   for(let i=0;i<mask.length;i++){
@@ -21,8 +21,16 @@ async function build(){
     const alpha=outside ? Math.min(1,Math.max(0,(248-g)/116)) :
       y>580 ? Math.min(1,Math.max(0,(r*.72-g+8)/20)) : 1;
     // Keep the reference lashes out of the swept fringe.
-    const source=x>531 && x<616 && y>424 && (r<100 || y>435) ? p-4*info.width*14 : p;
-    data.copy(front,p,source,source+3);
+    const lift=19*Math.max(0,1-((x-571)/80)**2)**2*Math.min(1,Math.max(0,(y-398)/37));
+    const source=p-4*info.width*Math.floor(lift);
+    const fraction=lift-Math.floor(lift);
+    // Continue the dark inner lock across the reference pencil's edge.
+    const lock=x>=517 && x<=536 && y>465 && y<609;
+    const mix=lock ? Math.min(1,(y-465)/30,(609-y)/24,(x-517)/7,(536-x)/7) : 0;
+    for(let c=0;c<3;c++){
+      const strand=data[source+c]*(1-fraction)+data[source+c-4*info.width]*fraction;
+      front[p+c]=Math.round(strand*(1-mix)+data[p-4*16+c]*mix);
+    }
     front[p+3]=Math.round(mask[i]*alpha);
   }
   // Continue the temple locks behind the barrel, allowing for both tilts.

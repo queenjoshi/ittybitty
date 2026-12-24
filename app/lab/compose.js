@@ -228,6 +228,19 @@ export async function composeStarterFrame(pose,chosen) {
     layer.drawImage(back,0,0);
     layer.globalCompositeOperation='destination-out';
     layer.drawImage(base,0,0);
+    if(hairId==='caramel-bob' && gestureId==='EXP002' && !jacket){
+      // Continue the diagonal of each raised arm across the barrel edge.
+      // The curls turn inward here, so a vertical cut leaves square ends.
+      const shift={left:-22,straight:0,right:23}[pose];
+      layer.save();
+      layer.globalCompositeOperation='source-over';
+      const lift=pose==='straight' ? 0 : 11;
+      layer.translate(shift,-lift);
+      layer.clip(new Path2D('M380 502 L440 502 Q453 524 483 531 L516 531 V590 H380 Z M745 502 L687 502 Q671 524 644 531 L604 531 V590 H745 Z'));
+      layer.drawImage(back,-shift,lift);
+      layer.drawImage(base,-shift,lift);
+      layer.restore();
+    }
     layer.globalCompositeOperation='source-out';
     layer.drawImage(fringe,0,0);
     ctx.drawImage(mask,0,0);
