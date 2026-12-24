@@ -119,6 +119,13 @@ export const freeLayers={
   'Eye Colour':starter['Eye Colour'],
   Expressions:freeExpressions,
   'Hand Gesture':freeExpressions,
+  'Female Hair':[
+    {id:'chestnut-bob',name:'Chestnut Bob'},
+    {id:'swept-bob',name:'Side-Swept Bob'},
+    {id:'chestnut-waves',name:'Chestnut Waves'},
+    {id:'bow-waves',name:'Pink Bow Waves'},
+    {id:'fringe-bob',name:'Bob with Bangs'},
+  ],
   Headwear:[{id:'jester-gold',name:'Jester Hat'},{id:'royal-blue',name:'Royal Blue Cap'}],
   Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT064',name:'Black Quilted Vest',fittedLayer:'CLT064'}],
   Mouths:starter.Mouths,

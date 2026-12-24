@@ -98,7 +98,7 @@ export async function composeStarterFrame(pose,chosen) {
     : jacket || artwork(clothing,Accessories.id,pose);
   const pattern=body?.colour ? null : artwork(patterns,body?.pattern,pose);
   const overlay=(Expressions || Mouths) && Eyes?.withMouth || Eyes?.overlay;
-  const [base,print,rawBack,rawFront,rawFace,rawGarment,rawEyes,rawOverlay,mouthLayer,brows]=await Promise.all([
+  const [base,print,rawBack,rawFront,rawFace,rawGarment,rawEyes,rawOverlay,mouthLayer,brows,rawHair]=await Promise.all([
     load('/itty/'+pose+'.webp'), load(pattern?.src), load(arms?.backSrc), load(arms?.frontSrc),
     load(Eyes && Mouths ? null : artwork(expressions,faceId,pose)?.src), load(vest?.src),
     load(artwork(expressions,Eyes?.eyeLayer,pose)?.src),
@@ -106,6 +106,8 @@ export async function composeStarterFrame(pose,chosen) {
     load(Mouths?.overlay ? '/itty/mouths/'+pose+'/'+Mouths.overlay+'.png'
       : artwork(expressions,Mouths?.mouthLayer,pose)?.src),
     load(female && femalePath(chosen['Female Brows'])),
+    load(chosen['Female Hair'] && !chosen.Memes?.pencilCostume
+      ? '/itty/hair/straight/'+chosen['Female Hair'].id+'.png' : null),
   ]);
   const face=tintLabIrises(rawFace, Eyes || Expressions?.id==='EXP009' ? null : tint);
   const eyeLayer=tintLabIrises(rawEyes,tint);
@@ -176,6 +178,8 @@ export async function composeStarterFrame(pose,chosen) {
   ctx.restore();
   if (hoodie && !chosen.female && !garment && !chosen.Memes?.pencilCostume)
     drawTealHoodie(ctx,pose);
+  const hair=rawHair && (pose==='straight' ? rawHair : fitOutfit(rawHair,pose));
+  if(hair && jacket)ctx.drawImage(hair,0,0);
   if (garment) {
     ctx.save();
     if(!jacket && !Accessories.fittedLayer) clipSleevelessOutfit(ctx,pose,false);
@@ -184,6 +188,7 @@ export async function composeStarterFrame(pose,chosen) {
     ctx.restore();
   }
 
+  if(hair && !jacket)ctx.drawImage(hair,0,0);
   if(chosen.Memes?.pencilCostume) await drawSamurai(ctx,pose,chosen.samuraiParts,load);
   if(hat) positionHat(ctx,pose,hat,faceId,await load('/itty/headwear/ref-'+hat+'.png'));
   if (hands) ctx.drawImage(hands,0,0);

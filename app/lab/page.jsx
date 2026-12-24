@@ -102,6 +102,7 @@ export default function Lab() {
     if((female && expansion?.category==='Clothing' && !isJacketPack(pack)) || ['Eyes','Female Eyes','Female Brows'].includes(expansion?.category)) setPack(null);
     setChosen(current=>{
       const next={...current,female};
+      if(!female)delete next['Female Hair'];
 
       return next;
     });
@@ -130,6 +131,12 @@ export default function Lab() {
       initial.Headwear=hat;
       setTab('Headwear');
     }
+    const hair=starter['Female Hair'].find(item=>item.id===params.get('hair'));
+    if(hair){
+      initial.female=true;
+      initial['Female Hair']=hair;
+      setTab('Female Hair');
+    }
     setChosen(initial);
   },[]);
   const busy=ready?.pack!==pack || ready?.pose!==pose || ready?.chosen!==chosen;
@@ -154,6 +161,7 @@ export default function Lab() {
     if((!samurai && expansion?.category==='Memes' && ['Expressions','Hand Gesture'].includes(category)) || (replacesBody && category.startsWith('Body ')) || expansion?.category===category) setPack(null);
     setChosen(current=>{
       const next={...current,[category]:item};
+      if(category==='Female Hair' && item)next.female=true;
       if(current.jacketPacks?.[category]){
         next.jacketPacks={...current.jacketPacks};
         delete next.jacketPacks[category];

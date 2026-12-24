@@ -144,3 +144,18 @@ for(const id of ['jester-gold','royal-blue'])test(id+' survives saving with each
     assert.equal(result.Clothing,Clothing);
   }
 });
+
+test('female hairstyles save independently of pose, clothing and hats',()=>{
+  for(const hair of freeLayers['Female Hair']){
+    assert.ok(existsSync('public/itty/hair/straight/'+hair.id+'.png'));
+    for(const pose of ['left','straight','right']){
+      const chosen={female:true,'Female Hair':hair,Headwear:freeLayers.Headwear[0],Clothing:freeLayers.Clothing[1]};
+      const look=encodeLook(pose,chosen,'#fff',null);
+      const result=dressed(decodeLook(look),null);
+      assert.equal(result['Female Hair'],hair);
+      assert.equal(result.Headwear,chosen.Headwear);
+      assert.equal(result.Clothing,chosen.Clothing);
+      assert.deepEqual(requiredPacks(null,chosen),[]);
+    }
+  }
+});
