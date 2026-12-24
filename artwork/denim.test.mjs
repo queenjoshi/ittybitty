@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {starter,freeLayers,presetFace} from '../app/lab/starter.js';
+import {defaultDress,starter,freeLayers,presetFace} from '../app/lab/starter.js';
 import {resolveArms,resolveOutfit} from '../app/lab/pose-outfit.mjs';
 import {apply,fresh,denimId,packs,requiredPacks} from '../app/launch/ledger.mjs';
 import {dressed,encodeLook,decodeLook} from '../app/launch/looks.js';
@@ -146,7 +146,7 @@ for(const id of ['jester-gold','royal-blue'])test(id+' survives saving with each
 });
 
 test('saved looks ignore retired hair while retaining female faces and hats',()=>{
-  assert.ok(!('Female Hair' in freeLayers));
+  assert.deepEqual(freeLayers['Female Hair'].map(item=>item.id),['auburn-waves']);
   for(const hat of freeLayers.Headwear){
     const face=freeLayers.Expressions[0];
     const look=encodeLook('straight',{female:true,Headwear:hat,Expressions:face},'#fff',null);
@@ -197,6 +197,55 @@ test('Purple Tulle Dress preserves Chill, Hype, Fierce, Glitch, Focused, Relaxed
       assert.equal(result.Clothing,dress);
       assert.equal(result.Expressions,face);
       assert.equal(result['Hand Gesture'],hand);
+    }
+  }
+});
+
+test('purple tulle has continuous coverage through the waist and front hem',async()=>{
+  const {default:sharp}=await import('sharp');
+  for(const pose of ['left','straight','right']){
+    const path='public/itty/clothing/'+pose+'/CLT070';
+    const front=await sharp(path+'.png').extractChannel('alpha').raw().toBuffer();
+    const {data:rear,info}=await sharp(path+'-back.png').extractChannel('alpha').raw().toBuffer({resolveWithObject:true});
+    assert.deepEqual([info.width,info.height],[1122,1402]);
+    assert.ok(rear.subarray(1050*1122).some(a=>a>64));
+    assert.ok(!rear.subarray(0,950*1122).some(Boolean));
+    for(let y=650;y<=1100;y++){
+      const row=front.subarray(y*1122+490,y*1122+630);
+      assert.ok(row.every(a=>a>125),pose+' gap at row '+y);
+    }
+  }
+});
+
+test('Auburn Waves saves with each pose and both hair passes load',async()=>{
+  const {default:sharp}=await import('sharp');
+  const hair=freeLayers['Female Hair'][0];
+  for(const part of ['front','back']){
+    const image=await sharp('public/itty/hair/straight/'+hair.id+'-'+part+'.png').metadata();
+    assert.deepEqual([image.width,image.height,image.hasAlpha],[1122,1402,true]);
+  }
+  for(const pose of ['left','straight','right']){
+    const chosen={female:true,'Female Hair':hair,Clothing:freeLayers.Clothing[2]};
+    const look=encodeLook(pose,chosen,'#fff',null);
+    assert.equal(dressed(decodeLook(look),null)['Female Hair'],hair);
+    assert.deepEqual(requiredPacks(null,chosen),[]);
+  }
+});
+
+test('white defaults follow gender and give way to explicit outfits',async()=>{
+  const {default:sharp}=await import('sharp');
+  for(const female of [false,true]){
+    const layer=female?'white-flare':'white-dress';
+    const look={female,Expressions:starter.Expressions[0]};
+    assert.equal(defaultDress({female}),null);
+    assert.equal(defaultDress(look),layer);
+    assert.equal(defaultDress({female,'Hand Gesture':look.Expressions}),layer);
+    assert.equal(defaultDress({...look,Accessories:{id:'CLT012'}}),null);
+    assert.equal(defaultDress({...look,Memes:{pencilCostume:true}}),null);
+    for(const Clothing of freeLayers.Clothing)assert.equal(defaultDress({...look,Clothing}),null);
+    for(const pose of ['straight','left','right']){
+      const {width,height,hasAlpha}=await sharp('public/itty/clothing/'+pose+'/'+layer+'.png').metadata();
+      assert.deepEqual([width,height,hasAlpha],[1122,1402,true]);
     }
   }
 });

@@ -12,6 +12,7 @@ import {dressed} from '../launch/looks';
 import Wordmark from '../wordmark';
 import './lab.css';
 import './studio.css';
+import './royal.css';
 
 const allCategories = Object.keys(starter);
 const costumes=memeWardrobe.map(costumeTab);
@@ -103,7 +104,7 @@ export default function Lab() {
     if((female && expansion?.category==='Clothing' && !isJacketPack(pack)) || ['Eyes','Female Eyes','Female Brows'].includes(expansion?.category)) setPack(null);
     setChosen(current=>{
       const next={...current,female};
-
+      if(!female)delete next['Female Hair'];
       return next;
     });
   }
@@ -131,6 +132,12 @@ export default function Lab() {
     if(hat){
       initial.Headwear=hat;
       setTab('Headwear');
+    }
+    const hair=starter['Female Hair'].find(item=>item.id===params.get('hair'));
+    if(hair){
+      initial.female=true;
+      initial['Female Hair']=hair;
+      setTab('Female Hair');
     }
     setChosen(initial);
   },[]);
@@ -166,6 +173,7 @@ export default function Lab() {
     if((!samurai && expansion?.category==='Memes' && ['Expressions','Hand Gesture'].includes(category)) || (replacesBody && category.startsWith('Body ')) || expansion?.category===category) setPack(null);
     setChosen(current=>{
       const next={...current,[category]:item};
+      if(category==='Female Hair' && item)next.female=true;
       if(current.jacketPacks?.[category]){
         next.jacketPacks={...current.jacketPacks};
         delete next.jacketPacks[category];
@@ -207,7 +215,7 @@ export default function Lab() {
     link.href=out.toDataURL();
     link.click();
   }
-  return <main className="ittylab">
+  return <main className="ittylab royal">
     <header>
       <a className="house" href="/"><img src="/itty/logo.webp" alt=""/>House of Joshi</a>
       <h1 aria-label="Itty Bitty Lab"><Wordmark/>Lab</h1>
@@ -215,7 +223,7 @@ export default function Lab() {
     </header>
     <section className="labgrid">
       <aside className="trait-panel" aria-label="Trait library">
-        <small>01 / MASTER BODY</small><h2>Character</h2>
+        <small>Create</small><h2>Character</h2>
         <div className="poses gender-options" role="group" aria-label="Character gender">
           {['Male','Female'].map((label,index)=>{
             const active=female===(index===1);
@@ -242,8 +250,17 @@ export default function Lab() {
       </aside>
       <article className="preview-panel" aria-label="Live preview">
         <div className="stage" style={{backgroundColor:bg}} aria-busy={busy&&!error}>
-          <span>{error?'RENDER ERROR':busy?'LOADING':'LIVE PREVIEW'}</span>
-          <i className="candy-ring" aria-hidden="true"/><i className="candy-star" aria-hidden="true">✦</i>
+          <div className="portrait-bar">
+            <span role="status">{error?'RENDER ERROR':busy?'LOADING':'Live preview'}</span>
+            <svg aria-hidden="true" width="38" height="30" viewBox="0 0 40 32" fill="#ffcf57" stroke="#813f21" strokeWidth="1.5" strokeLinejoin="round">
+              <path d="M6 23 3 8l10 7 7-12 7 12 10-7-3 15Z"/>
+              <rect x="6" y="24" width="28" height="5" rx="2.5"/>
+              <path fill="#ec6397" d="m20 12 4 5-4 5-4-5Z"/>
+              <circle cx="3" cy="7" r="2.2"/><circle cx="37" cy="7" r="2.2"/><circle cx="20" cy="3" r="2.2"/>
+            </svg>
+            <label className="studio-color">Background<input aria-label="Studio background" type="color" value={bg} onChange={e=>setBg(e.target.value)}/></label>
+          </div>
+          <i className="sparkles" aria-hidden="true"/>
           <canvas style={{visibility:error?'hidden':'visible'}} className={motion?'itty-motion-'+motion:''} ref={canvas} width={1122} height={1402}/>
           {motion==='dust' && <div className="itty-motion-particles" aria-hidden="true"/>}
 
@@ -275,10 +292,10 @@ export default function Lab() {
             <button disabled={!samurai} onClick={()=>{setPack(null);setTab('Packs')}}>Clear set</button>
           </div>
           <p><a href={'/expansions?pack='+costumeId}>View pack · {packFor(costumeId).priceEth} ETH on Base</a></p>
-        </>:<><small>03 / CUSTOMISE</small><h2>{tab}</h2>
+        </>:<><small>Customise</small><h2>{tab}</h2>
         {tab==='Expressions' && <p>Choose a face here. Pick the arms separately under Hand Gesture.</p>}
         {tab==='Hand Gesture' && <p>Change the arms and hands while keeping the face.</p>}
-        <div className="choices">{starter[tab].map(item=>
+        <div className="choices" data-category={tab}>{starter[tab].map(item=>
           <button key={item.name} disabled={!!item.preview} className={!(replacesBody && tab.startsWith("Body ")) && displayed[tab]===item?'on':''} aria-pressed={!(replacesBody && tab.startsWith("Body ")) && displayed[tab]===item} onClick={()=>select(tab,item)}>
             {item.swatch && <span aria-hidden="true" className="colour-dot" style={{backgroundColor:item.swatch}}/>}
             {tab==='Body Colour' && <span aria-hidden="true" className="colour-dot" style={{backgroundColor:'rgb('+palette[item.colour].join(',')+')'}}/>}
@@ -304,7 +321,7 @@ export default function Lab() {
           return next;
         })}>Clear selection</button>}
         </>}
-        <label className="studio-color">Studio background<input aria-label="Studio background" type="color" value={bg} onChange={e=>setBg(e.target.value)}/></label>
+
         <details><summary>Selected DNA</summary><p>{female?'Female':'Male'} · {pose}</p>
         {expansion && <p>{expansion.series} · {expansion.name} · {previewOnly?'Paid preview':'Bound'}</p>}
         {samurai && <p>{costumeParts(pack).join(' · ')}</p>}

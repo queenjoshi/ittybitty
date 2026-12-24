@@ -1,0 +1,106 @@
+body .ittylab.royal {
+  --ink:#392050;
+  --cream:#fffbf4;
+  --trim:#e8bc71;
+  --velvet:#65369a;
+  background:radial-gradient(ellipse at top,#714597 0%,transparent 72%),#32194e;
+  font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;
+}
+.royal header .house,.royal header h1 {color:#fff5d8}
+.royal header .house img {border:1px solid var(--trim)}
+.royal .labgrid > :is(aside,article) {
+  border:2px solid var(--trim);
+  background:linear-gradient(#fffaf0,#fff7fc);
+  border-radius:24px;
+  box-shadow:0 5px #200e374d,inset 0 0 0 3px #fff;
+  scrollbar-color:#ceb8dc transparent;
+}
+.royal .labgrid aside > small {
+  font:800 11px system-ui;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:#87587e;
+}
+.royal .labgrid h2 {font:700 clamp(24px,2vw,32px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:5px 0 16px}
+.royal .labgrid h2::after {content:' ✦';color:#c98a31;font-size:.65em;vertical-align:middle}
+.royal .labgrid button:not(.meme-colours button) {
+  border:1px solid #decee5;
+  background:white;
+  box-shadow:0 2px #4823610c;
+  border-radius:13px;
+  font-family:inherit;
+  font-weight:650;
+}
+body .royal .labgrid :is(nav,.choices) > button:not(.on,[aria-pressed=true],:disabled) {
+  background:white;
+  box-shadow:0 2px #4823610c;
+}
+.royal .labgrid .poses,.royal .labgrid .library-switch {
+  padding:4px;gap:3px;background:#efe6f7;border:0;border-radius:16px;
+}
+.royal .labgrid :is(.poses,.library-switch) button:not(.on) {background:transparent;border-color:transparent;box-shadow:none}
+.royal .labgrid button.on:not(.meme-colours button) {
+  color:white;background:linear-gradient(#8051b4,#602c92);border-color:#592a86;box-shadow:0 2px #411a66;
+}
+body .royal .labgrid :is(nav,.choices,.poses,.library-switch,.actions) > button:hover:not(:disabled) {
+  border-color:#ab7cc8;box-shadow:0 2px 6px #65369a33;
+}
+.royal .labgrid nav {gap:5px}
+.royal .labgrid nav button {padding:7px 12px;font-size:13px}
+.royal nav button span {border-radius:20px;background:#efe4f9;color:#663f88;min-width:24px;padding:3px;text-align:center}
+.royal .layer-panel details {border-top:1px solid #ebddea;padding:16px 0 4px;margin-top:18px}
+.royal .layer-panel .choices[data-category="Body Colour"] button {display:grid;justify-items:center;gap:6px}
+.royal .choices[data-category="Body Colour"] .colour-dot {
+  width:30px;height:30px;margin:0;box-shadow:inset 0 3px 3px #ffffff70,inset 0 -4px 4px #36134724,0 2px 3px #391b4920;
+}
+.royal .labgrid .preview-panel {overflow:hidden}
+.royal .stage {
+  grid-template-rows:auto minmax(0,1fr);
+  border-bottom:1px solid var(--trim);
+  padding:0 10px 12px;
+}
+.royal .stage::before {
+  content:"";position:absolute;inset:42px 12px 10px;pointer-events:none;
+  border:2px solid #fff8dfcc;border-radius:48% 48% 18px 18px / 34% 34% 18px 18px;
+  box-shadow:0 0 0 1px #b8814255,inset 0 0 0 1px #b8814255;
+}
+.royal .portrait-bar {display:grid;grid-template-columns:1fr auto 1fr;width:100%;align-items:center;padding:9px 4px;position:relative}
+.royal .portrait-bar svg {filter:drop-shadow(0 2px 0 #fff9df)}
+.royal .stage .portrait-bar span,.royal .portrait-bar .studio-color {
+  position:static;justify-self:start;border:1px solid #e4c38e;background:#fffaf2;
+  color:var(--ink);font:700 12px system-ui;letter-spacing:0;padding:7px 10px;margin:0;border-radius:20px;
+}
+.royal .portrait-bar .studio-color {justify-self:end;padding:4px 6px 4px 10px;gap:6px;cursor:pointer}
+.royal .studio-color input {width:26px;height:22px;border:1px solid #b996a9;padding:0}
+.royal .stage canvas {width:min(98cqw,calc(78cqh - 40px))}
+.royal .sparkles {inset:0;color:#ffce51;font:normal 42px Georgia;text-shadow:0 1px 0 #9e602a,-1px -1px #fff;pointer-events:none}
+.royal .sparkles::before,.royal .sparkles::after {content:"✦";position:absolute;left:12%;top:30%;text-shadow:16px -14px #fff8dc,0 1px #9e602a}
+.royal .sparkles::after {left:auto;right:13%;top:70%;transform:scale(.75)}
+.royal .preview-panel .actions {background:#fffbf4;padding:14px 8px;gap:7px}
+.royal .preview-panel .actions > button.gold {background:linear-gradient(#ffe79b,#ffca57);color:#502e31;border-color:#ca8b31;box-shadow:0 2px #ba7923}
+@media (max-width:920px) {
+  .royal .labgrid .layer-panel h2 {font-size:22px;margin:0 0 10px}
+  .royal .labgrid .trait-panel {grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:7px;padding:9px}
+  .royal .library-switch,.royal .mobile-traits,.royal .pack-browser {grid-column:1/-1}
+  .royal .labgrid .trait-panel .poses button {font-size:12px;padding:8px 0}
+  .royal .labgrid .trait-panel select {border:1px solid #decbe7;background:white}
+  .royal .labgrid .preview-panel .actions {padding:8px 3px;gap:4px}
+  .royal .preview-panel .actions > button {padding:8px 5px;font-size:11px}
+  .royal .stage {padding:0 4px 5px}
+  .royal .portrait-bar {padding:4px}
+  .royal .stage canvas {width:min(98cqw,calc(78cqh - 30px))}
+  .royal .stage::before {inset:33px 7px 5px}
+  .royal .sparkles {font-size:24px}
+}
+@media(max-width:360px) {
+  .royal .labgrid .trait-panel {grid-template-columns:minmax(0,1fr)}
+  .royal .stage .portrait-bar span,.royal .portrait-bar .studio-color {font-size:10px}
+}
+@media(min-width:1240px) {
+  .royal .layer-panel .choices[data-category="Body Colour"] {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .royal .layer-panel .choices[data-category="Body Colour"] button {font-size:12px;padding:9px 2px}
+}
+@media(min-width:921px) and (max-height:850px) {
+  .royal .labgrid nav button {padding-block:5px}
+  .royal .labgrid .poses {margin:7px 0}
+}

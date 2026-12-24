@@ -119,6 +119,7 @@ export const freeLayers={
   'Eye Colour':starter['Eye Colour'],
   Expressions:freeExpressions,
   'Hand Gesture':freeExpressions,
+  'Female Hair':[{id:'auburn-waves',name:'Auburn Waves'}],
   Headwear:[{id:'jester-gold',name:'Jester Hat'},{id:'royal-blue',name:'Royal Blue Cap'}],
   Clothing:[{id:'CLT008',name:'Cardigan'},{id:'CLT069',name:'Pink Floral Sundress',fittedLayer:'CLT069',defaultGesture:'EXP003'},
     {id:'CLT070',name:'Purple Tulle Dress',fittedLayer:'CLT070',defaultGesture:'EXP001',presets:['EXP001','EXP002','EXP003','EXP004','EXP005','EXP006','EXP021'],presetFaces:{EXP003:'EXP002',EXP004:'EXP002',EXP005:'EXP002',EXP021:'EXP002'}}],
@@ -129,4 +130,10 @@ export const freeLayers={
 export function presetFace(outfit,hand){
   const id=outfit.presetFaces?.[hand.id];
   return id ? freeLayers.Expressions.find(face=>face.id===id) : hand;
+}
+
+export function defaultDress(chosen) {
+  if (chosen.Clothing || chosen.Accessories?.id || chosen.Memes?.pencilCostume) return null;
+  if (!chosen.Expressions && !chosen['Hand Gesture']) return null;
+  return chosen.female ? 'white-flare' : 'white-dress';
 }

@@ -4,7 +4,7 @@ import {drawTealHoodie} from './teal-hoodie';
 import {drawSamurai} from './samurai.mjs';
 import {drawMeme} from './meme-art';
 import {tintLabIrises} from './eye-effects';
-import {femaleFace,gestureJacket,withCoat} from './starter';
+import {defaultDress,femaleFace,gestureJacket,withCoat} from './starter';
 import {drawStarterEyes} from './starter-preview';
 import patterns from './patterns.json';
 import expressions from './expressions.json';
@@ -73,7 +73,8 @@ export async function composeStarterFrame(pose,chosen) {
   const faceId=Expressions?.baseExpression ?? Expressions?.id;
   const Mouths=chosen.Mouths ?? Expressions?.defaultMouth;
   const hoodie=chosen.Clothing?.style==='teal-hoodie';
-  const Accessories=(!hoodie && chosen.Clothing) || chosen.Accessories || {};
+  const dress=defaultDress(chosen);
+  const Accessories=dress ? {fittedLayer:dress} : (!hoodie && chosen.Clothing) || chosen.Accessories || {};
   const female=chosen['Female Eyes'];
   const tint=chosen['Eye Colour']?.swatch;
   const Eyes=female || chosen.Eyes || (!Expressions && chosen['Eye Colour'] ? {eyeLayer:'EXP008'} : null);
@@ -98,7 +99,10 @@ export async function composeStarterFrame(pose,chosen) {
     : jacket || artwork(clothing,Accessories.id,pose);
   const pattern=body?.colour ? null : artwork(patterns,body?.pattern,pose);
   const overlay=(Expressions || Mouths) && Eyes?.withMouth || Eyes?.overlay;
-  const [base,print,rawBack,rawFront,rawFace,rawGarment,rawEyes,rawOverlay,mouthLayer,brows]=await Promise.all([
+  const hairId=!chosen.Memes?.pencilCostume && chosen['Female Hair']?.id;
+  const hairPart=part=>load(hairId && '/itty/hair/straight/'+hairId+'-'+part+'.png')
+    .then(image=>image && pose!=='straight' ? fitOutfit(image,pose) : image);
+  const [base,print,rawBack,rawFront,rawFace,rawGarment,rawEyes,rawOverlay,mouthLayer,brows,hairBack,fringe,skirtBack]=await Promise.all([
     load('/itty/'+pose+'.webp'), load(pattern?.src), load(arms?.backSrc), load(arms?.frontSrc),
     load(Eyes && Mouths ? null : artwork(expressions,faceId,pose)?.src), load(vest?.src),
     load(artwork(expressions,Eyes?.eyeLayer,pose)?.src),
@@ -106,24 +110,29 @@ export async function composeStarterFrame(pose,chosen) {
     load(Mouths?.overlay ? '/itty/mouths/'+pose+'/'+Mouths.overlay+'.png'
       : artwork(expressions,Mouths?.mouthLayer,pose)?.src),
     load(female && femalePath(chosen['Female Brows'])),
+    hairPart('back'),hairPart('front'),
+    load(Accessories.id==='CLT070' && '/itty/clothing/'+pose+'/CLT070-back.png'),
   ]);
   const face=tintLabIrises(rawFace, Eyes || Expressions?.id==='EXP009' ? null : tint);
   const eyeLayer=tintLabIrises(rawEyes,tint);
   const eyewear=female || overlay?.startsWith('wink') || overlay?.startsWith('wild-stare')
     ? tintLabIrises(rawOverlay,tint) : rawOverlay;
   const [back,front,fittedGarment]=[rawBack,rawFront,rawGarment].map(image=>jacket?.fitToPose ? fitOutfit(image,pose) : image);
-  let garment=fittedGarment;
-  if(Accessories.id==='CLT070' && ['EXP002','EXP003','EXP004','EXP005','EXP021'].includes(gesture?.id)){
-    // Raise the neckline and belt for raised arms, keeping the hem at its original height.
-    garment=document.createElement('canvas');
-    garment.width=fittedGarment.width;
-    garment.height=fittedGarment.height;
-    const layer=garment.getContext('2d');
-    const waist=800, lift=gestureId==='EXP003'?42:44, hem=1220;
-    layer.drawImage(fittedGarment,0,0,garment.width,waist,0,-lift,garment.width,waist);
-    layer.drawImage(fittedGarment,0,waist,garment.width,hem-waist,0,waist-lift,garment.width,hem-waist+lift);
-    layer.drawImage(fittedGarment,0,hem,garment.width,garment.height-hem,0,hem,garment.width,garment.height-hem);
+  // Apply the same waist lift to both layers so the folded hem stays joined.
+  const lift=gestureId==='EXP003'?42:44;
+  function fitTulle(image){
+    if(!image || !skirtBack || !['EXP002','EXP003','EXP004','EXP005','EXP021'].includes(gesture?.id))return image;
+    const canvas=document.createElement('canvas');
+    const width=canvas.width=image.width;
+    const height=canvas.height=image.height;
+    const layer=canvas.getContext('2d');
+    const waist=800, hem=1220;
+    layer.drawImage(image,0,0,width,waist,0,-lift,width,waist);
+    layer.drawImage(image,0,waist,width,hem-waist,0,waist-lift,width,hem-waist+lift);
+    layer.drawImage(image,0,hem,width,height-hem,0,hem,width,height-hem);
+    return canvas;
   }
+  const garment=fitTulle(fittedGarment);
   const frame=document.createElement('canvas');
   frame.width=1122;
   frame.height=1402;
@@ -153,7 +162,7 @@ export async function composeStarterFrame(pose,chosen) {
     ctx.restore();
   }
   ctx.save();
-  if(garment && !chosen.female)fitCollar(ctx,pose,garment,face,mouthLayer,!!Accessories.fittedLayer);
+  if(garment && !dress && !chosen.female)fitCollar(ctx,pose,garment,face,mouthLayer,!!Accessories.fittedLayer);
   if (face || eyeLayer) {
     ctx.save();
     ctx.globalCompositeOperation='source-atop';
@@ -188,6 +197,18 @@ export async function composeStarterFrame(pose,chosen) {
   ctx.restore();
   if (hoodie && !chosen.female && !garment && !chosen.Memes?.pencilCostume)
     drawTealHoodie(ctx,pose);
+  if(skirtBack){
+    ctx.save();
+    ctx.globalCompositeOperation='destination-over';
+    ctx.drawImage(fitTulle(skirtBack),0,0);
+    ctx.restore();
+  }
+  if(hairBack){
+    ctx.save();
+    ctx.globalCompositeOperation='destination-over';
+    ctx.drawImage(hairBack,0,0);
+    ctx.restore();
+  }
   if (garment) {
     ctx.save();
     if(!jacket && !Accessories.fittedLayer) clipSleevelessOutfit(ctx,pose,false);
@@ -197,6 +218,7 @@ export async function composeStarterFrame(pose,chosen) {
   }
 
   if(chosen.Memes?.pencilCostume) await drawSamurai(ctx,pose,chosen.samuraiParts,load);
+  if(fringe)ctx.drawImage(fringe,0,0);
   if(hat) positionHat(ctx,pose,hat,faceId,await load('/itty/headwear/ref-'+hat+'.png'));
   if (hands) ctx.drawImage(hands,0,0);
   if(chosen.Memes && !chosen.Memes.pencilCostume) drawMeme(ctx,chosen.Memes.id,pose);
