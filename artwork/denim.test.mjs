@@ -345,3 +345,27 @@ test('hair stays joined at the temples for each pose before hands are drawn',asy
     }
   }
 });
+
+test('Pink Floral Sundress has continuous lace, waist coverage and a separate rear ruffle',async()=>{
+  const {default:sharp}=await import('sharp');
+  const alpha=file=>sharp(file).ensureAlpha().extractChannel('alpha').raw().toBuffer();
+  for(const pose of ['left','straight','right']){
+    const path='public/itty/clothing/'+pose+'/CLT069';
+    const [front,back,body]=await Promise.all([path+'.png',path+'-back.png','public/itty/'+pose+'.webp'].map(alpha));
+    for(let y=655;y<945;y++){
+      for(let x=385;x<735;x++){
+        const i=y*1122+x;
+        if(body[i]>200 && front[i]<245)assert.fail(pose+' waist gap at '+x+', '+y);
+      }
+    }
+    for(let y=950;y<1035;y++){
+      for(let x=430;x<700;x++){
+        const i=y*1122+x;
+        if(Math.max(front[i],back[i])<245)assert.fail(pose+' ruffle gap at '+x+', '+y);
+      }
+    }
+    assert.ok(!back.subarray(0,900*1122).some(Boolean));
+    assert.ok(!front.subarray(1075*1122).some(Boolean));
+    assert.ok(!back.subarray(1075*1122).some(Boolean));
+  }
+});
