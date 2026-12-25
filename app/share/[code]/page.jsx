@@ -9,7 +9,7 @@ export async function generateMetadata({params}){
   const url=new URL('/share/'+code,await siteOrigin()).href;
   const title='Meet my Itty · Itty Bitty';
   const description='Open this look in Itty Lab and make it your own.';
-  const images=[{url:url+'/image',width:1200,height:630,alt:'My customized Itty'}];
+  const images=[{url:url+'/image?v=gold-band',width:1200,height:630,alt:'My customized Itty'}];
   return {title,description,robots:{index:false},
     openGraph:{type:'website',url,title,description,images},
     twitter:{card:'summary_large_image',title,description,images}};

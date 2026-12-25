@@ -7,7 +7,7 @@ const page = { title: "Itty Bitty · House of Joshi", description: "Meet Itty, c
 
 export async function generateMetadata() {
   const images = [{
-    url: new URL("/itty-christmas.jpg", await siteOrigin()).href,
+    url: new URL("/itty-christmas-gold.jpg", await siteOrigin()).href,
     width: 1200,
     height: 630,
     alt: "Itty Bitty wearing a Christmas hat and Ruby Velvet Dress",

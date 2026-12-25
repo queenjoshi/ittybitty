@@ -20,11 +20,15 @@ export async function GET(request,{params}){
   const look=readShare((await params).code);
   if(!look)return new Response(null,{status:404});
   const {pose,chosen,bg,pack}=look;
-  const frame=await composeStarterFrame(pose,dressed(chosen,pack));
+  const [frame,logo]=await Promise.all([
+    composeStarterFrame(pose,dressed(chosen,pack)),
+    loadImage(process.cwd()+'/public/itty/itty-bitty-logo.png'),
+  ]);
   const card=createCanvas(1200,630);
   const ctx=card.getContext('2d');
   ctx.fillStyle=bg;
   ctx.fillRect(0,0,1200,630);
+  ctx.drawImage(logo,48,40,208,208);
   ctx.drawImage(frame,354,8,492,615);
   return new Response(await card.encode('jpeg',94),{headers:{
     'Content-Type':'image/jpeg','Cache-Control':'public, max-age=86400, s-maxage=604800',
