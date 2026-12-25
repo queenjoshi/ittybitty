@@ -1,3 +1,4 @@
+import {cleanMaster,cleanFace,cleanArms} from './edge-cleanup.mjs';
 import {createSurface,path2d,decodeArt} from './drawing.mjs';
 import {positionHat} from './hat-fit';
 import {fitCollar} from './garment-fit';
@@ -112,11 +113,12 @@ export async function composeStarterFrame(pose,chosen) {
     hairPart('back'),hairPart('front'),
     load(dress==='white-flare' ? clothingPath('white-flare-back') : ['CLT069','CLT070','CLT071','CLT072'].includes(Accessories.id) && clothingPath(Accessories.id+'-back')),
   ]);
-  const face=tintLabIrises(rawFace, Eyes || Expressions?.id==='EXP009' ? null : tint);
-  const eyeLayer=tintLabIrises(rawEyes,tint);
+  const face=tintLabIrises(cleanFace(rawFace,faceId,pose), Eyes || Expressions?.id==='EXP009' ? null : tint);
+  const eyeLayer=tintLabIrises(cleanFace(rawEyes),tint);
   const eyewear=female || overlay?.startsWith('wink') || overlay?.startsWith('wild-stare')
-    ? tintLabIrises(rawOverlay,tint) : rawOverlay;
-  const [back,front,fittedGarment]=[rawBack,rawFront,rawGarment].map(image=>jacket?.fitToPose ? fitOutfit(image,pose) : image);
+    ? tintLabIrises(cleanFace(rawOverlay),tint) : rawOverlay;
+  const [rearImage,frontImage,fittedGarment]=[rawBack,rawFront,rawGarment].map(image=>jacket?.fitToPose ? fitOutfit(image,pose) : image);
+  const [back,front]=arms?.preserveArmFinish || jacket ? [rearImage,frontImage] : cleanArms(rearImage,frontImage,arms?.shadeFront);
   // Apply the same waist lift to both layers so the folded hem stays joined.
   const lift=gestureId==='EXP003'?42:44;
   function fitTulle(image){
@@ -137,6 +139,7 @@ export async function composeStarterFrame(pose,chosen) {
   frame.height=1402;
   const ctx=frame.getContext('2d',{willReadFrequently:true});
   ctx.drawImage(base,0,0);
+  cleanMaster(ctx);
   paintBody(frame,pose,body?.colour);
   if (body?.colour && body.pattern) drawTrait(frame,pose,body.pattern,true);
   if (body?.finish) drawTrait(frame,pose,body.finish,true);
