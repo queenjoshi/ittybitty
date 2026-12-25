@@ -5,7 +5,7 @@ const groups={
 };
 export default function Footer(){
   return <footer className="itty-footer">
-    <div><a href="/" className="itty-name"><img src="/itty/logo.webp" alt="" width="48" height="48"/>Itty Bitty</a>
+    <div><a href="/" className="itty-name"><img src="/itty/itty-bitty-logo.png" alt="Itty Bitty home" width="128" height="128" loading="lazy"/></a>
     <p>© {new Date().getFullYear()} <a href="https://thehouseofjoshi.com/">The House of Joshi ↗</a></p></div>
     {Object.entries(groups).map(([title,links])=><nav key={title} aria-label={title}>
       <strong>{title}</strong>

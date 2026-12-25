@@ -26,7 +26,7 @@ body button.connect-itty:hover,.wallet-box button:hover,.itty-info article a:hov
 .wallet-box [role=alert]{color:#99153a}
 @media(max-width:1240px){body button.connect-itty span{display:none}body button.connect-itty{padding:10px}.itty-actions{gap:6px}}
 @media(max-width:950px){.itty-footer{grid-template-columns:1fr 1fr;font-size:14px;gap:26px 12px}.launch header .dark{display:none}}
-@media(max-width:600px){body .world .world-header .house,body .ittylab header .house{font-size:0;gap:0}body .world .world-header .house img,body .ittylab header .house img{width:32px;height:32px}.itty-footer .itty-name{font-size:17px;gap:4px}.itty-footer img{width:34px;height:34px}}
+@media(max-width:600px){body .world .world-header .house,body .ittylab header .house{font-size:0;gap:0}body .world .world-header .house img,body .ittylab header .house img{width:32px;height:32px}.itty-footer .itty-name img{width:96px;height:96px}}
 
 body header button.site-trigger{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;
