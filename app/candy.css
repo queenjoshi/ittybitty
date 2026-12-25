@@ -41,3 +41,19 @@ body :is(.world .picks,.ittylab nav,.ittylab .choices,.launch nav)>:is(button,a)
 .launch .royal-pair figure{background:radial-gradient(ellipse closest-side,#fff8cae0,transparent)}
 .world .candy-clouds{position:absolute;bottom:-1px;width:100%;height:14%;pointer-events:none;z-index:-2}
 @media(max-width:760px){.world .scene .spot:after{inset:9% 0}.world .candy-clouds{height:10%}.world .caption{padding:2px 9px}}
+
+.world img.wordmark,.launch img.wordmark,.ittylab header img.wordmark {
+  display:block;
+  object-fit:contain;
+  background:transparent;
+  padding:0;
+  border:0;
+  border-radius:0;
+  transform:none;
+}
+.launch .lmark {transform:none}
+.launch .lmark img.wordmark {width:100%;height:68px}
+.ittylab header img.wordmark {width:72px;height:72px}
+@media(max-width:920px){
+  .ittylab header img.wordmark,.launch .lmark img.wordmark {width:52px;height:52px}
+}
