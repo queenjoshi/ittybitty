@@ -295,12 +295,12 @@ export default function Lab({sharedCode}) {
           <button className="share-itty" aria-live="polite" disabled={busy||!!error} onClick={share}>{shareStatus||'Share Itty'}</button>
           <button className="gold" disabled={busy||!!error||previewOnly} onClick={download}>Export PNG</button>
         </div>
-        {error ? <p role="alert">{error}</p> : previewOnly ? <p>Preview only. <a href={"/expansions?pack="+encodeURIComponent(pack || required[0])}>Buy a demo pack</a> and bind it in My Itties to export.</p> : null}
+        {error ? <p role="alert">{error}</p> : previewOnly ? <p>Preview only. Open My Itties to purchase, attach or pay for reuse before exporting.</p> : null}
       </article>
       <aside className="layer-panel" key={tab} aria-label="Customise layers">
         {tab==='Packs'?<>
           <small>PAID EXPANSION PACKS</small><h2>{group}</h2>
-          <p>Choose a pack to preview it on your Itty.</p>
+          <p>Preview freely. Each expansion costs 0.025 demo ETH to apply. Purchase includes first use. Reuse costs the same.</p>
           <div className="choices pack-options">{packs.filter(p=>packGroup(p)===group).map(p=>
             <button key={p.id} aria-pressed={required.includes(p.id)} className={required.includes(p.id)?'on':''} onClick={()=>browsePack(p.id)}>{p.name}{p.layer?.symbol&&<span>{p.layer.symbol}</span>}</button>)}</div>
           {group==='Memes' && <MemePencil displayed={displayed} select={select}/>}
@@ -317,6 +317,7 @@ export default function Lab({sharedCode}) {
           </div>
           <p><a href={'/expansions?pack='+costumeId}>View pack · {packFor(costumeId).priceEth} ETH on Base</a></p>
         </>:<><small>Customise</small><h2>{tab}</h2>
+        <p>Try Regular Packs for free. {tab==='Clothing'?'Your first save is free. Each saved outfit change costs one restyle pass or 50 $KING + 50 $QUEEN, even when switching back.':'Save your first regular look free in My Itties.'}</p>
         {tab==='Expressions' && <p>Choose a face here. Pick the arms separately under Hand Gesture.</p>}
         {tab==='Hand Gesture' && <p>Change the arms and hands while keeping the face.</p>}
         <div className="choices" data-category={tab}>{choices.map(item=>

@@ -13,7 +13,7 @@ import {useDemo} from './store';
 import './launch.css';
 
 const pages={mint:'Mint',inventory:'My Itties',expansions:'Packs',wins:'Win tracker',tournament:'Flash tournament',vault:'Hall of Fame'};
-const headlines={mint:'Start with a blank.',inventory:'My Itties',expansions:'Expansion packs',wins:'The 52-win climb',tournament:'Flash tournament',vault:'Hall of Fame'};
+const headlines={mint:'Mint a blank Itty.',inventory:'My Itties',expansions:'Expansion packs',wins:'The 52-win climb',tournament:'Flash tournament',vault:'Hall of Fame'};
 const name=i=>i===0?'Peach':'Mint';
 const lab=id=>'/lab?itty='+id;
 const when=time=>new Date(time).toLocaleString();
@@ -85,10 +85,10 @@ export default function Launch({section}){
       <section className="mint-hero">
         <div className="intro-copy">
           <small>GENESIS / BASE</small><h1>{headlines.mint}</h1>
-          <p>Every Itty starts as a pencil. Pick a pose, dress it in the Lab and collect 52 wins to enter the Hall of Fame.</p>
+          <p>Your Itty starts as a blank pencil. Try Regular Packs for free in the Lab, or buy Expansion Packs to unlock extra looks. Save your design and remake the same Itty whenever you like.</p>
           <div className="row"><button className="cta" onClick={()=>mint('mint')} disabled={balanceWei(wallet)<toWei('0.025')}>Demo mint · 0.025 ETH</button>
           <a href={minted?lab(minted):'/inventory'}>{minted?'Style #'+minted+' →':'My Itties →'}</a></div>
-          <p className="fine">Unlimited public supply · 5% royalty setting · First look free</p>
+          <p className="fine">Unlimited public supply · 5% royalty setting · First regular look free</p>
         </div>
         <div className="mint-art"><div className="halo"/><img src="/itty/right.webp" alt="Blank genesis Itty"/><i>✦</i><i>✦</i><b>{minted?'Itty #'+minted:'Genesis'}</b></div>
       </section>
@@ -105,7 +105,7 @@ export default function Launch({section}){
         <Portrait look={t.look} alt={'Itty #'+t.id}/><h2>Itty #{t.id}</h2><Progress token={t}/>
         <p>{t.look?'Saved look':'Blank genesis'} · {t.bound.length} bound packs</p>
         {t.bound.length>0 && <p>{t.bound.map(id=>packFor(id).name).join(', ')}</p>}
-        <div className="row"><a className="cta" href={lab(t.id)}>Style in Lab</a><a href={'/wins?itty='+t.id}>Wins →</a></div>
+        <div className="row"><a className="cta" href={lab(t.id)}>{t.look?'Remake in Lab':'Style in Lab'}</a><a href={'/wins?itty='+t.id}>Wins →</a></div>
       </article>)}</div>
       {!owned.length && <section className="card minty"><h2>Your pencil case is empty.</h2><a href="/mint">Start with a blank Itty →</a></section>}
       <h2>Unopened packs</h2><a href="/expansions">Manage packs →</a>
@@ -114,8 +114,8 @@ export default function Launch({section}){
         {current && <a href={lab(current.id)+'&pack='+id}>Preview on #{current.id} →</a>}</div>)}
     </>}
     {section==='expansions' && <>
-      <p>Preview any paid layer. Buy a demo pack and bind it to an Itty to save or export. Binding is permanent. Meme heads and outfits come as matching sets.</p>
-      {owned.length>0 && selector}
+      <p>Try any Expansion Pack in the Lab. Buy it with demo funds and attach it permanently to one Itty to save or export. The purchase covers first use. Reapplying a pack costs 0.025 demo ETH each time. Keeping it selected costs nothing.</p>
+      {owned.length ? selector : <p><a className="cta" href="/mint">Mint a blank Itty →</a></p>}
       <label>Pack category <select value={category} onChange={e=>setCategory(e.target.value)}>
         {[...new Set(packs.map(p=>p.category || 'Featured'))].map(c=><option key={c}>{c}</option>)}
       </select></label>

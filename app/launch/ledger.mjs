@@ -1,7 +1,7 @@
 // Browser-only launch rehearsal. No on-chain transactions.
 import {canDress} from '../lab/samurai.mjs';
 import {memeCoins,spendCoin} from './meme-coins.mjs';
-import {spendEth,toWei} from './base-eth.mjs';
+import {spendEth,toWei,formatEth} from './base-eth.mjs';
 export const packPriceEth='0.025';
 export const KEY='itty.launch.demo.v5';
 export const DAY=86400000;
@@ -68,6 +68,29 @@ export function requiredPacks(pack,chosen){
   if(!isJacketPack(pack) && !freeLayers.Clothing.some(c=>c.id===chosen.Clothing?.id))return primary;
   return [...primary,...jacketSlots.map(slot=>chosen.jacketPacks?.[slot]).filter((id,i)=>packFor(id)?.category===jacketSlots[i] && id!==pack)];
 }
+function selection(look){
+  return [...new Set([look?.pack,...Object.values(look?.denimPacks||{})].filter(Boolean))];
+}
+
+// Existing saves predate first-use tracking. Only a blank token can be
+// certain that none of its previously bound packs have been applied.
+function prepaid(token){
+  return token.firstUses ?? (token.look ? [] : token.bound);
+}
+
+export function quoteSave(token,look){
+  const previous=selection(token.look);
+  const added=selection(look).filter(id=>!previous.includes(id));
+  const included=added.filter(id=>prepaid(token).includes(id));
+  const charged=added.filter(id=>!included.includes(id));
+  const wei=charged.reduce((sum,id)=>sum+toWei(packFor(id).priceEth),0n);
+  // A pack-only application is covered by the expansion price.
+  const regular=!!token.look && (!added.length ||
+    ['pose','bg','female'].some(key=>token.look[key]!==look[key]) ||
+    Object.keys(freeLayers).some(key=>token.look.traits?.[key]!==look.traits?.[key]));
+  return {included,charged,wei,regular};
+}
+
 export const score=token=>token.bound.reduce((sum,id)=>sum+(packFor(id)?.points ?? 0),0);
 const wallet=()=>({ethWei:toWei("1").toString(),king:2000,queen:2000,credits:0,passes:0,packs:[]});
 export function fresh(now=Date.now()){
@@ -112,11 +135,12 @@ export function apply(input,a,now=Date.now()){
         check(active,'Choose an active Itty.');
         check(!token.bound.includes(pack.id),'Already attached to this Itty.');
         check(!s.entries.includes(token.id)||now<s.ends,'Start a new round before changing this entry.');
+        token.firstUses=[...prepaid(token),pack.id];
         token.bound.push(pack.id);
       }else s.wallets[1-s.user].packs.push(pack.id);
       w.packs.splice(index,1);break;
     }
-    case 'save':
+    case 'save':{
       check(active,'Choose an active Itty.');
       check(a.look && (!a.look.pack || (packFor(a.look.pack) && token.bound.includes(a.look.pack))),'Pack must be attached first.');
       for(const [slot,id] of Object.entries(a.look.denimPacks || {})){
@@ -127,10 +151,14 @@ export function apply(input,a,now=Date.now()){
         check(Object.hasOwn(freeLayers,category) && freeLayers[category].some(item=>item.name===name),'Choose paid layers through their expansion pack.');
       }
       check(JSON.stringify(token.look)!==JSON.stringify(a.look),'This look is already saved.');
-      if(token.look){
+      const quote=quoteSave(token,a.look);
+      if(quote.wei)spendEth(w,formatEth(quote.wei));
+      token.firstUses=prepaid(token).filter(id=>!selection(a.look).includes(id));
+      if(quote.regular){
         if(w.passes)w.passes--;else debit(50);
       }
       token.look=a.look;break;
+    }
     case 'register':
       check(active && now<s.ends,'Registration is closed or the Itty is inactive.');
       check(!s.entries.includes(token.id),'Already registered.');
