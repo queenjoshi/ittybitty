@@ -4,8 +4,8 @@ import {usePathname} from 'next/navigation';
 
 const links=[
   ['/','Home'],['/lab','Itty Lab'],['/mint','Mint'],['/inventory','My Itties'],
-  ['/expansions','Expansion packs'],['/tournament','Flash tournament'],
-  ['/wins','Win tracker'],['/vault','Hall of Fame'],['/about','About'],['/faq','FAQ'],
+  ['/expansions','Expansion packs'],
+  ['/vault','Hall of Fame'],['/about','About'],['/faq','FAQ'],
 ];
 
 export default function SiteMenu({chapters,jump,labHref='/lab'}){

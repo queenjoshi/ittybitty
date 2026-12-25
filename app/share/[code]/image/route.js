@@ -20,6 +20,14 @@ export async function GET(request,{params}){
   const look=readShare((await params).code);
   if(!look)return new Response(null,{status:404});
   const {pose,chosen,bg,pack}=look;
+  if(new URL(request.url).searchParams.get('format')==='portrait'){
+    const frame=await composeStarterFrame(pose,dressed(chosen,pack));
+    const ctx=frame.getContext('2d');
+    ctx.globalCompositeOperation='destination-over';
+    ctx.fillStyle=bg;
+    ctx.fillRect(0,0,frame.width,frame.height);
+    return new Response(await frame.encode('png'),{headers:{'Content-Type':'image/png','Cache-Control':'public, max-age=86400'}});
+  }
   const [frame,logo]=await Promise.all([
     composeStarterFrame(pose,dressed(chosen,pack)),
     loadImage(process.cwd()+'/public/itty/itty-bitty-logo.png'),

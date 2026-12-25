@@ -12,6 +12,8 @@ function qrProvider(){
   ).catch(error=>{pairing=null;throw error});
 }
 
+export function useWallet(){return useContext(Wallet);}
+
 export function WalletButton(){
   const {address,open,busy}=useContext(Wallet);
   const label=address?address.slice(0,6)+'…'+address.slice(-4):busy?'Connecting…':'Connect wallet';
@@ -79,12 +81,12 @@ export default function WalletRoot({children}){
     clear();
     dialog.current.close();
   }
-  return <Wallet.Provider value={{address:active?.address,open,busy}}>
+  return <Wallet.Provider value={{provider:active?.provider,address:active?.address,open,busy}}>
     {children}
     <dialog ref={dialog} className="wallet-box" aria-labelledby="wallet-title">
       <button className="dismiss" aria-label="Close" onClick={()=>dialog.current.close()}>×</button>
       <h2 id="wallet-title">{active?'Connected wallet':'Connect wallet'}</h2>
-      <p>Only your public address is used. Minting and balances stay in demo mode.</p>
+      <p>Connect to view your Itties on Base. You approve each transaction in your wallet.</p>
       {active?<><code>{active.address}</code><button onClick={disconnect}>Disconnect from site</button></>:<>
         {available?<button disabled={busy} onClick={()=>connect('browser')}>Browser wallet</button>:<p>Open this site in a wallet browser or enable an Ethereum wallet extension.</p>}
         {projectId&&<button disabled={busy} onClick={()=>connect('qr')}>WalletConnect · Base mainnet QR</button>}

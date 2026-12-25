@@ -1,0 +1,17 @@
+.launch.house {padding-inline:max(5vw,(100vw - 1040px)/2);overflow-wrap:anywhere}
+.house .admin-title{margin:36px 0 24px}
+.house .admin-title h1{margin:8px 0 14px}
+.house .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;margin-bottom:24px}
+.house .metrics .card{padding:20px}
+.house .metrics strong{display:block;font-size:24px;letter-spacing:-.04em;margin-top:6px}
+.house .admin-form{display:grid;gap:16px;align-content:start}
+.house .admin-form h2,.house .admin-form p{margin:0}
+.house .admin-form label{display:grid;gap:6px;font-weight:bold}
+.house .admin-form input,.house .admin-form select{width:100%;min-width:0;border:2px solid var(--ink);padding:12px;border-radius:14px;color:var(--ink);background:white;font:inherit}
+.house .admin-form code,.house dd{overflow-wrap:anywhere}
+.house dd{margin:2px 0 16px;font:14px/1.5 monospace}
+.house dt{font-weight:700}
+.house .review{background:#ffefc7;padding:18px;border-radius:16px;border:1px solid}
+.house .review p{margin:8px 0}
+.house button:disabled{opacity:.55;cursor:default}
+.house .admin-error{color:#821634}

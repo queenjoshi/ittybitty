@@ -2,6 +2,7 @@
 import SiteMenu from './site-menu';
 import {WalletButton} from "./wallet";
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {labLink} from './lab/links.mjs';
 import {createFloaters} from './floaters';
 import {composeStarterFrame} from './lab/compose';
 import {freeLayers as starter} from './lab/starter';
@@ -110,7 +111,8 @@ export default function World(){
   function jump(i){
     window.scrollTo({top:world.current.offsetTop+i*holder.current.clientHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
-  const link='/lab?gender=female&clothing='+homeDress.id+'&headwear='+homeHat.id+'&hair='+homeHair.id+'&expression='+mood.id+'&gesture='+(chapter===2?gesture:mood).id;
+  const link=labLink('straight',{female:true,Clothing:homeDress,Headwear:homeHat,'Female Hair':homeHair,
+    Expressions:mood,'Hand Gesture':chapter===2?gesture:mood});
   return <main className="world" ref={world}>
     <div className="scene" data-step={chapter} ref={holder}>
       <div className="paper"/>

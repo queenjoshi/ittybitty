@@ -94,11 +94,11 @@
 .ittylab .workbench{width:min(430px,92vw);padding:25px;max-height:85dvh;color:#301c39;border:3px solid;border-radius:24px;background:#fff9ea;box-shadow:5px 5px #301c39}
 .ittylab .workbench::backdrop{background:#301c3980}
 .ittylab .workbench p{font-size:15px;text-align:left;padding:5px 0}
-.ittylab .workbench .close-demo{position:absolute;right:13px;top:12px;padding:2px 9px;font-size:22px}
+.ittylab .workbench .close-collection{position:absolute;right:13px;top:12px;padding:2px 9px;font-size:22px}
 .ittylab .workbench a{color:inherit;font:bold 14px Arial}
 .ittylab .workbench select{padding:8px;border:2px solid;border-radius:12px;background:#e2d9ff;color:inherit;font-weight:bold}
-.ittylab .demo-links,.ittylab .demo-packs{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.ittylab .demo-packs{margin:14px 0}
+.ittylab .collection-links,.ittylab .collection-packs{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.ittylab .collection-packs{margin:14px 0}
 .ittylab .actions .save-status{width:100%;padding:3px 0;margin:0}
 .ittylab .actions .pack-chip{background:#e2d9ff}
 @media(max-width:550px){.ittylab .actions button{font-size:11px;padding:7px 6px}.ittylab .actions{gap:5px}}

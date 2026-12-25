@@ -7,7 +7,7 @@ require.extensions['.jsx']=require.extensions['.js']=(m,f)=>{
   m._compile(out.outputText,f);
 }
 const {starter}=require('../app/lab/starter.js');
-const Lab=require('../app/lab/page.jsx').default;
+const Lab=require('../app/lab/Lab.jsx').default;
 assert.equal(Object.keys(starter).length,7);
 const orig=React.useState;
 for(let [category,items] of Object.entries(starter)){

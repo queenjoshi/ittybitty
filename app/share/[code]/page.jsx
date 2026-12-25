@@ -1,5 +1,5 @@
 import {notFound} from 'next/navigation';
-import Lab from '../../lab/page';
+import Lab from '../../lab/Lab';
 import {readShare} from '../../lab/share.mjs';
 import {siteOrigin} from '../../origin';
 

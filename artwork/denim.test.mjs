@@ -1,9 +1,10 @@
+import {splitLook,restoreLook} from '../app/launch/chain.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {defaultDress,starter,freeLayers,availableClothing} from '../app/lab/starter.js';
 import {projectOutfit,resolveArms,resolveOutfit} from '../app/lab/pose-outfit.mjs';
-import {apply,fresh,denimId,packs,requiredPacks} from '../app/launch/ledger.mjs';
+import {denimId,packs,requiredPacks} from '../app/launch/ledger.mjs';
 import {dressed,encodeLook,decodeLook} from '../app/launch/looks.js';
 import clothing from '../app/lab/clothing.json' with {type:'json'};
 import expressions from '../app/lab/expressions.json' with {type:'json'};
@@ -54,24 +55,19 @@ test(layer.name+' follows the face until a hand is chosen and restores independe
   }
 });
 
-test('saving '+layer.name+' requires each selected expansion to be bound',()=>{
+test('saving '+layer.name+' round trips expansion slots and rejects unknown IDs',()=>{
   const chosen=outfit(...starter.Expressions.filter(e=>!freeLayers.Expressions.includes(e)).slice(0,2));
   const required=requiredPacks(pack,chosen);
   assert.equal(required.length,pack?3:2);
-  const state=fresh();
-  const action={type:'save',id:1,look:encodeLook('right',chosen,'#fff',pack)};
-  state.tokens.push({id:1,owner:0,bound:[]});
-  for(const id of required){
-    assert.throws(()=>apply(state,action),/attach/i);
-    state.tokens[0].bound.push(id);
-  }
-  assert.deepEqual(apply(state,action).tokens[0].look,action.look);
+  const look=encodeLook('right',chosen,'#ffe0dc',pack);
+  assert.deepEqual(restoreLook(...splitLook(look)),look);
+  const [raw,keys]=splitLook(look);
+  keys[2]='0xinvalid';
+  assert.equal(restoreLook(raw,keys),null);
 });
 }
 
 test('free Cardigan saves without binding after an expansion preview',()=>{
-  const state=fresh();
-  state.tokens.push({id:1,owner:0,bound:[]});
   const chosen={Clothing:freeLayers.Clothing[0],Expressions:freeLayers.Expressions[0]};
   const extra=packs.find(p=>p.category==='Hand Gesture');
   chosen.jacketPacks={'Hand Gesture':extra.id};
@@ -80,8 +76,8 @@ test('free Cardigan saves without binding after an expansion preview',()=>{
   for(const hand of freeLayers['Hand Gesture']){
     chosen['Hand Gesture']=hand;
     assert.deepEqual(requiredPacks(null,chosen),[]);
-    const look=encodeLook('straight',chosen,'#fff',null);
-    assert.equal(apply(state,{type:'save',id:1,look}).tokens[0].look.traits.Clothing,'Cardigan');
+    const look=encodeLook('straight',chosen,'#ffe0dc',null);
+    assert.equal(restoreLook(...splitLook(look)).traits.Clothing,'Cardigan');
   }
 });
 

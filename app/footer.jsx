@@ -1,6 +1,6 @@
 const groups={
-  Create:{lab:'Itty Lab',mint:'Demo mint',inventory:'My Itties',expansions:'Expansion packs'},
-  Play:{tournament:'Flash tournament',wins:'Win tracker',vault:'Hall of Fame'},
+  Create:{lab:'Itty Lab',mint:'Mint',inventory:'My Itties',expansions:'Expansion packs'},
+  Royalty:{vault:'Hall of Fame'},
   Discover:{about:'About Itty Bitty',faq:'FAQ',privacy:'Privacy',terms:'Terms'}
 };
 export default function Footer(){
