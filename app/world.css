@@ -144,3 +144,6 @@
     mask-image:linear-gradient(transparent calc(var(--mobile-top,65%) - var(--mobile-size,40svh)/2),black var(--mobile-top,65%),transparent 95%);
   }
 }
+.world.lost img.wordmark{height:auto;width:min(36vw,150px)}
+.world.lost .lost-itty{height:min(32svh,310px);width:auto;object-fit:contain}
+.world.lost h2{margin:0}

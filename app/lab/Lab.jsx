@@ -138,7 +138,14 @@ export default function Lab({sharedCode}) {
       setBg(shared.bg);
       return;
     }
-    const {pose,chosen,bg,pack}=readLabLink(new URLSearchParams(window.location.search));
+    const params=new URLSearchParams(window.location.search);
+    const {pose,chosen,bg,pack}=readLabLink(params);
+    // Keep explicit bare looks, owned tokens and shared designs unchanged.
+    if(!params.size){
+      const hype=starter.Expressions.find(item=>item.id==='EXP002');
+      chosen.Expressions=hype;
+      chosen['Hand Gesture']=hype;
+    }
     setChosen(chosen);
     setPose(pose);
     setBg(bg);

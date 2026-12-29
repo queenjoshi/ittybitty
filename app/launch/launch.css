@@ -101,3 +101,8 @@
 .launch .royal-pair figure+figure .royal-portrait{background-position:right center}
 .launch .royal-pair small{display:inline-block;background:var(--gold);border:2px solid;border-radius:24px;padding:3px 12px}
 .launch .royal-pair h2{font-size:clamp(18px,4.3vw,36px);margin:10px 0}
+
+.launch .mint-details{margin:18px 0;text-align:left;font-size:15px}
+.launch .mint-details div{display:grid;grid-template-columns:2fr 3fr;gap:12px;padding:9px 0;border-bottom:1px solid #301c3926}
+.launch .mint-details dt{font-weight:700}
+.launch .mint-details dd{margin:0;overflow-wrap:anywhere}

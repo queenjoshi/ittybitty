@@ -6,7 +6,7 @@ import {useState} from 'react';
 import Wordmark from '../wordmark';
 import Portrait from './portrait';
 import {packs} from './ledger.mjs';
-import {enabled} from './chain.mjs';
+import {enabled,contract} from './chain.mjs';
 import {useCollection} from './collection';
 import './launch.css';
 
@@ -28,9 +28,17 @@ export default function Launch({section}){
 
     {section==='mint' && <section className="mint-hero">
       <div className="intro-copy">
-        <small>GENESIS · BASE</small><h1>Mint a blank Itty.</h1>
+        <small>GENESIS · BASE MAINNET</small><h1>Mint a blank Itty.</h1>
         <p>Start with a blank pencil. Try the Regular Packs for free and choose a look in the Lab.</p>
-        {tokens&&<p>{settings.mintPaused?'Minting is paused.':formatEther(settings.price)+' ETH per Itty plus network fees'}</p>}
+        <dl className="mint-details">
+          <div><dt>{tokens?'Mint price':'Planned mint price'}</dt><dd>{tokens?formatEther(settings.price):'0.025'} ETH + network fees</dd></div>
+          <div><dt>Public supply</dt><dd>Uncapped</dd></div>
+          <div><dt>Per wallet</dt><dd>No limit · One per transaction</dd></div>
+          <div><dt>Launch date</dt><dd>{enabled?'See current mint status':'To be announced'}</dd></div>
+          <div><dt>Contract</dt><dd>{contract && /^0x[0-9a-f]{40}$/i.test(contract)?<a href={'https://basescan.org/address/'+contract}>{contract}</a>:'Address not yet published'}</dd></div>
+        </dl>
+        {!enabled && <strong>Pre-launch · Minting closed</strong>}
+        {tokens&&settings.mintPaused&&<p>Minting is paused.</p>}
         {notice}
         <div className="row">
           {enabled && tokens && !settings.mintPaused && <button className="cta" disabled={busy} onClick={mint}>Mint · {formatEther(settings.price)} ETH</button>}

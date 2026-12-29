@@ -18,19 +18,25 @@ function Arrow({down=false}){
 }
 function Itty({pose,mood,gesture}){
   const canvas=useRef(null);
+  const [rendered,setRendered]=useState('');
+  const key=[pose,mood.id,(gesture||mood).id].join('/');
+  const preset=mood.id==='EXP002' && (gesture||mood).id==='EXP002';
   useEffect(()=>{
     let cancelled=false;
+    if(preset)return;
     composeStarterFrame(pose,{female:true,Clothing:homeDress,Headwear:homeHat,'Female Hair':homeHair,Expressions:mood,'Hand Gesture':gesture || mood})
       .then(frame=>{
         if(cancelled)return;
         const ctx=canvas.current.getContext('2d');
         ctx.clearRect(0,0,1122,1402);
         ctx.drawImage(frame,0,0);
+        setRendered(key);
       }).catch(error=>{if(!cancelled)console.error(error);});
     return ()=>{cancelled=true;};
-  },[pose,mood,gesture]);
+  },[pose,mood,gesture,key,preset]);
   return <div className="mascot" role="img" aria-label={'Itty in the '+mood.name+' pose'}>
-    <canvas className="flat-mascot" width="1122" height="1402" ref={canvas}/>
+    {(preset || rendered!==key) && <img src={'/itty-holiday-'+pose+'.webp'} width="1122" height="1402" alt="" fetchPriority="high"/>}
+    <canvas style={{visibility:!preset&&rendered===key?'visible':'hidden'}} className="flat-mascot" width="1122" height="1402" ref={canvas}/>
   </div>
 }
 
