@@ -17,7 +17,15 @@ contract IttyBitty is ERC721Royalty, Ownable2Step, ReentrancyGuard {
     address payable public immutable treasury;
     uint256 public totalSupply;
     uint256 public houseMinted;
-    string private metadataRoot;
+    string public metadataRoot;
+    bool public mintOpen;
+    uint256 public maxSupply;
+
+    error MintClosed();
+    error SoldOut();
+    event MintOpenSet(bool open);
+    event MaxSupplySet(uint256 maxSupply);
+    event MetadataRootSet(string root);
 
     uint256 public expansionPrice = 0.025 ether;
     uint256 public restylePrice = 50 ether;
@@ -50,6 +58,24 @@ contract IttyBitty is ERC721Royalty, Ownable2Step, ReentrancyGuard {
         emit HouseLimitChanged(limit);
     }
 
+    function setMintOpen(bool open) external onlyOwner {
+        mintOpen = open;
+        emit MintOpenSet(open);
+    }
+
+    function setMaxSupply(uint256 supplyCap) external onlyOwner {
+        if (supplyCap != 0 && supplyCap < totalSupply) revert InvalidConfiguration();
+        maxSupply = supplyCap;
+        emit MaxSupplySet(supplyCap);
+    }
+
+    function setMetadataRoot(string memory root) external onlyOwner {
+        bytes memory uri = bytes(root);
+        if (uri.length == 0 || uri[uri.length - 1] != bytes1("/")) revert InvalidConfiguration();
+        metadataRoot = root;
+        emit MetadataRootSet(root);
+    }
+
     function setPaused(bool minting,bool styling) external onlyOwner {
         mintPaused=minting;
         stylingPaused=styling;
@@ -64,13 +90,14 @@ contract IttyBitty is ERC721Royalty, Ownable2Step, ReentrancyGuard {
     event Minted(address indexed recipient, uint256 indexed tokenId, bool house);
     event Withdrawn(address indexed treasury, uint256 amount);
 
-    constructor(address manager, address payable payout, string memory root)
+    constructor(address manager, address payable payout, string memory root, uint256 supplyCap)
         ERC721("Itty Bitty", "ITTY") Ownable(manager)
     {
         bytes memory uri = bytes(root);
         if (payout == address(0) || payout == address(this) || uri.length == 0 ||
             uri[uri.length - 1] != bytes1("/")) revert InvalidConfiguration();
         metadataRoot = root;
+        maxSupply = supplyCap;
         treasury = payout;
         _setDefaultRoyalty(payout, 500);
     }
@@ -158,6 +185,7 @@ contract IttyBitty is ERC721Royalty, Ownable2Step, ReentrancyGuard {
 
     function mint() external payable nonReentrant returns (uint256) {
         if(address(king)==address(0)) revert InvalidConfiguration();
+        if (!mintOpen) revert MintClosed();
         if (msg.value != MINT_PRICE) revert WrongPrice();
         return _issue(msg.sender, false);
     }
@@ -170,6 +198,7 @@ contract IttyBitty is ERC721Royalty, Ownable2Step, ReentrancyGuard {
 
     function _issue(address recipient, bool house) private returns (uint256 tokenId) {
         require(!mintPaused,"Minting paused");
+        if (maxSupply != 0 && totalSupply >= maxSupply) revert SoldOut();
         tokenId = ++totalSupply;
         _safeMint(recipient, tokenId);
         emit Minted(recipient, tokenId, house);

@@ -7,6 +7,9 @@ export const canSign=configured && process.env.NEXT_PUBLIC_ITTY_ADMIN==='true';
 
 const abi=parseAbi([
   'function expansionPrice() view returns(uint256)','function restylePrice() view returns(uint256)',
+  'function mintOpen() view returns(bool)','function maxSupply() view returns(uint256)',
+  'function metadataRoot() view returns(string)',
+  'function setMintOpen(bool)','function setMaxSupply(uint256)','function setMetadataRoot(string)',
   'function royaltyBps() view returns(uint96)','function mintPaused() view returns(bool)','function stylingPaused() view returns(bool)',
   'function setPrices(uint256,uint256,uint256)','function setRoyalty(uint96)','function setHouseLimit(uint256)','function setPaused(bool,bool)',
   'function owner() view returns(address)','function pendingOwner() view returns(address)',
@@ -24,9 +27,9 @@ export function actionsFor(state,account){
   if(same(account,state.pendingOwner))return ['acceptOwnership'];
   if(!same(account,state.owner))return [];
   return [
-    'setPrices','setRoyalty','setHouseLimit','setPaused',
+    'setMintOpen','setMaxSupply','setMetadataRoot','setPrices','setRoyalty','setHouseLimit','setPaused',
     ...(state.king===zeroAddress?['configure']:[]),
-    ...(!state.mintPaused && state.houseMinted<state.HOUSE_LIMIT?['houseMint']:[]),
+    ...(!state.mintPaused && (!state.maxSupply || state.totalSupply<state.maxSupply) && state.houseMinted<state.HOUSE_LIMIT?['houseMint']:[]),
     'grantPass',...(state.balance?['withdraw']:[]),'transferOwnership',
     ...(state.pendingOwner!==zeroAddress?['cancelTransfer']:[]),'renounceOwnership'
   ];
@@ -47,7 +50,7 @@ export function houseClient(provider,account){
   async function snapshot(){
     await verify();
     const blockNumber=await client.getBlockNumber({cacheTime:0});
-    const keys=['owner','pendingOwner','treasury','king','queen','MINT_PRICE','HOUSE_LIMIT','totalSupply','houseMinted','expansionPrice','restylePrice','royaltyBps','mintPaused','stylingPaused'];
+    const keys=['owner','pendingOwner','treasury','king','queen','MINT_PRICE','HOUSE_LIMIT','totalSupply','houseMinted','expansionPrice','restylePrice','royaltyBps','mintPaused','stylingPaused','mintOpen','maxSupply','metadataRoot'];
     const entries=await Promise.all(keys.map(async functionName=>[functionName,await client.readContract({address:collection,abi,functionName,blockNumber})]));
     return {...Object.fromEntries(entries),balance:await client.getBalance({address:collection,blockNumber})};
   }

@@ -7,6 +7,7 @@ import {readShare,shareCode} from '../lab/share.mjs';
 export const contract=process.env.NEXT_PUBLIC_ITTY_CONTRACT;
 export const enabled=process.env.NEXT_PUBLIC_ITTY_PAYMENTS==='true' && !!contract && isAddress(contract) && contract.toLowerCase()!==zeroAddress;
 export const abi=parseAbi([
+  'function mintOpen() view returns(bool)','function maxSupply() view returns(uint256)',
   'function totalSupply() view returns(uint256)',
   'function expansionPrice() view returns(uint256)','function restylePrice() view returns(uint256)',
   'function mintPaused() view returns(bool)','function stylingPaused() view returns(bool)',
@@ -49,7 +50,7 @@ export async function connectBase(provider,address){
   await verify();
   const nft={address:contract,abi};
   const read=(functionName,...args)=>client.readContract({...nft,functionName,args});
-  const [price,king,queen,expansion,amount,mintPaused,stylingPaused]=await Promise.all(['MINT_PRICE','king','queen','expansionPrice','restylePrice','mintPaused','stylingPaused'].map(n=>read(n)));
+  const [price,king,queen,expansion,amount,mintPaused,stylingPaused,mintOpen,maxSupply,totalSupply]=await Promise.all(['MINT_PRICE','king','queen','expansionPrice','restylePrice','mintPaused','stylingPaused','mintOpen','maxSupply','totalSupply'].map(n=>read(n)));
   if(king===zeroAddress || queen===zeroAddress || king===queen)throw Error('Collection configuration is incomplete.');
   const coins=[king,queen];
   async function write(action,onHash){
@@ -69,10 +70,12 @@ export async function connectBase(provider,address){
         const [raw,keys,revision]=await read('styleOf',id);
         return {id:String(id),revision,look:restoreLook(raw,keys)};
       }));
-      return {tokens,count,price,expansion,amount,mintPaused,stylingPaused};
+      return {tokens,count,price,expansion,amount,mintPaused,stylingPaused,mintOpen,maxSupply,totalSupply};
     },
     async mint(onHash,expected=price){
       if(price!==expected)throw Error('Mint price changed. Refresh to review.');
+      if(!mintOpen)throw Error('Public minting is closed.');
+      if(maxSupply && totalSupply>=maxSupply)throw Error('Sold out.');
       if(mintPaused)throw Error('Minting is paused.');
       const receipt=await write({...nft,functionName:'mint',value:price},onHash);
       const event=parseEventLogs({abi,logs:receipt.logs,eventName:'Minted'}).find(e=>e.address.toLowerCase()===contract.toLowerCase()&&e.args.recipient.toLowerCase()===address.toLowerCase());

@@ -36,7 +36,7 @@ function Panel({provider,account}){
   },[provider,account,refresh]);
   const allowed=actionsFor(state,account);
   const [title,description,fields=[]]=controls[action]||[];
-  const dangerous=['renounceOwnership','transferOwnership','configure','acceptOwnership'].includes(action);
+  const dangerous=['setMintOpen','setMaxSupply','setMetadataRoot','renounceOwnership','transferOwnership','configure','acceptOwnership'].includes(action);
   function preview(event){
     event.preventDefault();
     if(review||!allowed.includes(action))return;
@@ -64,14 +64,15 @@ function Panel({provider,account}){
       <div className="metrics">
         {Object.entries({'Total minted':state.totalSupply,'House mints left':state.HOUSE_LIMIT-state.houseMinted,
           'House mint cap':state.HOUSE_LIMIT,'Royalty':defaults('setRoyalty',state)[0]+'%',
-          'Minting':state.mintPaused?'Paused':state.king===zeroAddress?'Unconfigured':'Open','Styling':state.stylingPaused?'Paused':state.king===zeroAddress?'Unconfigured':'Open',
+          'Supply cap':state.maxSupply||'Unlimited','Public switch':state.mintOpen?'Open':'Closed',
+          'Minting':state.mintPaused?'Paused':state.maxSupply&&state.totalSupply>=state.maxSupply?'Sold out':!state.mintOpen?'Public closed':state.king===zeroAddress?'Unconfigured':'Open','Styling':state.stylingPaused?'Paused':state.king===zeroAddress?'Unconfigured':'Open',
           'Expansion':formatEther(state.expansionPrice)+' ETH','Restyle':formatEther(state.restylePrice)+' of each',
           'Mint price':formatEther(state.MINT_PRICE)+' ETH','Available to withdraw':formatEther(state.balance)+' ETH'}).map(([label,value])=>
           <div key={label} className="card"><small>{label}</small><strong>{String(value)}</strong></div>)}
       </div>
       <div className="twocol">
         <section className="card lilac"><h2>Collection</h2>
-          <dl>{Object.entries({'Owner':state.owner,'Pending owner':state.pendingOwner,'Treasury':state.treasury,KING:state.king,QUEEN:state.queen}).map(([name,value])=>
+          <dl>{Object.entries({'Owner':state.owner,'Pending owner':state.pendingOwner,'Treasury':state.treasury,KING:state.king,QUEEN:state.queen,'Metadata URL':state.metadataRoot}).map(([name,value])=>
             <div key={name}><dt>{name}</dt><dd>{value===zeroAddress?'None':value}</dd></div>)}</dl>
         </section>
         <section className="card">
@@ -84,9 +85,9 @@ function Panel({provider,account}){
             </select></label>
             {action&&<>
               <p>{description}</p>
-              {fields.map((field,i)=><label key={field}>{field}{action==='setPaused'?<select value={values[i]} disabled={busy||!!review} onChange={e=>{
+              {fields.map((field,i)=><label key={field}>{field}{['setPaused','setMintOpen'].includes(action)?<select value={values[i]} disabled={busy||!!review} onChange={e=>{
                 const next=[...values];next[i]=e.target.value;setValues(next);
-              }}><option>Open</option><option>Paused</option></select>:<input required autoComplete="off" disabled={busy||!!review} value={values[i]||''} onChange={e=>{
+              }}><option>Open</option><option>{action==='setMintOpen'?'Closed':'Paused'}</option></select>:<input required autoComplete="off" disabled={busy||!!review} value={values[i]||''} onChange={e=>{
                 const next=[...values];next[i]=e.target.value;setValues(next);
               }}/> }</label>)}
               {!review?<button className="cta">Review action</button>:
@@ -126,7 +127,7 @@ export default function Admin(){
           <dt>Regular restyle</dt><dd>50 KING + 50 QUEEN</dd><dt>Royalty</dt><dd>5%</dd></dl>
         </section>
         <section className="card minty"><small>HOUSE WALLET</small><h2>Launch controls</h2>
-          <p>The initial House mint cap is 200. Public supply is uncapped.</p>
+          <p>The initial House mint cap is 200. Public minting starts closed. The owner can change the total supply cap and metadata URL.</p>
           <p>Pause minting and styling independently. The treasury address is permanent.</p>
           <a href="/vault">Hall of Fame →</a>
         </section>

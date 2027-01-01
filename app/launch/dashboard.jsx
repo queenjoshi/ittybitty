@@ -13,6 +13,9 @@ import './launch.css';
 const pages={mint:'Mint',inventory:'My Itties',expansions:'Expansion Packs',vault:'Hall of Fame'};
 export default function Launch({section}){
   const {settings,notice,pagination,run,busy,tokens,address}=useCollection();
+  const mintBlock=tokens && (settings.mintPaused?'Minting is paused.':
+    settings.maxSupply && settings.totalSupply>=settings.maxSupply?'Sold out.':
+    !settings.mintOpen?'Public minting is closed.':'');
   const [minted,setMinted]=useState(null);
   const [category,setCategory]=useState('');
   const groups=[...new Set(packs.map(p=>p.series))];
@@ -32,16 +35,16 @@ export default function Launch({section}){
         <p>Start with a blank pencil. Try the Regular Packs for free and choose a look in the Lab.</p>
         <dl className="mint-details">
           <div><dt>{tokens?'Mint price':'Planned mint price'}</dt><dd>{tokens?formatEther(settings.price):'0.025'} ETH + network fees</dd></div>
-          <div><dt>Public supply</dt><dd>Uncapped</dd></div>
+          <div><dt>Total supply</dt><dd>{tokens?String(settings.totalSupply)+' / '+String(settings.maxSupply||'Unlimited'):enabled?'Connect to view':'To be announced'}</dd></div>
           <div><dt>Per wallet</dt><dd>No limit · One per transaction</dd></div>
           <div><dt>Launch date</dt><dd>{enabled?'See current mint status':'To be announced'}</dd></div>
           <div><dt>Contract</dt><dd>{contract && /^0x[0-9a-f]{40}$/i.test(contract)?<a href={'https://basescan.org/address/'+contract}>{contract}</a>:'Address not yet published'}</dd></div>
         </dl>
         {!enabled && <strong>Pre-launch · Minting closed</strong>}
-        {tokens&&settings.mintPaused&&<p>Minting is paused.</p>}
+        {mintBlock&&<p>{mintBlock}</p>}
         {notice}
         <div className="row">
-          {enabled && tokens && !settings.mintPaused && <button className="cta" disabled={busy} onClick={mint}>Mint · {formatEther(settings.price)} ETH</button>}
+          {enabled && tokens && !mintBlock && <button className="cta" disabled={busy} onClick={mint}>Mint · {formatEther(settings.price)} ETH</button>}
           {minted && minted.address===address ? <a className="cta" href={'/lab?itty='+minted.id}>Style #{minted.id} →</a> : <a className="cta" href="/lab">Try the Lab →</a>}
         </div>
       </div>

@@ -15,11 +15,13 @@ input{width:100%}button{background:#301861;color:white;cursor:pointer}button:dis
 <h1>Deploy Itty Bitty</h1>
 <section>
 <b>ITTY · ERC-721</b>
-<p>Initial settings · 0.025 ETH per public mint · Unlimited public supply<br>200 House mints · 5% royalty</p>
+<p>Initial settings · 0.025 ETH per public mint<br>200 House mints · 5% royalty</p>
 <b>Manager and permanent payout address</b>
 <code id="account"></code>
-<p>Deployment sends 0 ETH plus network fees. Public minting stays closed until the manager configures both token addresses. This contract has not been independently audited.</p>
-<label>Permanent metadata URL ending in /
+<p>Deployment sends 0 ETH plus network fees. Public minting stays closed until the manager configures both token addresses and opens public minting. This contract has not been independently audited.</p>
+<label>Total supply cap (0 for unlimited)
+<input id="cap" inputmode="numeric" value="0"></label>
+<label>Initial metadata URL ending in /
 <input id="root" placeholder="https://your-domain.com/metadata/" autocomplete="off"></label>
 <button id="review">Connect wallet and estimate gas</button>
 <button id="sign" disabled>Review deployment in wallet</button>
@@ -29,14 +31,14 @@ input{width:100%}button{background:#301861;color:white;cursor:pointer}button:dis
 import {BrowserProvider,ContractFactory} from './ethers.js';
 const address='0x6736d2eA9807297F0e56967361B9410854B86a5f';
 const byId=id=>document.getElementById(id);
-const root=byId('root'), review=byId('review'), sign=byId('sign'), status=byId('status');
+const cap=byId("cap"), root=byId('root'), review=byId('review'), sign=byId('sign'), status=byId('status');
 byId('account').textContent=address;
 let tx,provider;
 function reset(){sign.disabled=true;tx=null;status.textContent=''}
-root.oninput=reset;
+cap.oninput=root.oninput=reset;
 const key='itty-base-deployment-'+address;
 function receipt(hash){
-  sign.disabled=review.disabled=root.disabled=true;
+  sign.disabled=review.disabled=cap.disabled=root.disabled=true;
   const link=document.createElement('a');
   link.href='https://basescan.org/tx/'+hash;
   link.textContent='Check transaction on BaseScan';
@@ -50,30 +52,31 @@ async function check(){
   if(current?.toLowerCase()!==address.toLowerCase())throw Error('Select the manager wallet shown above.');
 }
 review.onclick=async()=>{
-  reset();review.disabled=root.disabled=true;
+  reset();review.disabled=cap.disabled=root.disabled=true;
   try{
+    if(!/^\d+$/.test(cap.value)||BigInt(cap.value)>=2n**256n)throw Error('Enter a valid whole number for the cap.');
     const url=new URL(root.value);
-    if(!['https:','ipfs:'].includes(url.protocol)||!url.hostname||url.search||url.hash||!root.value.endsWith('/'))throw Error('Use an HTTPS or IPFS directory ending in /.');
+    if(!['https:','ipfs:'].includes(url.protocol)||!url.hostname||url.username||url.password||/[?#\s\\]/.test(root.value)||!root.value.endsWith('/'))throw Error('Use an HTTPS or IPFS directory ending in /.');
     if(!window.ethereum)throw Error('Open this page in a browser with your wallet extension.');
     await ethereum.request({method:'eth_requestAccounts'});
     await check();
     provider=new BrowserProvider(window.ethereum);
     const {abi,bytecode}=await (await fetch('/contract.json')).json();
-    tx=await new ContractFactory(abi,bytecode).getDeployTransaction(address,address,root.value);
+    tx=await new ContractFactory(abi,bytecode).getDeployTransaction(address,address,root.value,BigInt(cap.value));
     const gas=await provider.estimateGas({...tx,from:address});
     status.textContent='Estimated gas units '+gas+'. Check the final ETH fee in your wallet.';
     sign.disabled=false;
   }catch(e){status.textContent=e.shortMessage||e.message}
-  finally{review.disabled=root.disabled=false}
+  finally{review.disabled=cap.disabled=root.disabled=false}
 };
 sign.onclick=async()=>{
-  sign.disabled=review.disabled=root.disabled=true;
+  sign.disabled=review.disabled=cap.disabled=root.disabled=true;
   try{
     await check();
     const signer=await provider.getSigner(address);
     const hash=await signer.sendUncheckedTransaction({...tx,chainId:8453,value:0n});
     receipt(hash);
     localStorage.setItem(key,hash);
-  }catch(e){status.textContent=e.shortMessage||e.message;review.disabled=root.disabled=false}
+  }catch(e){status.textContent=e.shortMessage||e.message;review.disabled=cap.disabled=root.disabled=false}
 };
 </script>

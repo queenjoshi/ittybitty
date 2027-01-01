@@ -22,7 +22,7 @@ test('Itty Bitty lifecycle on an isolated local EVM',async t=>{
   }
   const [admin,user,payout]=await rpc.listAccounts();
   const factory=new ContractFactory(artifact.abi,artifact.bytecode,admin);
-  const nft=await factory.deploy(admin.address,payout.address,'https://example.org/');
+  const nft=await factory.deploy(admin.address,payout.address,'https://example.org/',250n);
   await nft.waitForDeployment();
   const buyer=nft.connect(user), price=parseEther('0.025');
   await assert.rejects(buyer.mint.staticCall({value:price}));
@@ -47,6 +47,10 @@ test('Itty Bitty lifecycle on an isolated local EVM',async t=>{
   await assert.rejects(buyer.configure.staticCall(king.target,queen.target));
   await (await nft.configure(king.target,queen.target)).wait();
   await assert.rejects(nft.configure.staticCall(king.target,queen.target));
+  assert.equal(await nft.maxSupply(),250n);
+  assert.equal(await nft.mintOpen(),false);
+  await assert.rejects(buyer.mint.staticCall({value:price}));
+  await (await nft.setMintOpen(true)).wait();
   await assert.rejects(buyer.mint.staticCall({value:price-1n}));
   await assert.rejects(buyer.mint.staticCall({value:price+1n}));
   await assert.rejects(buyer.houseMint.staticCall(user.address));
@@ -127,13 +131,26 @@ test('Itty Bitty lifecycle on an isolated local EVM',async t=>{
   const snapshot=await manager.snapshot();
   assert.deepEqual(actionsFor(snapshot,user.address),[]);
   await assert.rejects(visitor.execute('setPaused',[true,true],snapshot,hash));
-  for(const [action,args] of Object.entries({setPrices:[1n,1n,1n],setRoyalty:[0n],setPaused:[true,true],setHouseLimit:[300n],grantPass:[1n]})){
+  for(const [action,args] of Object.entries({setMintOpen:[false],setMaxSupply:[0n],setMetadataRoot:["https://example.org/"],setPrices:[1n,1n,1n],setRoyalty:[0n],setPaused:[true,true],setHouseLimit:[300n],grantPass:[1n]})){
     await assert.rejects(buyer[action].staticCall(...args));
   }
   await assert.rejects(nft.setHouseLimit.staticCall(199));
   await assert.rejects(nft.setRoyalty.staticCall(10001));
   await assert.rejects(nft.setPrices.staticCall(0,1,1));
   await update('setHouseLimit',['201']);
+  await update('setMintOpen',['Closed']);
+  await assert.rejects(buyer.mint.staticCall({value:price}));
+  await nft.houseMint.staticCall(user.address);
+  await update('setMintOpen',['Open']);
+  await assert.rejects(nft.setMaxSupply.staticCall(201));
+  await update('setMaxSupply',['202']);
+  await assert.rejects(buyer.mint.staticCall({value:price}));
+  await assert.rejects(nft.houseMint.staticCall(user.address));
+  await update('setMaxSupply',['0']);
+  await buyer.mint.staticCall({value:price});
+  await assert.rejects(nft.setMetadataRoot.staticCall('bad'));
+  await update('setMetadataRoot',['https://example.org/new/']);
+  assert.equal(await nft.tokenURI(1),'https://example.org/new/1');
   await update('setRoyalty',['6.25']);
   assert.deepEqual(Array.from(await nft.royaltyInfo(1,10000)),[payout.address,625n]);
   await update('setPaused',['Paused','Open']);
